@@ -1,0 +1,20 @@
+name = "MarkersPlus"
+author = "Pek"
+prefix = "markersplus"
+
+[version]
+major = 1
+minor = 0
+patch = 0
+git_hash = 0
+
+[files]
+include = ["mod.cpp", "README.md", ".github/assets/markersplus-logo.png"]
+
+[hemtt.build]
+pdrive = "disallow"
+
+# tools/release.ps1 signs with the persistent key before packaging.
+[hemtt.release]
+sign = false
+archive = false

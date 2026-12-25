@@ -1,0 +1,32 @@
+name: Validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install HEMTT 1.24.0
+        run: |
+          $zip = "$env:RUNNER_TEMP/hemtt.zip"
+          Invoke-WebRequest https://github.com/BrettMayson/HEMTT/releases/download/v1.24.0/windows-x64.zip -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne '641F5EA028342C9F1950A2FC53AD3EBB2E4BF3DEBA72D9FBF551DDA2460D8A86') {
+            throw 'HEMTT download failed verification'
+          }
+          Expand-Archive $zip "$env:RUNNER_TEMP/hemtt"
+          "$env:RUNNER_TEMP/hemtt" >> $env:GITHUB_PATH
+      - run: hemtt check --no-color
+      - run: hemtt build --no-color
+      - name: Compile marker test scripts without shipping them
+        run: |
+          Copy-Item tests/*.sqf addons/MarkersPlus_UI/
+          hemtt check --no-color

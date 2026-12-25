@@ -1,6 +1,7 @@
 # Local documentation and presentation sources
 /docs/
-/tools/
+/tools/*
+!/tools/release.ps1
 /artwork/branding/
 /screenshots/
 *.xcf
@@ -11,6 +12,7 @@
 /.build/
 /build/
 /dist/
+/releases/
 /Testing/
 /.hemttout/
 /keys/

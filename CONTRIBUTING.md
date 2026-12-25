@@ -1,0 +1,18 @@
+# Developing MarkersPlus
+
+Use HEMTT 1.24.0 from the project root. Run `hemtt check` and `hemtt build`. Load `.hemttout/build` as a local mod alongside CBA_A3 and ACE3. Disable the Workshop copy. The two PBO prefixes must remain `markersplus` and `markersplus_ui`.
+
+## In-game tests
+
+Use a disposable multiplayer session. Run each script in [tests](tests) with Execute Local. For the rotation test, open the map and marker panel and release the mouse. For the slider test, open the panel with no marker selected. Check the RPT for empty failure lists. Verify shared edits with a second player.
+
+GitHub Actions checks both addons and compiles the test scripts separately after the build. It does not launch Arma or sign files.
+
+## Signed releases
+
+1. Update the version in [project.toml](.hemtt/project.toml) and the [changelog](CHANGELOG.md). Commit, push and wait for Validate to pass on that commit.
+2. On the signing machine, run `powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/release.ps1`. The script expects Arma 3 Tools and the established key pair under `Documents/Arma 3 Signing Keys/MarkersPlus`. Override the paths with `-Signer` and `-KeyDirectory`. Keep the private key outside Git and back it up securely.
+3. Test the signed `.hemttout/release` folder in Arma. The script checks the public key fingerprint and verifies each PBO before writing `releases/MarkersPlus-<version>.zip`. A rebuild replaces the local ZIP for that version. Use a new version for any change after publication.
+4. After testing, create a GitHub Release at the tested commit with a matching `v<version>` tag, changelog notes and that exact ZIP. Upload the same tested mod folder to the existing Steam Workshop item. Keep its visibility unchanged.
+
+Use the script for distribution. Plain `hemtt release` produces unsigned staging files and replaces the release folder. Neither command publishes anything.
