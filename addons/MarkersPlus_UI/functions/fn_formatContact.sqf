@@ -30,14 +30,11 @@ if (_labelActivity != "") then {_labelParts pushBack _labelActivity};
 _labelParts pushBack _time;
 if (_record param [12,false]) then {_labelParts pushBack "DISABLED"};
 private _label = _labelParts joinString " | ";
-private _bearing = round (_origin getDir _position);
-_bearing = _bearing % 360;
-private _bearingText = str _bearing;
-while {count _bearingText < 3} do {_bearingText = "0" + _bearingText};
+private _bearingText = [round (_origin getDir _position) % 360,3] call CBA_fnc_formatNumber;
 private _distance = 50 * round ((_origin distance2D _position) / 50);
 private _lines = [format ["Contact: %1 %2. Identification: %3.",_quantity,_description,toLower _affiliation],
     format ["Grid %1. %2. Position %3.",mapGridPosition _position,_activityText,toLower _accuracy],
-    format ["Observed %1 (mission time), %2-%3-%4.",_time,_date select 0,_date select 1,_date select 2],
+    format ["Observed %1 (mission time), %2-%3-%4.",_time,_date select 0,[_date select 1,2] call CBA_fnc_formatNumber,[_date select 2,2] call CBA_fnc_formatNumber],
     format ["Reporter: %1.",_reporter],
     format ["Map bearing %1 degrees | approx. %2 m from reporter's recorded grid %3.",_bearingText,_distance,mapGridPosition _origin]];
 if (_hasNote) then {_lines pushBack ("Note: " + _note)};

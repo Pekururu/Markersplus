@@ -16,8 +16,7 @@ if (_action == "pick") exitWith {
 };
 private _setObserver = {
     private _d = date;
-    private _pad = {params ["_n"]; private _s=str _n; if (count _s<2) then {_s="0"+_s}; _s};
-    (_display displayCtrl MP_CONTACT_TIME) ctrlSetText format ["%1:%2",[_d select 3] call _pad,[_d select 4] call _pad];
+    (_display displayCtrl MP_CONTACT_TIME) ctrlSetText format ["%1:%2",[_d select 3,2] call CBA_fnc_formatNumber,[_d select 4,2] call CBA_fnc_formatNumber];
     _display setVariable ["mplus_contactObserver",[format ["%1 (%2)",name player,groupId group player],getPosWorld player,_d]];
 };
 if (_action == "now") exitWith {if (_editable) then {call _setObserver; [_display] call mplus_fnc_refreshContact}};
@@ -86,7 +85,7 @@ if (_action == "delete") exitWith {
         deleteMarker _selected;
     };
     [_selected,_channel] call mplus_fnc_forgetContact;
-    ace_markers_userPlacedMarkers = ace_markers_userPlacedMarkers - [_selected];
+    [_selected] call mplus_fnc_untrackMarker;
     [] call mplus_fnc_openContacts;
     (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText "Contact removed. Ready for a new report.";
 };
