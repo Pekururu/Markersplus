@@ -19,22 +19,24 @@ private _list = _display displayCtrl MP_CONTACT_LIST_PANEL;
 if (!isNull _list && {ctrlShown _list} && {[ctrlPosition _list,_mouse] call _inRect}) exitWith {true};
 private _closest = [_map,_mouse] call mplus_fnc_markerAtCursor;
 if (_closest == "") exitWith {false};
-// Contact reports share the same Delete permission as their update/status actions.
-if ([_closest] call mplus_fnc_isContact && {[_closest] call mplus_fnc_canEditContact}) exitWith {
-    private _channel = [_closest] call mplus_fnc_markerChannel;
-    if !([_channel] call mplus_fnc_channelAvailable) exitWith {true};
-    if (_channel == -2) then {deleteMarkerLocal _closest} else {deleteMarker _closest};
-    [_closest,_channel] call mplus_fnc_forgetContact;
-    [_closest] call mplus_fnc_untrackMarker;
-    if (_closest == (_display getVariable ["mplus_contactSelected",""])) then {[_display] call mplus_fnc_closeContacts};
+// A key repeat must never confirm deletion. Use the same button as the report form.
+if ([_closest] call mplus_fnc_isContact) exitWith {
+    if ([_closest] call mplus_fnc_canEditContact) then {
+        private _selected = _display getVariable ["mplus_contactSelected",""];
+        if (isNull _contacts) then {[_closest] call mplus_fnc_openContacts};
+        if (isNull _contacts || {_selected == _closest}) then {
+            _display setVariable ["mplus_contactConfirm",[_closest,diag_tickTime]];
+            (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText localize "STR_mplus_ui_ClickDeleteAgainWithin5";
+        } else {
+            (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText localize "STR_mplus_ui_SelectReportBeforeDelete";
+        };
+    };
     true
 };
 // Shared markers retain native Delete behavior when the panel is closed.
 if !([_closest] call mplus_fnc_isLocalMarker && {[_closest] call mplus_fnc_ownsMapMarker}) exitWith {false};
 deleteMarkerLocal _closest;
 [_closest] call mplus_fnc_untrackMarker;
-if (_closest == (_display getVariable ["mplus_contactSelected",""])) then {[_display] call mplus_fnc_closeContacts};
-(missionNamespace getVariable ["mplus_contactRecords",createHashMap]) deleteAt _closest;
 if (_closest == (_display getVariable ["mplus_selectedMarker",""])) then {
     [_display,""] call mplus_fnc_selectMarker;
 };

@@ -20,6 +20,7 @@ class CfgFunctions
         class Sync
         {
             file="\markersplus_sync\functions";
+            class changedContacts {};
             class contactAudience {};
             class contactTypes {};
             class isContactName {};

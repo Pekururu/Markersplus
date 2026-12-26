@@ -41,6 +41,9 @@ if !([_personal] call mplus_fnc_isLocalMarker) then {_failures pushBack "Persona
     ["_USER_DEFINED #2/3000000/1",false],
     ["_USER_DEFINED #2/20000a1/1",false],
     ["_USER_DEFINED #2/2000001/5",false],
+    ["_USER_DEFINED #2/MP_CONTACT",false],
+    ["_USER_DEFINED #2/7/9/MP_CONTACT",false],
+    ["_USER_DEFINED #2//2000001/1",false],
     ["mission_marker",false]
 ];
 hint format ["Label failures: %1",_failures];

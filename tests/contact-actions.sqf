@@ -1,0 +1,30 @@
+// Execute Local on the map in a disposable mission with all panels closed.
+disableSerialization;
+private _display = call mplus_fnc_mapDisplay;
+if (isNull _display || {!isNull (_display displayCtrl 81001)} || {!isNull (_display displayCtrl 81201)}) exitWith {["Open the map and close all panels first"]};
+private _failures = [];
+private _marker = createMarkerLocal [[-2,true] call mplus_fnc_newMarkerName,getPosATL player];
+_marker setMarkerTypeLocal "mil_unknown";
+mplus_contactRecords set [_marker,[1,"Infantry","2","Moving","Hostile","Precise","NE","","09:05","Tester",[0,0,0],[2035,7,4,9,5]]];
+[_marker] call mplus_fnc_openContacts;
+private _note = _display displayCtrl 81214;
+_note ctrlSetText "Unsaved draft";
+[] call mplus_fnc_openContactList;
+[] call mplus_fnc_openContactList;
+if (ctrlText _note != "Unsaved draft") then {_failures pushBack "Lost draft"};
+private _delete = {[_display,"delete"] call mplus_fnc_contactAction};
+call _delete;
+if !(_marker in allMapMarkers) then {_failures pushBack "First click deleted"};
+_display setVariable ["mplus_contactConfirm",[_marker,diag_tickTime - 6]];
+call _delete;
+if !(_marker in allMapMarkers) then {_failures pushBack "Expired confirmation"};
+[_display,"details"] call mplus_fnc_contactAction;
+call _delete;
+if !(_marker in allMapMarkers) then {_failures pushBack "Confirmation survived other action"};
+call _delete;
+if (_marker in allMapMarkers || {_marker in mplus_contactRecords}) then {_failures pushBack "Confirmation did not delete"};
+if (_marker in allMapMarkers) then {deleteMarkerLocal _marker};
+mplus_contactRecords deleteAt _marker;
+[_display] call mplus_fnc_closeContacts;
+hint format ["Report action failures: %1",_failures];
+_failures

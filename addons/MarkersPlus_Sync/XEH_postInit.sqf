@@ -6,6 +6,7 @@ missionNamespace setVariable ["mplus_contactServerRevision",0];
 missionNamespace setVariable ["mplus_contactChanges",[]];
 ["mplus_contactPublish",{
     params ["_unit","_marker","_record","_channel"];
+    if !(_unit isEqualType objNull) exitWith {};
     if (isNull _unit || {!isPlayer _unit} || {!(_channel in [0,1,2,3,4])}) exitWith {};
     if !([_marker] call mplus_fnc_isContactName) exitWith {};
     private _cache = missionNamespace getVariable ["mplus_contactServer",createHashMap];
@@ -40,6 +41,7 @@ missionNamespace setVariable ["mplus_contactChanges",[]];
 missionNamespace setVariable ["mplus_contactAccess",createHashMap];
 ["mplus_contactRequest",{
     params ["_unit",["_since",-1,[0]]];
+    if !(_unit isEqualType objNull) exitWith {};
     if (isNull _unit || {!isPlayer _unit}) exitWith {};
     // Access may have changed since this client's last request. It then lacks
     // older reports it could not read before, so send everything again.
@@ -48,18 +50,11 @@ missionNamespace setVariable ["mplus_contactAccess",createHashMap];
     if ((_known getOrDefault [owner _unit,[]]) isNotEqualTo _access) then {_since = -1};
     _known set [owner _unit,_access];
     private _current = missionNamespace getVariable ["mplus_contactServerRevision",0];
+    if (!finite _since) then {_since = -1};
     if (_since == _current) exitWith {};
     if (_since > _current || {_since != floor _since}) then {_since = -1};
     private _cache = missionNamespace getVariable ["mplus_contactServer",createHashMap];
-    private _markers = [];
-    if (_since < 0 || {_current - _since > MP_CHANGE_LIMIT}) then {
-        _markers = keys _cache;
-    } else {
-        for "_i" from _since to (_current - 1) do {
-            _markers pushBack (mplus_contactChanges select (_i % MP_CHANGE_LIMIT));
-        };
-        _markers = _markers arrayIntersect _markers;
-    };
+    private _markers = [_since,_current,_cache,mplus_contactChanges,MP_CHANGE_LIMIT] call mplus_fnc_changedContacts;
     private _records = [];
     {
         (_cache get _x) params ["_record","_scope","_revision"];
@@ -67,5 +62,5 @@ missionNamespace setVariable ["mplus_contactAccess",createHashMap];
         if (_revision > _since && {[_unit,_scope] call mplus_fnc_contactAudience}) then {_records pushBack [_x,_record,_scope,_revision]};
     } forEach _markers;
     // Advance the cursor even when every change was outside this player's scope.
-    ["mplus_contactSnapshot",[_records,_current],_unit] call CBA_fnc_targetEvent;
+    ["mplus_contactSnapshot",[_records,_current,_since < 0],_unit] call CBA_fnc_targetEvent;
 }] call CBA_fnc_addEventHandler;

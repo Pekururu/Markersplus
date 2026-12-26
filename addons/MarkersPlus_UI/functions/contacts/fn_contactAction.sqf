@@ -4,6 +4,7 @@ params ["_display","_action",["_position",[]]];
 if (isNull (_display displayCtrl MP_CONTACT_PANEL)) exitWith {};
 private _selected = _display getVariable ["mplus_contactSelected",""];
 private _editable = _display getVariable ["mplus_contactEditable",false];
+if (_action != "delete") then {_display setVariable ["mplus_contactConfirm",nil]};
 if (_action == "new") exitWith {[] call mplus_fnc_openContacts};
 if (_action == "details") exitWith {
     _display setVariable ["mplus_contactDetails",!(_display getVariable ["mplus_contactDetails",false])];
@@ -43,7 +44,7 @@ if (_selected != "" && {!([_selected] call mplus_fnc_canEditContact)}) exitWith 
 };
 private _channels = _display displayCtrl MP_CONTACT_CHANNEL;
 private _channel = _channels lbValue (lbCurSel _channels);
-if !([_channel] call mplus_fnc_channelAvailable) exitWith {(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText localize "STR_mplus_ui_SharingChannelUnavailable"};
+if !([_channel,_selected] call mplus_fnc_channelAvailable) exitWith {(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText localize "STR_mplus_ui_SharingChannelUnavailable"};
 if (_action == "disable") exitWith {[_display,_selected,_channel] call mplus_fnc_toggleContactStatus};
 if (_action == "delete") exitWith {
     if (_selected == "") exitWith {};

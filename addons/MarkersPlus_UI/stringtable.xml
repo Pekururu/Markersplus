@@ -763,6 +763,9 @@
         <Key ID="STR_mplus_ui_SelectAPlanThenLoad">
             <English>Select a plan, then Load plan. Double-click also loads. Local only keeps it private.</English>
         </Key>
+        <Key ID="STR_mplus_ui_SelectReportBeforeDelete">
+            <English>Open the report you want to delete first.</English>
+        </Key>
         <Key ID="STR_mplus_ui_ShareWith">
             <English>Share with</English>
         </Key>
