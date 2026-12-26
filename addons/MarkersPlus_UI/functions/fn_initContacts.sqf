@@ -33,17 +33,25 @@ if (isServer) then {
         private _targets = allPlayers select {[_x,_scope] call mplus_fnc_contactAudience};
         ["mplus_contactReceive",[_marker,_record,_scope,_revision],_targets] call CBA_fnc_targetEvent;
     }] call CBA_fnc_addEventHandler;
+    missionNamespace setVariable ["mplus_contactAccess",createHashMap];
     ["mplus_contactRequest",{
-        params ["_unit"];
+        params ["_unit",["_since",-1,[0]]];
         if (isNull _unit || {!isPlayer _unit}) exitWith {};
+        // Access may have changed since this client's last request. It then lacks
+        // older reports it could not read before, so send everything again.
+        private _access = [side group _unit,group _unit,vehicle _unit,leader group _unit == _unit];
+        private _known = missionNamespace getVariable ["mplus_contactAccess",createHashMap];
+        if ((_known getOrDefault [owner _unit,[]]) isNotEqualTo _access) then {_since = -1};
+        _known set [owner _unit,_access];
         private _cache = missionNamespace getVariable ["mplus_contactServer",createHashMap];
         private _records = [];
         {
             (_cache get _x) params ["_record","_scope","_revision"];
             // A dedicated server's marker list is not a reliable deletion signal.
-            if ([_unit,_scope] call mplus_fnc_contactAudience) then {_records pushBack [_x,_record,_scope,_revision]};
+            if (_revision > _since && {[_unit,_scope] call mplus_fnc_contactAudience}) then {_records pushBack [_x,_record,_scope,_revision]};
         } forEach +(keys _cache);
-        ["mplus_contactSnapshot",[_records],_unit] call CBA_fnc_targetEvent;
+        if (_since >= 0 && {_records isEqualTo []}) exitWith {};
+        ["mplus_contactSnapshot",[_records,missionNamespace getVariable ["mplus_contactServerRevision",0]],_unit] call CBA_fnc_targetEvent;
     }] call CBA_fnc_addEventHandler;
 };
 if (!hasInterface) exitWith {};
@@ -52,17 +60,24 @@ missionNamespace setVariable ["mplus_contactScopes",createHashMap];
 missionNamespace setVariable ["mplus_contactRevisions",createHashMap];
 missionNamespace setVariable ["mplus_contactPending",createHashMap];
 missionNamespace setVariable ["mplus_contactDeferred",createHashMap];
+missionNamespace setVariable ["mplus_contactSynced",-1];
 ["mplus_contactReceive",{
     _this call mplus_fnc_receiveContact;
 }] call CBA_fnc_addEventHandler;
 ["mplus_contactSnapshot",{
-    params ["_snapshot"];
+    params ["_snapshot",["_current",-1]];
     private _records = missionNamespace getVariable ["mplus_contactRecords",createHashMap];
     private _scopes = missionNamespace getVariable ["mplus_contactScopes",createHashMap];
+    // Only snapshots advance the synced revision. Live updates skip players without
+    // access, so they cannot prove that nothing older is missing.
+    missionNamespace setVariable ["mplus_contactSynced",_current];
     // Drop access that actually changed, not records omitted by an older snapshot.
     {
         private _scope = _scopes getOrDefault [_x,[]];
-        if (_scope isNotEqualTo [] && {!([player,_scope] call mplus_fnc_contactAudience)}) then {_records deleteAt _x};
+        if (_scope isNotEqualTo [] && {!([player,_scope] call mplus_fnc_contactAudience)}) then {
+            _records deleteAt _x;
+            missionNamespace setVariable ["mplus_contactSynced",-1];
+        };
     } forEach +(keys _records);
     call mplus_fnc_queueContactList;
     {
@@ -75,6 +90,6 @@ missionNamespace setVariable ["mplus_contactDeferred",createHashMap];
     (missionNamespace getVariable ["mplus_contactPending",createHashMap]) deleteAt _marker;
     (missionNamespace getVariable ["mplus_contactDeferred",createHashMap]) deleteAt _marker;
     diag_log format ["[MarkersPlus] Server rejected contact change: %1. Requesting authoritative details.",_marker];
-    ["mplus_contactRequest",[player]] call CBA_fnc_serverEvent;
+    [true] call mplus_fnc_requestContacts;
 }] call CBA_fnc_addEventHandler;
-[{!isNull player},{["mplus_contactRequest",[player]] call CBA_fnc_serverEvent}] call CBA_fnc_waitUntilAndExecute;
+[{!isNull player},{[true] call mplus_fnc_requestContacts}] call CBA_fnc_waitUntilAndExecute;
