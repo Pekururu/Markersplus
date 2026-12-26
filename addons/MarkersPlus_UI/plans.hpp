@@ -77,14 +77,21 @@ class mplus_Plans
         };
         class Name: mplus_Edit
         {
-            idc=MP_PLAN_NAME; text=""; maxChars=80; tooltip="Name for saving your current markers. Existing names require a second click to replace.";
+            idc=MP_PLAN_NAME; text=""; maxChars=80; tooltip="Name for saving the current markers. Existing names require a second click to replace.";
             x=MP_CENTER_X(0.347); y="safeZoneY + 0.564 * safeZoneH";
-            w=MP_W(0.243); h="0.03 * safeZoneH";
+            w=MP_W(0.130); h="0.03 * safeZoneH";
+        };
+        class Scope: mplus_Combo
+        {
+            idc=MP_PLAN_SCOPE; tooltip="My markers: only markers you placed. All visible: also includes markers shared by other players. Mission markers are never saved.";
+            x=MP_CENTER_X(0.482); y="safeZoneY + 0.564 * safeZoneH";
+            w=MP_W(0.113); h="0.03 * safeZoneH";
+            onLBSelChanged="missionNamespace setVariable ['mplus_planScope',_this select 1]";
         };
         class Save: mplus_Button
         {
             idc=81110; text="Save map";
-            tooltip="Save your own icons, lines and areas on this terrain";
+            tooltip="Save icons, lines and areas on this terrain under this name";
             x=MP_CENTER_X(0.60); y="safeZoneY + 0.564 * safeZoneH";
             w=MP_W(0.10); h="0.03 * safeZoneH";
             onButtonClick="[ctrlParent (_this select 0),'save'] call mplus_fnc_planAction";

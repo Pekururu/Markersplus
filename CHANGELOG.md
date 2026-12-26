@@ -15,3 +15,4 @@
 - Zero-pad dates in copied contact reports and add the missing ACE self-interaction icons.
 - Handle double-clicks on MarkersPlus markers more safely alongside ACE updates and other marker mods.
 - Support markers, contact reports and saved plans on the briefing map before mission start.
+- Choose between saving only your own markers or all visible player markers in a plan, with a clear message when there is nothing to save.
