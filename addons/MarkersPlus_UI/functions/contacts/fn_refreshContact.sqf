@@ -1,0 +1,26 @@
+#include "\markersplus_ui\script_component.hpp"
+disableSerialization;
+params ["_display"];
+if (_display getVariable ["mplus_contactInitializing",true]) exitWith {};
+if (isNull (_display displayCtrl MP_CONTACT_PANEL)) exitWith {};
+private _expanded = _display getVariable ["mplus_contactDetails",false];
+(_display displayCtrl MP_CONTACT_DETAILS) ctrlShow _expanded;
+(_display displayCtrl MP_CONTACT_DETAILS_BUTTON) ctrlSetText (["Details +","Details -"] select _expanded);
+[_display] call mplus_fnc_refreshContactTypes;
+private _position = _display getVariable ["mplus_contactPosition",[]];
+private _record = [_display] call mplus_fnc_readContact;
+private _missing = _display getVariable ["mplus_contactMissing",false];
+private _editable = _display getVariable ["mplus_contactEditable",false];
+private _disable = _display displayCtrl MP_CONTACT_DISABLE;
+_disable ctrlShow ((_display getVariable ["mplus_contactSelected",""]) != "" && {_editable});
+_disable ctrlEnable (!_missing && {_editable});
+_disable ctrlSetText (["Mark as disabled","Reactivate"] select (_display getVariable ["mplus_contactDisabled",false]));
+_disable ctrlSetTooltip "Change the saved contact's status immediately. Other unsent field changes remain in the form.";
+private _valid = _position isNotEqualTo [] && {_record isNotEqualTo []} && {!_missing};
+(_display displayCtrl MP_CONTACT_CREATE) ctrlEnable (_valid && {_editable});
+(_display displayCtrl MP_CONTACT_COPY) ctrlEnable _valid;
+private _activity = _display displayCtrl MP_CONTACT_ACTIVITY;
+(_display displayCtrl MP_CONTACT_MOVEMENT) ctrlSetTooltip "Direction the contact is moving; set Activity to Moving to enable this field.";
+(_display displayCtrl MP_CONTACT_MOVEMENT) ctrlEnable (_editable && {(_activity lbData (lbCurSel _activity)) == "Moving"});
+(_display displayCtrl MP_CONTACT_LOCATION) ctrlSetText (if (_position isEqualTo []) then {"Click map to set location"} else {format ["Grid %1%2",mapGridPosition _position,if (_editable) then {" / change"} else {""}]});
+[_display,_record,_position,_missing] call mplus_fnc_refreshContactPreview;
