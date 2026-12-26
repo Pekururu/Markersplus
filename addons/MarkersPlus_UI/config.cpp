@@ -18,6 +18,7 @@ class CfgFunctions
         class Map
         {
             file="\markersplus_ui\functions\map";
+            class colors {};
             class mapDisplay {};
             class attachMap {};
             class attachBriefing {};

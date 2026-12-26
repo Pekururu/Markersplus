@@ -1,5 +1,6 @@
 #include "\markersplus_ui\script_component.hpp"
 if (!hasInterface) exitWith {};
+mplus_colors = call mplus_fnc_colors;
 call mplus_fnc_initContacts;
 
 // ACE's mover asks this event before broadcasting the final position. Personal

@@ -49,11 +49,17 @@
         <Key ID="STR_mplus_ui_AltDragACEMarkerMovement">
             <English>Alt + drag: ACE marker movement</English>
         </Key>
+        <Key ID="STR_mplus_ui_Amber">
+            <English>Amber</English>
+        </Key>
         <Key ID="STR_mplus_ui_Angle">
             <English>Angle</English>
         </Key>
         <Key ID="STR_mplus_ui_AngleDeg">
             <English>Angle: %1 deg</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Appearance">
+            <English>Appearance</English>
         </Key>
         <Key ID="STR_mplus_ui_Approximately">
             <English>approximately %1</English>
@@ -63,6 +69,9 @@
         </Key>
         <Key ID="STR_mplus_ui_ArtilleryGunsHowitzersOrRocket">
             <English>Artillery: guns, howitzers or rocket artillery, including self-propelled systems. Use Mortars for mortar units.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_BackgroundTransparency">
+            <English>Background transparency</English>
         </Key>
         <Key ID="STR_mplus_ui_BrowseContactReportsVisibleTo">
             <English>Browse contact reports visible to you</English>
@@ -166,6 +175,9 @@
         <Key ID="STR_mplus_ui_CollapseTheReportList">
             <English>Collapse the report list</English>
         </Key>
+        <Key ID="STR_mplus_ui_ColorPalette">
+            <English>Color palette</English>
+        </Key>
         <Key ID="STR_mplus_ui_Colour">
             <English>Colour</English>
         </Key>
@@ -237,6 +249,21 @@
         </Key>
         <Key ID="STR_mplus_ui_Current">
             <English>%1 (current)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Custom">
+            <English>Custom</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CustomAccent">
+            <English>Custom accent</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CustomBackground">
+            <English>Custom background</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CustomHint">
+            <English>Used by the Custom palette.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CustomText">
+            <English>Custom text</English>
         </Key>
         <Key ID="STR_mplus_ui_DefaultColour">
             <English>Default colour</English>
@@ -478,6 +505,9 @@
         <Key ID="STR_mplus_ui_MissingMarkerTypeLoadIts">
             <English>Missing marker type: %1. Load its addon first.</English>
         </Key>
+        <Key ID="STR_mplus_ui_Mono">
+            <English>Mono</English>
+        </Key>
         <Key ID="STR_mplus_ui_MotorizedInfantryInfantryTransportedBy">
             <English>Motorized infantry: infantry transported by motor vehicles.</English>
         </Key>
@@ -556,6 +586,9 @@
         <Key ID="STR_mplus_ui_ObservedMissionTime">
             <English>Observed %1 (mission time), %2-%3-%4.</English>
         </Key>
+        <Key ID="STR_mplus_ui_Olive">
+            <English>Olive</English>
+        </Key>
         <Key ID="STR_mplus_ui_OpenContactReport">
             <English>Open contact report</English>
         </Key>
@@ -585,6 +618,9 @@
         </Key>
         <Key ID="STR_mplus_ui_OutsideThisReportsSharingScope">
             <English>Outside this report's sharing scope. Read only.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PaletteHint">
+            <English>Custom uses the three colors below.</English>
         </Key>
         <Key ID="STR_mplus_ui_PauseACEMapGestures">
             <English>Pause ACE map gestures</English>
@@ -654,6 +690,9 @@
         </Key>
         <Key ID="STR_mplus_ui_RemovedTheLastLoadedBatch">
             <English>Removed the last loaded batch. Saved plans and other map markers remain.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ReopenHint">
+            <English>Changes apply when you reopen the panel.</English>
         </Key>
         <Key ID="STR_mplus_ui_ReplaceClickSaveMapAgain">
             <English>Replace '%1'? Click Save map again within 5 seconds.</English>
@@ -778,6 +817,9 @@
         <Key ID="STR_mplus_ui_StayInPlacementModeAfter">
             <English>Stay in placement mode after each marker. Esc stops.</English>
         </Key>
+        <Key ID="STR_mplus_ui_Steel">
+            <English>Steel</English>
+        </Key>
         <Key ID="STR_mplus_ui_Tasks">
             <English>Tasks</English>
         </Key>
@@ -801,6 +843,9 @@
         </Key>
         <Key ID="STR_mplus_ui_ToggleMarkerPanel">
             <English>Toggle marker panel</English>
+        </Key>
+        <Key ID="STR_mplus_ui_TransparencyHint">
+            <English>Fades panel backgrounds. Text and controls stay solid.</English>
         </Key>
         <Key ID="STR_mplus_ui_Type">
             <English>Type</English>
@@ -828,6 +873,9 @@
         </Key>
         <Key ID="STR_mplus_ui_VehicleUnspecifiedUseWhenThe">
             <English>Vehicle (unspecified): use when the vehicle's role cannot be identified. This does not imply motorized infantry.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Violet">
+            <English>Violet</English>
         </Key>
         <Key ID="STR_mplus_ui_YouCanAlsoImportA">
             <English>You can also import a plan from the clipboard.</English>
