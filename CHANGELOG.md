@@ -4,3 +4,4 @@
 
 - Build both addons with HEMTT and retain the existing Workshop signing key, PBO names and prefixes.
 - Show the Saved plans controls hint and empty-list message in their correct places.
+- Keep contact report creators' access on dedicated servers after they leave the vehicle or hand off squad lead.
