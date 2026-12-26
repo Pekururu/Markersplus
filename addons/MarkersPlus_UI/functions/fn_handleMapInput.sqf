@@ -26,6 +26,7 @@ if (!isNull _panel && {_mode == "double"} && {_alt} && {!_shift && {!_ctrl}}) ex
     _display setVariable ["mplus_mouseDown",[]];
     // The engine may still open its marker dialog after the control event.
     _display setVariable ["mplus_numberedDialogUntil",diag_tickTime + 0.25];
+    call mplus_fnc_suppressMarkerDialog;
     private _overMarker = ([_map,[_x,_y]] call mplus_fnc_markerAtCursor) != "" || {
         ((ctrlMapMouseOver _map) param [0,""]) == "marker"
     };
@@ -45,6 +46,7 @@ if (_mode == "double") exitWith {
     if (_placing || {diag_tickTime - (_display getVariable ["mplus_lastPlaced",-1]) < 0.3}) exitWith {true};
     private _marker = [_map,[_x,_y]] call mplus_fnc_markerAtCursor;
     if (_marker == "") exitWith {false};
+    call mplus_fnc_suppressMarkerDialog;
     if ([_marker] call mplus_fnc_isContact) then {[_marker] call mplus_fnc_openContacts} else {
         [true] call mplus_fnc_togglePanel; [_display,_marker] call mplus_fnc_selectMarker;
     };
