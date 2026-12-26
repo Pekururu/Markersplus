@@ -23,9 +23,3 @@ _display setVariable ["mplus_contactListRows",[]];
 _display setVariable ["mplus_contactListInit",false];
 [_display] call mplus_fnc_refreshContactList;
 ["mplus_contactRequest",[player]] call CBA_fnc_serverEvent;
-[{
-    params ["_args","_handle"];
-    _args params ["_display","_panel"];
-    if (isNull _display || {isNull _panel}) exitWith {[_handle] call CBA_fnc_removePerFrameHandler};
-    if (ctrlShown _panel) then {[_display] call mplus_fnc_refreshContactList};
-},1,[_display,_panel]] call CBA_fnc_addPerFrameHandler;

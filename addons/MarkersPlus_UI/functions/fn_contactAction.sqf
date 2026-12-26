@@ -71,7 +71,7 @@ if (_action == "disable") exitWith {
     _display setVariable ["mplus_contactLoaded",_saved];
     _display setVariable ["mplus_contactDisabled",_disabled];
     [_display] call mplus_fnc_refreshContact;
-    [_display] call mplus_fnc_refreshContactList;
+    call mplus_fnc_queueContactList;
     (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText (["Contact reactivated.","Contact disabled."] select _disabled);
 };
 if (_action == "delete") exitWith {
@@ -110,6 +110,7 @@ if (_channel == -2) then {_marker setMarkerTextLocal _label} else {
     [_marker,_record,_channel] call mplus_fnc_publishContact;
 };
 _records set [_marker,_record];
+call mplus_fnc_queueContactList;
 ace_markers_userPlacedMarkers pushBackUnique _marker;
 _display setVariable ["mplus_lastPlaced",diag_tickTime];
 [_marker] call mplus_fnc_openContacts;
