@@ -53,7 +53,7 @@ class mplus_Plans
         };
         class Empty: mplus_Text
         {
-            idc=81117; text=""; style=18;
+            idc=MP_PLAN_EMPTY; text=""; style=18;
             x="safeZoneX + 0.32 * safeZoneW"; y="safeZoneY + 0.36 * safeZoneH";
             w="0.36 * safeZoneW"; h="0.10 * safeZoneH";
         };
