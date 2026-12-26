@@ -1,6 +1,6 @@
 # Developing MarkersPlus
 
-Use HEMTT 1.24.0 from the project root. Run `hemtt check` and `hemtt build`. Load `.hemttout/build` as a local mod alongside CBA_A3 and ACE3. Disable the Workshop copy. The two PBO prefixes must remain `markersplus` and `markersplus_ui`.
+Use HEMTT 1.24.0 from the project root. Run `hemtt check` and `hemtt build`. Load `.hemttout/build` as a local mod alongside CBA_A3 and ACE3. Disable the Workshop copy. The PBO prefixes must remain `markersplus`, `markersplus_sync` and `markersplus_ui`.
 
 ## Marker icons
 
@@ -10,7 +10,7 @@ Edit the SVG masters in [artwork/icons](artwork/icons), then run `python tools/b
 
 Use a disposable multiplayer session. Run each script in [tests](tests) with Execute Local. The label, contact and plan tests need no open map. For the rotation test, open the map and marker panel and release the mouse. For the slider test, open the panel with no marker selected. Check the RPT for empty failure lists. Verify shared edits with a second player.
 
-GitHub Actions checks both addons and compiles the test scripts separately after the build. It does not launch Arma or sign files.
+GitHub Actions checks all addons and compiles the test scripts separately after the build. It does not launch Arma or sign files.
 
 ## Signed releases
 
