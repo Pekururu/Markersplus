@@ -212,8 +212,21 @@ class mplus_Panel: RscControlsGroupNoScrollbars
             idc=MP_PLACE; text="Place marker";
             tooltip="Choose a symbol to start directly, or use this button. Esc cancels.";
             x=MP_W(0.009); y="0.556 * safeZoneH";
-            w=MP_W(0.222); h="0.034 * safeZoneH";
+            w=MP_W(0.140); h="0.034 * safeZoneH";
             onButtonClick="private _display=ctrlParent (_this select 0); [_display,!(_display getVariable ['mplus_placing',false])] call mplus_fnc_setPlacement";
+        };
+        class Keep: RscCheckbox
+        {
+            idc=MP_KEEP; tooltip="Stay in placement mode after each marker. Esc stops.";
+            x=MP_W(0.154); y="0.562 * safeZoneH";
+            w=MP_W(0.0165); h="0.022 * safeZoneH";
+            onCheckedChanged="missionNamespace setVariable ['mplus_keepPlacing',(_this select 1) == 1]";
+        };
+        class KeepTitle: mplus_Text
+        {
+            idc=-1; text="Keep placing"; sizeEx="0.015 * safeZoneH";
+            x=MP_W(0.170); y="0.562 * safeZoneH";
+            w=MP_W(0.061); h="0.022 * safeZoneH";
         };
         class Status: mplus_Text
         {

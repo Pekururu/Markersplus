@@ -47,17 +47,21 @@ private _colorIndex = 0;
 _colors lbSetCurSel _colorIndex;
 
 private _channels = _panel controlsGroupCtrl MP_CHANNEL;
-private _channelIndex = 0;
-private _current = missionNamespace getVariable ["mplus_defaultChannel",1];
+private _default = missionNamespace getVariable ["mplus_defaultChannel",1];
+private _values = [];
 {
     _x params ["_name","_channel"];
     if ([_channel] call mplus_fnc_channelAvailable) then {
         private _row = _channels lbAdd _name;
         _channels lbSetValue [_row,_channel];
-        if (_channel == _current) then {_channelIndex = _row};
+        _values pushBack _channel;
     };
 } forEach [["Local only (you)",-2],["Group",3],["Side",1],["Command",2],["Vehicle",4],["Global (everyone)",0]];
+// Prefer the last channel used, then the configured default, then Local.
+private _channelIndex = _values find (missionNamespace getVariable ["mplus_lastChannel",_default]);
+if (_channelIndex < 0) then {_channelIndex = (_values find _default) max 0};
 _channels lbSetCurSel _channelIndex;
+(_panel controlsGroupCtrl MP_KEEP) cbSetChecked (missionNamespace getVariable ["mplus_keepPlacing",false]);
 _display setVariable ["mplus_initializing",false];
 [_display] call mplus_fnc_filterMarkers;
 [_display,""] call mplus_fnc_selectMarker;

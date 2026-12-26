@@ -7,7 +7,11 @@ if (isNull _panel) exitWith {};
 [_display] call mplus_fnc_liveEdit;
 [_display] call mplus_fnc_syncEdits;
 private _options = [_display] call mplus_fnc_readOptions;
-if (_options isNotEqualTo []) then {missionNamespace setVariable ["mplus_lastOptions",_options]};
+if (_options isNotEqualTo []) then {
+    missionNamespace setVariable ["mplus_lastOptions",_options];
+    // An edited marker's channel must not become the default for new markers.
+    if ((_display getVariable ["mplus_selectedMarker",""]) == "") then {missionNamespace setVariable ["mplus_lastChannel",_options select 5]};
+};
 _display setVariable ["mplus_placing",false];
 _display setVariable ["mplus_duplicateStyle",[]];
 _display setVariable ["mplus_selectedMarker",""];
