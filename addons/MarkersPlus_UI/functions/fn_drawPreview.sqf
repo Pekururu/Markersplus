@@ -5,6 +5,7 @@ private _display = ctrlParent _map;
 if (!visibleMap) exitWith {};
 // Also catches paste/cut edits that do not produce a keyboard event.
 [_display] call mplus_fnc_liveEdit;
+[_display,false] call mplus_fnc_syncEdits;
 private _panel = _display displayCtrl MP_PANEL;
 private _selected = _display getVariable ["mplus_selectedMarker",""];
 if (_selected != "") then {

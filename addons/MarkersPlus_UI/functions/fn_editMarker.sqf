@@ -37,8 +37,12 @@ switch _action do {
         _marker setMarkerColorLocal _color;
         _marker setMarkerSizeLocal [_size,_size];
         _marker setMarkerDirLocal _direction;
-        if (_local) then {_marker setMarkerTextLocal _text} else {_marker setMarkerText _text};
-        [_marker] call mplus_fnc_syncAceMarker;
+        _marker setMarkerTextLocal _text;
+        // Keep slider drags and typing local; other players get one update after a pause.
+        if (!_local) then {
+            _display setVariable ["mplus_pendingSync",_marker];
+            _display setVariable ["mplus_syncDue",diag_tickTime + 0.3];
+        };
         (_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Changes saved automatically. Alt-drag moves.";
     };
     case "delete": {
