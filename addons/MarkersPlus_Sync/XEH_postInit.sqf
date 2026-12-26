@@ -1,7 +1,9 @@
 // The server stores contact reports and sends each one to players with access.
+#define MP_CHANGE_LIMIT 512
 if (!isServer) exitWith {};
 missionNamespace setVariable ["mplus_contactServer",createHashMap];
 missionNamespace setVariable ["mplus_contactServerRevision",0];
+missionNamespace setVariable ["mplus_contactChanges",[]];
 ["mplus_contactPublish",{
     params ["_unit","_marker","_record","_channel"];
     if (isNull _unit || {!isPlayer _unit} || {!(_channel in [0,1,2,3,4])}) exitWith {};
@@ -30,6 +32,8 @@ missionNamespace setVariable ["mplus_contactServerRevision",0];
     missionNamespace setVariable ["mplus_contactServerRevision",_revision];
     // Retain deletion tombstones so delayed updates cannot resurrect reports.
     _cache set [_marker,[_record,_scope,_revision]];
+    // Keep only recent marker names. The cache holds the latest record or tombstone.
+    mplus_contactChanges set [(_revision - 1) % MP_CHANGE_LIMIT,_marker];
     private _targets = allPlayers select {[_x,_scope] call mplus_fnc_contactAudience};
     ["mplus_contactReceive",[_marker,_record,_scope,_revision],_targets] call CBA_fnc_targetEvent;
 }] call CBA_fnc_addEventHandler;
@@ -43,13 +47,25 @@ missionNamespace setVariable ["mplus_contactAccess",createHashMap];
     private _known = missionNamespace getVariable ["mplus_contactAccess",createHashMap];
     if ((_known getOrDefault [owner _unit,[]]) isNotEqualTo _access) then {_since = -1};
     _known set [owner _unit,_access];
+    private _current = missionNamespace getVariable ["mplus_contactServerRevision",0];
+    if (_since == _current) exitWith {};
+    if (_since > _current || {_since != floor _since}) then {_since = -1};
     private _cache = missionNamespace getVariable ["mplus_contactServer",createHashMap];
+    private _markers = [];
+    if (_since < 0 || {_current - _since > MP_CHANGE_LIMIT}) then {
+        _markers = keys _cache;
+    } else {
+        for "_i" from _since to (_current - 1) do {
+            _markers pushBack (mplus_contactChanges select (_i % MP_CHANGE_LIMIT));
+        };
+        _markers = _markers arrayIntersect _markers;
+    };
     private _records = [];
     {
         (_cache get _x) params ["_record","_scope","_revision"];
         // A dedicated server's marker list is not a reliable deletion signal.
         if (_revision > _since && {[_unit,_scope] call mplus_fnc_contactAudience}) then {_records pushBack [_x,_record,_scope,_revision]};
-    } forEach +(keys _cache);
-    if (_since >= 0 && {_records isEqualTo []}) exitWith {};
-    ["mplus_contactSnapshot",[_records,missionNamespace getVariable ["mplus_contactServerRevision",0]],_unit] call CBA_fnc_targetEvent;
+    } forEach _markers;
+    // Advance the cursor even when every change was outside this player's scope.
+    ["mplus_contactSnapshot",[_records,_current],_unit] call CBA_fnc_targetEvent;
 }] call CBA_fnc_addEventHandler;
