@@ -15,6 +15,20 @@ class CfgFunctions
 {
     class mplus
     {
+        class Overlays
+        {
+            file="\markersplus_ui\functions\overlays";
+            class openOverlay {};
+            class closeOverlay {};
+            class overlayAction {};
+            class overlayInput {};
+            class overlaySpec {};
+            class readOverlay {};
+            class indexOverlay {};
+            class refreshOverlays {};
+            class drawOverlays {};
+            class drawGraphic {};
+        };
         class Map
         {
             file="\markersplus_ui\functions\map";

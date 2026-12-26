@@ -5,6 +5,10 @@
     true
 }, {}, [50,[true,true,false]]] call CBA_fnc_addKeybind;
 
+["MarkersPlus","overlays",[localize "STR_mplus_ov_Title",localize "STR_mplus_ov_Title"],{
+    if (isNull (call mplus_fnc_mapDisplay)) exitWith {false};
+    [] call mplus_fnc_openOverlay; true
+},{},[-1,[false,false,false]]] call CBA_fnc_addKeybind;
 ["MarkersPlus","contactReport",[localize "STR_mplus_ui_ContactReport",localize "STR_mplus_ui_OpenTheContactReportTool"],{
     [] call mplus_fnc_openContacts; true
 },{},[-1,[false,false,false]]] call CBA_fnc_addKeybind;

@@ -19,7 +19,7 @@ private _lines = [localize "STR_mplus_ui_Controls"];
         } forEach (_entry select 8);
     };
     _lines pushBack format ["%1: %2",_label,if (_keys isEqualTo []) then {localize "STR_mplus_ui_Unbound"} else {_keys joinString ", "}];
-} forEach [["togglePanel",localize "STR_mplus_ui_ToggleMarkerPanel"],["contactReport",localize "STR_mplus_ui_OpenContactReport"],["contactList",localize "STR_mplus_ui_ToggleContactList"],["savedPlans",localize "STR_mplus_ui_OpenSavedPlans"],["focusSearch",localize "STR_mplus_ui_FocusMarkerSearch"]];
+} forEach [["togglePanel",localize "STR_mplus_ui_ToggleMarkerPanel"],["overlays",localize "STR_mplus_ov_Overlays"],["contactReport",localize "STR_mplus_ui_OpenContactReport"],["contactList",localize "STR_mplus_ui_ToggleContactList"],["savedPlans",localize "STR_mplus_ui_OpenSavedPlans"],["focusSearch",localize "STR_mplus_ui_FocusMarkerSearch"]];
 _lines pushBack "";
 if (_tool == "markers") then {
     _lines append [localize "STR_mplus_ui_ClickPlaceMarkerTickKeep",format [localize "STR_mplus_ui_HoldSAndAimRotate",missionNamespace getVariable ["mplus_rotationDelay",0.5]],localize "STR_mplus_ui_HoldAnExistingMarkerAnd",localize "STR_mplus_ui_AltDoubleClickNextNumbered",localize "STR_mplus_ui_RightClickAnIconToggle",localize "STR_mplus_ui_DeleteDeleteSelectedMarker"];

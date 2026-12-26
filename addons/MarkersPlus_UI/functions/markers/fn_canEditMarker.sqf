@@ -1,5 +1,6 @@
 params ["_marker"];
 if !(_marker in allMapMarkers) exitWith {false};
+if (_marker in mplus_overlays) exitWith {false};
 if (markerShape _marker != "ICON" || {[_marker] call mplus_fnc_isContactName}) exitWith {false};
 private _symbol = (markerType _marker find "mplus_") == 0;
 // Personal markers: our symbols, plus vanilla icons loaded from plans. ACE's editor

@@ -27,6 +27,8 @@ private _failed = false;
     _marker setMarkerSizeLocal _size;
     if (_shape == "POLYLINE") then {_marker setMarkerPolylineLocal _line};
     if (_channel == -2) then {_marker setMarkerTextLocal _text} else {_marker setMarkerText _text};
+    if (_alpha == 0 && {_text find "M+1|" == 0}) then {[_marker] call mplus_fnc_indexOverlay};
+    if (_marker in mplus_overlays) then {continue};
     ace_markers_userPlacedMarkers pushBackUnique _marker;
     if (_channel == -2 && {_shape == "ICON"} && {_contact isEqualTo []}) then {
         private _personal = missionNamespace getVariable ["mplus_personalPlanIcons",[]];

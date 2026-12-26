@@ -2,6 +2,9 @@
 
 ## 1.0.0 (unreleased)
 
+- Draw phase lines, boundaries, axes of advance, objectives and areas of operations. Add unit symbols and timed notes, switch layers and reuse overlays in Saved Plans.
+- Silence MarkersPlus control sounds to prevent repeated clicks. Reuse marker tiles during searches and cache preview colors.
+
 - Choose a color palette and background transparency under Addon Options → MarkersPlus → Appearance.
 - Build all addons with HEMTT and retain the existing Workshop signing key, PBO names and prefixes.
 - Show the Saved plans controls hint and empty-list message in their correct places.

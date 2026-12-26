@@ -30,7 +30,14 @@ class mplus_Edit: RscEdit
     colorSelection[]={MP_ACCENT,0.42};
     colorBackground[]={MP_SLOT,1};
 };
+// Do not replay vanilla hover and selection samples while rebuilding the UI.
+#define MP_SILENT_BUTTON \
+    soundEnter[]={"",0,1}; \
+    soundPush[]={"",0,1}; \
+    soundClick[]={"",0,1}; \
+    soundEscape[]={"",0,1}
 #define MP_LIST_COLORS \
+    soundSelect[]={"",0,1}; \
     colorText[]={MP_TEXT,1}; \
     colorDisabled[]={MP_SECONDARY,1}; \
     colorSelect[]={MP_MAIN,1}; \
@@ -58,6 +65,8 @@ class mplus_Combo: RscCombo
     colorPicture[]={MP_TEXT,1};
     colorPictureSelected[]={MP_MAIN,1};
     colorPictureDisabled[]={MP_SECONDARY,1};
+    soundExpand[]={"",0,1};
+    soundCollapse[]={"",0,1};
     wholeHeight="0.25 * safeZoneH";
 };
 class mplus_Slider: RscXSliderH
@@ -69,6 +78,7 @@ class mplus_Slider: RscXSliderH
 };
 class mplus_Checkbox: RscCheckBox
 {
+    MP_SILENT_BUTTON;
     color[]={MP_TEXT,1};
     colorFocused[]={MP_ACCENT,1};
     colorHover[]={MP_ACCENT,1};
@@ -82,6 +92,7 @@ class mplus_Checkbox: RscCheckBox
 };
 class mplus_Button: RscButton
 {
+    MP_SILENT_BUTTON;
     sizeEx="0.018 * safeZoneH";
     colorText[]={MP_TEXT,1};
     colorDisabled[]={MP_SECONDARY,1};

@@ -8,6 +8,7 @@ if (isNull (call mplus_fnc_mapDisplay)) exitWith {
 };
 private _display = call mplus_fnc_mapDisplay;
 if (_marker != "" && {!([_marker] call mplus_fnc_isContact)}) exitWith {};
+[_display] call mplus_fnc_closeOverlay;
 [_display] call mplus_fnc_closePanel;
 private _panel = _display displayCtrl MP_CONTACT_PANEL;
 private _createdPanel = isNull _panel;

@@ -1,6 +1,177 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="MarkersPlus">
     <Package name="MarkersPlus_UI">
+        <Key ID="STR_mplus_ov_AO">
+            <English>Area of operations</English>
+        </Key>
+        <Key ID="STR_mplus_ov_AXIS">
+            <English>Axis of advance</English>
+        </Key>
+        <Key ID="STR_mplus_ov_BND">
+            <English>Boundary</English>
+        </Key>
+        <Key ID="STR_mplus_ov_BadTime">
+            <English>Enter a valid 24-hour time or leave it blank.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Battalion">
+            <English>Battalion</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Brigade">
+            <English>Brigade</English>
+        </Key>
+        <Key ID="STR_mplus_ov_CannotDelete">
+            <English>Only the creator can delete this graphic.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Center">
+            <English>Locate</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Channel">
+            <English>Sharing</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Close">
+            <English>Close overlays</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Color">
+            <English>Color</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Company">
+            <English>Company</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Confirm">
+            <English>Click Delete again within 5 seconds.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Count">
+            <English>%1 points</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Delete">
+            <English>Delete</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Distinct">
+            <English>Choose a different point.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Error">
+            <English>Could not create the overlay.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Friendly">
+            <English>Friendly</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Hostile">
+            <English>Hostile</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Independent">
+            <English>Independent</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Kind">
+            <English>Graphic</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Level">
+            <English>Echelon</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Limit">
+            <English>Maximum of 64 points per graphic.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Lines">
+            <English>Graphics</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Missing">
+            <English>Enter a designation or note without the | character.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_NOTE">
+            <English>Annotation</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Name">
+            <English>Designation or note</English>
+        </Key>
+        <Key ID="STR_mplus_ov_NeedArea">
+            <English>Click three or more points. Place closes the area.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_NeedLine">
+            <English>Click two or more map points, then Place.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_NeedPoint">
+            <English>Click the map to set the position, then Place.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_None">
+            <English>None</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Notes">
+            <English>Notes</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Now">
+            <English>Now</English>
+        </Key>
+        <Key ID="STR_mplus_ov_OBJ">
+            <English>Objective</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Overlays">
+            <English>Overlays</English>
+        </Key>
+        <Key ID="STR_mplus_ov_PL">
+            <English>Phase line</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Placed">
+            <English>Placed %1</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Planned">
+            <English>Planned</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Platoon">
+            <English>Platoon</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Present">
+            <English>Present</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Regiment">
+            <English>Regiment</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Removed">
+            <English>Overlay deleted.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Reset">
+            <English>Clear</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Role">
+            <English>Unit type</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Save">
+            <English>Place</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Section">
+            <English>Section</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Side">
+            <English>Affiliation</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Squad">
+            <English>Squad</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Status">
+            <English>Status</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Team">
+            <English>Team</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Time">
+            <English>Time (HH:MM)</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Title">
+            <English>Map overlays</English>
+        </Key>
+        <Key ID="STR_mplus_ov_UNIT">
+            <English>Unit</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Unavailable">
+            <English>This channel or symbol is unavailable.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Undo">
+            <English>Undo point</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Units">
+            <English>Units</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Visibility">
+            <English>Show layers</English>
+        </Key>
         <Key ID="STR_mplus_ui_AContactReportHasMissing">
             <English>A contact report has missing details. Reopen its report before saving this plan.</English>
         </Key>

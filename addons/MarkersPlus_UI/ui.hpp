@@ -21,13 +21,20 @@ class mplus_Panel: RscControlsGroupNoScrollbars
             idc=MP_TITLE; text="$STR_mplus_ui_Markers";
             font="RobotoCondensedBold";
             x=MP_W(0.009); y="0.009 * safeZoneH";
-            w=MP_W(0.125); h="0.032 * safeZoneH";
+            w=MP_W(0.088); h="0.032 * safeZoneH";
+        };
+        class Overlays: mplus_Button
+        {
+            idc=-1; text="$STR_mplus_ov_Overlays"; tooltip="$STR_mplus_ov_Title";
+            x=MP_W(0.100); y="0.009 * safeZoneH";
+            w=MP_W(0.056); h="0.032 * safeZoneH";
+            onButtonClick="[] call mplus_fnc_openOverlay";
         };
         class Plans: mplus_Button
         {
             idc=MP_PLANS; text="$STR_mplus_ui_Plans"; tooltip="$STR_mplus_ui_SaveAndLoadYourMap";
-            x=MP_W(0.143); y="0.009 * safeZoneH";
-            w=MP_W(0.057); h="0.032 * safeZoneH";
+            x=MP_W(0.161); y="0.009 * safeZoneH";
+            w=MP_W(0.039); h="0.032 * safeZoneH";
             onButtonClick="[] call mplus_fnc_openPlans";
         };
         class Close: mplus_Button
@@ -197,6 +204,7 @@ class mplus_Panel: RscControlsGroupNoScrollbars
     };
 };
 
+#include "overlays.hpp"
 #include "plans.hpp"
 
 #include "contacts.hpp"

@@ -8,7 +8,7 @@ private _contactRecords = missionNamespace getVariable ["mplus_contactRecords",c
     private _own = [_x] call mplus_fnc_ownsMapMarker;
     // Player markers use native names; anything else belongs to the mission.
     private _include = if (_saveAll) then {
-        markerAlpha _x > 0 && {_own || {(_x find "_USER_DEFINED #") == 0}}
+        (markerAlpha _x > 0 || {_x in mplus_overlays && {mplus_layers select ((mplus_overlays get _x) select 7)}}) && {_own || {(_x find "_USER_DEFINED #") == 0}}
     } else {_own};
     if (_include && {markerShape _x in ["ICON","RECTANGLE","ELLIPSE","POLYLINE"]}) then {
         private _contact = [];

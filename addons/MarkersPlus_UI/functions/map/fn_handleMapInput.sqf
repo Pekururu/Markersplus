@@ -3,6 +3,7 @@ disableSerialization;
 params ["_mode","_event"];
 _event params ["_map","_button","_x","_y","_shift","_ctrl","_alt"];
 private _display = ctrlParent _map;
+if (!isNull (_display displayCtrl MP_OVERLAY)) exitWith {[_mode,_event] call mplus_fnc_overlayInput};
 if (!isNull (_display displayCtrl MP_CONTACT_PANEL)) exitWith {[_mode,_event] call mplus_fnc_contactMapInput};
 private _panel = _display displayCtrl MP_PANEL;
 // Ignore panel clicks; numbered placement shares ACE's Alt-double-click gesture.

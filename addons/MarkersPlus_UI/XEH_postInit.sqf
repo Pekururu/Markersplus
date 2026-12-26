@@ -2,6 +2,13 @@
 if (!hasInterface) exitWith {};
 mplus_colors = call mplus_fnc_colors;
 call mplus_fnc_initContacts;
+mplus_layers = [true,true,true];
+mplus_overlays = createHashMap;
+{[_x,false,true] call mplus_fnc_indexOverlay} forEach allMapMarkers;
+{
+    addMissionEventHandler [_x,{[_this select 0] call mplus_fnc_indexOverlay}];
+} forEach ["MarkerCreated","MarkerUpdated"];
+addMissionEventHandler ["MarkerDeleted",{[_this select 0,true] call mplus_fnc_indexOverlay}];
 
 // ACE's mover asks this event before broadcasting the final position. Personal
 // markers use its drag gesture but commit locally after ACE finishes cleanup.
@@ -45,7 +52,7 @@ missionNamespace setVariable ["mplus_markerSerial", 0];
 
 addMissionEventHandler ["Map", {
     params ["_opened"];
-    if (!_opened) exitWith {[findDisplay 12] call mplus_fnc_closePanel; [findDisplay 12] call mplus_fnc_closeContacts};
+    if (!_opened) exitWith {[findDisplay 12] call mplus_fnc_closePanel; [findDisplay 12] call mplus_fnc_closeContacts; [findDisplay 12] call mplus_fnc_closeOverlay};
     [] call mplus_fnc_requestContacts;
     [{!isNull findDisplay 12 || {!visibleMap}}, {
         if (visibleMap) then {[findDisplay 12] call mplus_fnc_attachMap};

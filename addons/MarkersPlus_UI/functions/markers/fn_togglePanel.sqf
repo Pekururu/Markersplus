@@ -4,6 +4,7 @@ params [["_openOnly",false]];
 private _display = call mplus_fnc_mapDisplay;
 if (isNull _display || {isNull player}) exitWith {};
 if (!isNull (_display displayCtrl MP_PANEL)) exitWith {if (!_openOnly) then {[_display] call mplus_fnc_closePanel}};
+[_display] call mplus_fnc_closeOverlay;
 [_display] call mplus_fnc_closeContacts;
 [_display] call mplus_fnc_attachMap;
 private _panel = _display ctrlCreate ["mplus_Panel",MP_PANEL];

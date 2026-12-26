@@ -269,7 +269,7 @@
             <English>Mark a passage through friendly lines.</English>
         </Key>
         <Key ID="STR_mplus_purpose_phaseline">
-            <English>Mark a reference line for coordinating movement.</English>
+            <English>Place a reference point, or choose Overlays to draw a named phase line.</English>
         </Key>
         <Key ID="STR_mplus_purpose_r3p">
             <English>Mark a rearm, refuel, and resupply location.</English>
