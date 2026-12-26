@@ -1,0 +1,10 @@
+onLoadName="MarkersPlus | Northern Light";
+onLoadMission="Interactive map showcase on Stratis";
+author="MarkersPlus";
+briefing=0;
+debriefing=0;
+disabledAI=1;
+respawn=0;
+skipLobby=1;
+joinUnassigned=0;
+class Header {gameType=Coop; minPlayers=1; maxPlayers=1;};
