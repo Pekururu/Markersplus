@@ -2,7 +2,7 @@
 disableSerialization;
 params ["_map"];
 private _display = ctrlParent _map;
-if (!visibleMap) exitWith {};
+if (isNull (call mplus_fnc_mapDisplay)) exitWith {};
 // Also catches paste/cut edits that do not produce a keyboard event.
 [_display] call mplus_fnc_liveEdit;
 [_display,false] call mplus_fnc_syncEdits;

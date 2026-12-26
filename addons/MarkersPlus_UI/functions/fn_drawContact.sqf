@@ -3,7 +3,7 @@ disableSerialization;
 params ["_map"];
 private _display = ctrlParent _map;
 private _panel = _display displayCtrl MP_CONTACT_PANEL;
-if (!visibleMap || {isNull _panel}) exitWith {};
+if (isNull _panel || {isNull (call mplus_fnc_mapDisplay)}) exitWith {};
 private _selected = _display getVariable ["mplus_contactSelected",""];
 if (_selected != "" && {!(_selected in allMapMarkers)}) exitWith {
     [_display] call mplus_fnc_closeContacts;

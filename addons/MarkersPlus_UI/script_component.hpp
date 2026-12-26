@@ -6,6 +6,9 @@
 #define MP_W(FACTOR) MP_QUOTE(FACTOR * MP_UI_W)
 #define MP_CENTER_X(FACTOR) MP_QUOTE(safeZoneX + 0.5 * safeZoneW + (FACTOR - 0.5) * MP_UI_W)
 
+// Single-player, multiplayer host and multiplayer client briefing screens.
+#define MP_BRIEFING_IDDS [37,52,53]
+
 #define MP_BUTTON 81000
 #define MP_PANEL 81001
 #define MP_SEARCH 81010
