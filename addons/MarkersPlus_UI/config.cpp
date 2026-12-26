@@ -74,6 +74,7 @@ class CfgFunctions
             class canEditContact {};
             class publishContact {};
             class receiveContact {};
+            class requestContacts {};
             class validateContact {};
             class contactAppearance {};
             class contactTypes {};
