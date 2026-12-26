@@ -1,7 +1,8 @@
 #include "\markersplus_ui\script_component.hpp"
 disableSerialization;
 // ACE map gestures are optional. Suppress their local runtime gate, without
-// writing CBA settings or removing ACE's input handlers.
+// writing CBA settings or removing ACE's input handlers. Every ACE handler checks
+// that gate, so call this when a panel opens or closes instead of every frame.
 if (!hasInterface || {isNil "ace_map_gestures_enabled"}) exitWith {};
 private _display = findDisplay 12;
 private _active = !isNull findDisplay MP_PLANS_DISPLAY;
@@ -18,8 +19,6 @@ if (_active) then {
     if (!_paused) then {
         missionNamespace setVariable ["mplus_mapGesturesPrevious",ace_map_gestures_enabled];
         missionNamespace setVariable ["mplus_mapGesturesPaused",true];
-        private _handle = [{call mplus_fnc_updateMapGestures},0] call CBA_fnc_addPerFrameHandler;
-        missionNamespace setVariable ["mplus_mapGesturesHandle",_handle];
     };
     ace_map_gestures_enabled = false;
 } else {
@@ -29,8 +28,6 @@ if (_active) then {
         missionNamespace getVariable ["mplus_mapGesturesPrevious",false]
     } else {_configured};
     missionNamespace setVariable ["mplus_mapGesturesPaused",false];
-    [missionNamespace getVariable ["mplus_mapGesturesHandle",-1]] call CBA_fnc_removePerFrameHandler;
-    missionNamespace setVariable ["mplus_mapGesturesHandle",-1];
 };
 // Never resume an old held gesture. A fresh map click starts the next one.
 ace_map_gestures_EnableTransmit = false;

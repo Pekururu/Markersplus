@@ -55,6 +55,7 @@ private _fillCombo = {
 };
 private _typeControl = _display displayCtrl MP_CONTACT_TYPE;
 lbClear _typeControl;
+_display setVariable ["mplus_contactIconsFor",objNull];
 {
     _x params ["_key","_name"];
     private _row = _typeControl lbAdd _name;

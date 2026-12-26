@@ -80,6 +80,7 @@ class CfgFunctions
             class forgetContact {};
             class openContactList {};
             class refreshContactList {};
+            class queueContactList {};
             class selectContactList {};
 
 

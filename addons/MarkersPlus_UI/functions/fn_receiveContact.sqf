@@ -23,6 +23,7 @@ if (_record isNotEqualTo [] && {!([_record] call mplus_fnc_validateContact)}) ex
 private _records = missionNamespace getVariable ["mplus_contactRecords",createHashMap];
 private _scopes = missionNamespace getVariable ["mplus_contactScopes",createHashMap];
 _revisions set [_marker,_revision];
+call mplus_fnc_queueContactList;
 if (_scope isNotEqualTo []) then {_scopes set [_marker,_scope]};
 if (_scope isNotEqualTo [] && {!([player,_scope] call mplus_fnc_contactAudience)}) exitWith {_records deleteAt _marker};
 if (_record isEqualTo []) exitWith {_records deleteAt _marker};
