@@ -116,4 +116,4 @@ if (_createdPanel) then {
     }];
     _display setVariable ["mplus_contactRelease",_release];
 };
-["mplus_contactRequest",[player]] call CBA_fnc_serverEvent;
+[_missing] call mplus_fnc_requestContacts;

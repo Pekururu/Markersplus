@@ -45,7 +45,7 @@ missionNamespace setVariable ["mplus_markerSerial", 0];
 addMissionEventHandler ["Map", {
     params ["_opened"];
     if (!_opened) exitWith {[findDisplay 12] call mplus_fnc_closePanel; [findDisplay 12] call mplus_fnc_closeContacts};
-    ["mplus_contactRequest",[player]] call CBA_fnc_serverEvent;
+    [] call mplus_fnc_requestContacts;
     [{!isNull findDisplay 12 || {!visibleMap}}, {
         if (visibleMap) then {[findDisplay 12] call mplus_fnc_attachMap};
     }, [], 2] call CBA_fnc_waitUntilAndExecute;
