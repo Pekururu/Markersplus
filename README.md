@@ -27,3 +27,7 @@ Change preferences under **Addon Options → MarkersPlus** and shortcuts under *
 For full shared contact reports in multiplayer, install MarkersPlus on the server and clients.
 
 Found a problem or have a suggestion? [Open an issue](https://github.com/Pekururu/Markersplus/issues).
+
+## License
+
+Copyright 2026 Pek. [Arma Public License Share Alike](https://www.bohemia.net/en/licenses/arma-public-license-share-alike) (APL-SA).

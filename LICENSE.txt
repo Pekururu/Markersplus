@@ -1,0 +1,9 @@
+MarkersPlus
+Copyright (c) 2026 Pek
+
+This work is licensed under the Arma Public License Share Alike (APL-SA).
+https://www.bohemia.net/en/licenses/arma-public-license-share-alike
+
+Credit Pek and identify any changes. Use this work only for noncommercial
+purposes in the Arma series. Share adaptations under the same license.
+See the linked license for the full terms.
