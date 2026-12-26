@@ -10,6 +10,10 @@ Player-facing text lives in the `stringtable.xml` of each addon. To translate, a
 
 Edit the SVG masters in [artwork/icons](artwork/icons), then run `python tools/build_icons.py`. It renders all icons with Edge or Chrome and writes the `_ca.paa` textures. It needs Python with Pillow and HEMTT.
 
+## PBO prefixes
+
+Keep the short prefixes. The CBA convention (`z\markersplus\addons\...`) would avoid name clashes, but `markersplus` is already distinctive, and changing it breaks every external reference to our textures and functions by path. HEMTT's `INVALID-PBOPREFIX` warning is expected. Reconsider only for a v2.0 that breaks compatibility for another reason.
+
 ## In-game tests
 
 Use a disposable multiplayer session. Run each script in [tests](tests) with Execute Local. The label, contact and plan tests need no open map. For the rotation test, open the map and marker panel and release the mouse. For the slider test, open the panel with no marker selected. Check the RPT for empty failure lists. Verify shared edits with a second player.
