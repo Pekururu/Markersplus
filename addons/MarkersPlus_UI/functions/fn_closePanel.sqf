@@ -25,4 +25,8 @@ private _releaseHandler = _display getVariable ["mplus_releaseHandler",-1];
 if (_releaseHandler >= 0) then {_display displayRemoveEventHandler ["MouseButtonUp",_releaseHandler]};
 _display setVariable ["mplus_releaseHandler",-1];
 // Defer deletion: ctrlDelete must not destroy the currently executing button event.
-[{if (!isNull (_this select 0)) then {ctrlDelete (_this select 0)}},[_panel]] call CBA_fnc_execNextFrame;
+[{
+    params ["_panel"];
+    if (!isNull _panel) then {_panel ctrlShow false; ctrlDelete _panel};
+    call mplus_fnc_updateMapGestures;
+},[_panel]] call CBA_fnc_execNextFrame;

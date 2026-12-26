@@ -18,4 +18,8 @@ if (_draw >= 0 && {!isNull _map}) then {_map ctrlRemoveEventHandler ["Draw",_dra
     _display setVariable [_x select 0,-1];
 } forEach [["mplus_contactKey","KeyDown"],["mplus_contactRelease","MouseButtonUp"]];
 _display setVariable ["mplus_contactDraw",-1];
-[{if (!isNull (_this select 0)) then {ctrlDelete (_this select 0)}},[_panel]] call CBA_fnc_execNextFrame;
+[{
+    params ["_panel"];
+    if (!isNull _panel) then {_panel ctrlShow false; ctrlDelete _panel};
+    call mplus_fnc_updateMapGestures;
+},[_panel]] call CBA_fnc_execNextFrame;
