@@ -27,6 +27,12 @@ if (!hasInterface) exitWith {};
     if (_setting == "ace_map_gestures_enabled") then {call mplus_fnc_updateMapGestures};
 }] call CBA_fnc_addEventHandler;
 
+// Addons loaded after us can replace the marker dialog's events. Fall back to closing it.
+if ((getText (configFile >> "RscDisplayInsertMarker" >> "onLoad")) find "mplus_fnc_insertMarkerEvent" < 0) then {
+    missionNamespace setVariable ["mplus_dialogReplaced",true];
+    diag_log "[MarkersPlus] Another addon replaced the marker dialog's onLoad event. Using the fallback for double-clicks on MarkersPlus markers.";
+};
+
 private _markers = [];
 {
     private _name = getText (_x >> "name");

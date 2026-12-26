@@ -47,6 +47,8 @@ class CfgFunctions
             class showPurpose {};
             class layoutPanel {};
             class routeMarkerDialog {};
+            class insertMarkerEvent {};
+            class suppressMarkerDialog {};
             class isLocalMarker {};
             class syncAceMarker {};
             class liveEdit {};
@@ -111,6 +113,6 @@ class Extended_PostInit_EventHandlers
 // Route our markers before ACE installs its preview/editor handlers.
 class RscDisplayInsertMarker
 {
-    onLoad="if !(_this call mplus_fnc_routeMarkerDialog) then {_this call ace_markers_fnc_initInsertMarker}";
-    onUnload="if !((_this select 0) getVariable ['mplus_routed',false]) then {_this call ace_markers_fnc_placeMarker}";
+    onLoad="['onLoad',_this] call mplus_fnc_insertMarkerEvent";
+    onUnload="['onUnload',_this] call mplus_fnc_insertMarkerEvent";
 };
