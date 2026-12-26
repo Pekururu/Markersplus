@@ -1,4 +1,4 @@
-private _colors = call compile preprocessFileLineNumbers "\markersplus_ui\functions\fn_markerColors.sqf";
+private _colors = call compile preprocessFileLineNumbers "\markersplus_ui\functions\markers\fn_markerColors.sqf";
 private _classes = _colors apply {_x select 0};
 private _names = _colors apply {_x select 1};
 ["mplus_defaultColor", "LIST", ["Default colour", "Colour used when opening a new marker panel."], ["MarkersPlus","Markers"],

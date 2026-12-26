@@ -15,77 +15,98 @@ class CfgFunctions
 {
     class mplus
     {
-        class UI
+        class Map
         {
-            file="\markersplus_ui\functions";
+            file="\markersplus_ui\functions\map";
             class mapDisplay {};
             class attachMap {};
             class attachBriefing {};
             class updateMapGestures {};
             class updateInterface {};
+            class initKeybinds {};
+            class addSelfActions {};
             class controlsHint {};
-            class togglePanel {};
-            class closePanel {};
-            class filterMarkers {};
-            class readOptions {};
-            class channelAvailable {};
-            class setPlacement {};
-            class drawPreview {};
-            class drawSelection {};
             class handleMapInput {};
-            class placeMarker {};
-            class placeNumbered {};
-            class nextMarkerLabel {};
-            class deleteLocalMarker {};
-            class canEditMarker {};
             class markerAtCursor {};
-            class selectMarker {};
-            class editMarker {};
-            class markerColors {};
-            class markerColor {};
-            class chooseSymbol {};
-            class rotationGesture {};
-            class showPurpose {};
-            class layoutPanel {};
+            class drawSelection {};
+            class deleteLocalMarker {};
             class routeMarkerDialog {};
             class insertMarkerEvent {};
             class suppressMarkerDialog {};
-            class isLocalMarker {};
-            class syncAceMarker {};
+            class channelAvailable {};
+        };
+        class Markers
+        {
+            file="\markersplus_ui\functions\markers";
+            class togglePanel {};
+            class closePanel {};
+            class layoutPanel {};
+            class filterMarkers {};
+            class chooseSymbol {};
+            class showPurpose {};
+            class toggleFavorite {};
+            class readOptions {};
+            class setPlacement {};
+            class drawPreview {};
+            class rotationGesture {};
+            class placeMarker {};
+            class placeNumbered {};
+            class nextMarkerLabel {};
+            class selectMarker {};
+            class editMarker {};
             class liveEdit {};
             class syncEdits {};
-            class untrackMarker {};
-            class markerChannel {};
-            class toggleFavorite {};
+            class canEditMarker {};
             class ownsMapMarker {};
+            class isLocalMarker {};
+            class markerChannel {};
             class newMarkerName {};
+            class untrackMarker {};
+            class syncAceMarker {};
+            class markerColors {};
+            class markerColor {};
+        };
+        class Plans
+        {
+            file="\markersplus_ui\functions\plans";
             class openPlans {};
             class refreshPlans {};
             class planAction {};
+            class capturePlan {};
+            class loadPlan {};
+            class undoPlan {};
+            class savedPlans {};
             class validatePlan {};
+        };
+        class Contacts
+        {
+            file="\markersplus_ui\functions\contacts";
+            class initContacts {};
+            class requestContacts {};
+            class receiveContact {};
+            class publishContact {};
+            class forgetContact {};
+            class isContact {};
+            class canEditContact {};
             class openContacts {};
+            class addContactHandlers {};
+            class fillContactForm {};
             class closeContacts {};
             class contactAction {};
+            class toggleContactStatus {};
+            class submitContact {};
             class readContact {};
             class formatContact {};
+            class contactAppearance {};
             class refreshContact {};
+            class refreshContactTypes {};
+            class refreshContactPreview {};
             class contactMapInput {};
             class drawContact {};
-            class isContact {};
-            class initContacts {};
-            class canEditContact {};
-            class publishContact {};
-            class receiveContact {};
-            class requestContacts {};
-            class contactAppearance {};
-            class savedPlans {};
-            class forgetContact {};
             class openContactList {};
             class refreshContactList {};
             class queueContactList {};
             class selectContactList {};
-
-
         };
     };
 };
