@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M 4 128 H 22 M 72 128 H 100 L 143 102 L 165 166 L 187 102 L 226 127" fill="none" stroke="white" stroke-width="16"/>
+  <path d="M 252 128 L 218 156 L 218 100 Z" fill="white"/>
+  <text x="48" y="150.2" fill="white" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="62">F</text>
+</svg>

@@ -18,3 +18,4 @@
 - Choose between saving only your own markers or all visible player markers in a plan, with a clear message when there is nothing to save.
 - Add a Keep placing option for several markers in a row, and remember the last sharing channel during a mission.
 - License MarkersPlus under APL-SA.
+- Redraw all 50 marker icons from vector masters with consistent line weights and clean edges.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M 30 94 V 52 H 186 M 30 162 V 204 H 186" fill="none" stroke="white" stroke-width="20"/>
+  <path d="M 246 52 L 186 87 L 186 17 Z" fill="white"/>
+  <path d="M 246 204 L 186 239 L 186 169 Z" fill="white"/>
+  <text x="31" y="153.8" fill="white" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="72">B</text>
+</svg>

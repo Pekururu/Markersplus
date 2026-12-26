@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M 20 30 H 164 A 63 63 0 0 1 227 93 V 144" fill="none" stroke="white" stroke-width="20"/>
+  <text x="227" y="207.8" fill="white" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="72">T</text>
+  <path d="M 202 222 L 252 222 L 227 246 Z" fill="white"/>
+</svg>
