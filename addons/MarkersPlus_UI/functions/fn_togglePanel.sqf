@@ -7,7 +7,7 @@ if (!isNull (_display displayCtrl MP_PANEL)) exitWith {if (!_openOnly) then {[_d
 [_display] call mplus_fnc_closeContacts;
 [_display] call mplus_fnc_attachMap;
 private _panel = _display ctrlCreate ["mplus_Panel",MP_PANEL];
-_panel ctrlSetPosition [safeZoneX + safeZoneW * 0.71, safeZoneY + safeZoneH * 0.18, safeZoneW * 0.24, safeZoneH * 0.64];
+_panel ctrlSetPosition [safeZoneX + safeZoneW - 0.29 * MP_UI_W,safeZoneY + safeZoneH * 0.18,0.24 * MP_UI_W,safeZoneH * 0.64];
 _panel ctrlCommit 0;
 [_panel controlsGroupCtrl MP_CONTROLS,"markers"] call mplus_fnc_controlsHint;
 call mplus_fnc_updateMapGestures;

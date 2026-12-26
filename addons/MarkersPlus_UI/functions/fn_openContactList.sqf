@@ -17,7 +17,7 @@ if (!isNull _panel) exitWith {
 };
 _panel = _display ctrlCreate ["mplus_ContactListPanel",MP_CONTACT_LIST_PANEL];
 // Attach directly to the left edge and top of the report panel.
-_panel ctrlSetPosition [safeZoneX + .27 * safeZoneW,safeZoneY + .18 * safeZoneH,.44 * safeZoneW,.36 * safeZoneH];
+_panel ctrlSetPosition [safeZoneX + safeZoneW - .73 * MP_UI_W,safeZoneY + .18 * safeZoneH,.44 * MP_UI_W,.36 * safeZoneH];
 _panel ctrlCommit 0;
 _display setVariable ["mplus_contactListRows",[]];
 _display setVariable ["mplus_contactListInit",false];
