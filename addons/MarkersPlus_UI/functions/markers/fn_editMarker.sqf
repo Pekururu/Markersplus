@@ -24,7 +24,7 @@ switch _action do {
         if (_options isEqualTo []) exitWith {
             (_panel controlsGroupCtrl MP_STATUS) ctrlSetText localize "STR_mplus_ui_ChooseASizeBetween0";
         };
-        [_display,""] call mplus_fnc_selectMarker;
+        [_display,"",true] call mplus_fnc_selectMarker;
         _display setVariable ["mplus_duplicateStyle",_style];
         [_display,true] call mplus_fnc_setPlacement;
         (_panel controlsGroupCtrl MP_TITLE) ctrlSetText localize "STR_mplus_ui_DuplicateMarker";
