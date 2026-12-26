@@ -29,11 +29,11 @@ private _tiles = [];
     _tile ctrlSetText _icon;
     private _favorite = _class in (profileNamespace getVariable ["mplus_favorites",[]]);
     _tile ctrlSetTooltip format [if (_favorite) then {localize "STR_mplus_ui_RightClickToRemoveFavorite"} else {localize "STR_mplus_ui_RightClickToAddFavorite"},_name];
-    if (_favorite) then {_tile ctrlSetTextColor [MP_RGB_FAVORITE,1]};
+    if (_favorite) then {_tile ctrlSetTextColor [MP_ACCENT,1]};
     _tile ctrlSetPosition [(_forEachIndex % 5) * 0.042 * MP_UI_W,
         floor (_forEachIndex / 5) * 0.050 * safeZoneH,0.038 * MP_UI_W,0.046 * safeZoneH];
     _tile ctrlCommit 0;
-    if (_class == _selected) then {_tile ctrlSetBackgroundColor [MP_RGB_SELECTED,1]};
+    if (_class == _selected) then {_tile ctrlSetBackgroundColor [MP_SELECTED,1]};
     _tile ctrlAddEventHandler ["MouseButtonDown",{
         params ["_tile","_button"];
         if (_button != 1) exitWith {false};

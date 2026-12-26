@@ -6,19 +6,7 @@
 #define MP_W(FACTOR) MP_QUOTE(FACTOR * MP_UI_W)
 #define MP_CENTER_X(FACTOR) MP_QUOTE(safeZoneX + 0.5 * safeZoneW + (FACTOR - 0.5) * MP_UI_W)
 
-// Shared colours without alpha, for {MP_RGB_X,1} in config and [MP_RGB_X,1] in scripts.
-#define MP_RGB_PANEL 0.07,0.08,0.09
-#define MP_RGB_LIST 0.10,0.11,0.12
-#define MP_RGB_TILE 0.14,0.15,0.16
-#define MP_RGB_FIELD 0.15,0.16,0.17
-#define MP_RGB_ACTIVE 0.28,0.30,0.32
-#define MP_RGB_SELECTED 0.40,0.32,0.10
-#define MP_RGB_TEXT 0.94,0.94,0.94
-#define MP_RGB_MUTED 0.63,0.65,0.62
-#define MP_RGB_DISABLED 0.55,0.55,0.55
-#define MP_RGB_ACCENT 1,0.7294118,0.1490196
-#define MP_RGB_FAVORITE 1,0.85,0.35
-#define MP_RGB_HIGHLIGHT 1,0.85,0.15
+#include "palette.hpp"
 
 // Single-player, multiplayer host and multiplayer client briefing screens.
 #define MP_BRIEFING_IDDS [37,52,53]

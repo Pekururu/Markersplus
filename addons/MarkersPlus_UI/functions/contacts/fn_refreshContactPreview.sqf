@@ -5,11 +5,18 @@ params ["_display","_record","_position","_missing"];
 private _y = [.287,.422] select (_display getVariable ["mplus_contactDetails",false]);
 private _title = _display displayCtrl MP_CONTACT_PREVIEW_TITLE;
 private _pos = ctrlPosition _title; _pos set [1,_y * safeZoneH]; _title ctrlSetPosition _pos; _title ctrlCommit 0;
-private _preview = text localize "STR_mplus_ui_PickTheObservedLocationOn";
-if (_missing) then {_preview = text localize "STR_mplus_ui_FullReportDetailsAreUnavailable"} else {
-    if (_record isEqualTo []) then {_preview = text localize "STR_mplus_ui_EnterACountUsingDigits"} else {
-        if (_position isNotEqualTo []) then {_preview = ([_record,_position] call mplus_fnc_formatContact) select 2};
-    };
+private _preview = if (_missing || {_record isEqualTo []}) then {
+    private _warning = text (if (_missing) then {localize "STR_mplus_ui_FullReportDetailsAreUnavailable"} else {localize "STR_mplus_ui_EnterACountUsingDigits"});
+    _warning setAttributes ["color",[MP_INVALID,1] call BIS_fnc_colorRGBAtoHTML];
+    _warning
+} else {
+    if (_position isEqualTo []) then {
+        private _prompt = text localize "STR_mplus_ui_PickTheObservedLocationOn";
+        _prompt setAttributes ["color",MP_TEXT_HTML];
+        _prompt
+    } else {
+        ([_record,_position] call mplus_fnc_formatContact) select 2
+    }
 };
 // Fit the content instead of reserving a tall scrollable blank area.
 private _text = _display displayCtrl MP_CONTACT_PREVIEW;

@@ -39,7 +39,7 @@ lnbClear _list;
     private _row = _list lnbAddRow _cells;
     _list lnbSetData [[_row,0],_marker];
     if (_disabled) then {
-        for "_column" from 0 to 4 do {_list lnbSetColor [[_row,_column],[MP_RGB_DISABLED,1]]};
+        for "_column" from 0 to 4 do {_list lnbSetColor [[_row,_column],_panel getVariable "mplus_disabledColor"]};
     };
     if (_marker == _selected) then {_selection = _row};
 } forEach _rows;

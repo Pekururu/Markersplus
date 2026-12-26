@@ -20,5 +20,6 @@ private _favoriteButton = _panel controlsGroupCtrl MP_FAVORITE;
 _favoriteButton setVariable ["mplus_type",_selectedType];
 private _favorite = _selectedType in (profileNamespace getVariable ["mplus_favorites",[]]);
 _favoriteButton ctrlSetText (["+","*"] select _favorite);
+_favoriteButton ctrlSetTextColor ([[MP_TEXT,1],[MP_ACCENT,1]] select _favorite);
 _favoriteButton ctrlSetTooltip ([localize "STR_mplus_ui_AddSelectedSymbolToFavorites",localize "STR_mplus_ui_RemoveSelectedSymbolFromFavorites"] select _favorite);
 _favoriteButton ctrlEnable ((_selectedType find "mplus_") == 0);

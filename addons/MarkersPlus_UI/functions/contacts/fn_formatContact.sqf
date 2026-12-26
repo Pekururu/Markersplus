@@ -1,3 +1,4 @@
+#include "\markersplus_ui\script_component.hpp"
 // Return [short map label, full readable report, compact structured preview].
 params ["_record","_position"];
 _record params ["_version","_type","_count","_activity","_affiliation","_accuracy","_movement","_note","_time","_reporter","_origin","_date"];
@@ -45,15 +46,15 @@ private _previewParts = [];
 private _addPreviewLine = {
     params ["_heading","_value"];
     private _headingText = text (_heading + ": ");
-    _headingText setAttributes ["color","#A0A69E","font","RobotoCondensedBold"];
+    _headingText setAttributes ["color",MP_SECONDARY_HTML,"font","RobotoCondensedBold"];
     private _valueText = text _value;
-    _valueText setAttributes ["color","#FFFFFF"];
+    _valueText setAttributes ["color",MP_TEXT_HTML];
     _previewParts append [_headingText,_valueText,lineBreak];
 };
 if (_record param [12,false]) then {[localize "STR_mplus_ui_Status",localize "STR_mplus_ui_Disabled"] call _addPreviewLine};
 [localize "STR_mplus_ui_Location",format ["%1 · %2° · ~%3 m",mapGridPosition _position,_bearingText,_distance]] call _addPreviewLine;
 private _referenceHint = text localize "STR_mplus_ui_FromReportersRecordedPosition";
-_referenceHint setAttributes ["color","#A0A69E","size","0.85"];
+_referenceHint setAttributes ["color",MP_SECONDARY_HTML,"size","0.85"];
 _previewParts append [_referenceHint,lineBreak];
 [localize "STR_mplus_ui_Type",if (_civilianPeople) then {localize "STR_mplus_ui_People"} else {_definition select 1}] call _addPreviewLine;
 [localize "STR_mplus_ui_Activity",if (_activity == "Unknown") then {["Unknown"] call mplus_fnc_contactValueName} else {_activityText}] call _addPreviewLine;

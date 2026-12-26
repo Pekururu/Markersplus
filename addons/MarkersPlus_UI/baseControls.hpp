@@ -1,5 +1,5 @@
 // Parent classes and shared styles for every MarkersPlus panel.
-// Colours come from script_component.hpp so scripts can use the same values.
+// Config and dynamically created controls share palette.hpp.
 class RscText;
 class RscStructuredText;
 class RscEdit;
@@ -7,38 +7,93 @@ class RscXSliderH;
 class RscCombo;
 class RscControlsGroup;
 class RscButton;
-class RscCheckbox;
+class RscCheckBox;
 class RscControlsGroupNoScrollbars;
-class RscListbox;
+class RscListBox;
 class RscListNBox;
 
 class mplus_Text: RscText
 {
     sizeEx="0.018 * safeZoneH";
     shadow=0;
-    colorText[]={MP_RGB_TEXT,1};
+    colorText[]={MP_TEXT,1};
+};
+class mplus_Title: mplus_Text
+{
+    colorText[]={MP_ACCENT,1};
 };
 class mplus_Edit: RscEdit
 {
     sizeEx="0.018 * safeZoneH";
-    colorBackground[]={MP_RGB_FIELD,1};
+    colorText[]={MP_TEXT,1};
+    colorDisabled[]={MP_SECONDARY,1};
+    colorSelection[]={MP_ACCENT,0.42};
+    colorBackground[]={MP_SLOT,1};
+};
+#define MP_LIST_COLORS \
+    colorText[]={MP_TEXT,1}; \
+    colorDisabled[]={MP_SECONDARY,1}; \
+    colorSelect[]={MP_MAIN,1}; \
+    colorSelect2[]={MP_MAIN,1}; \
+    colorSelectBackground[]={MP_ACCENT,1}; \
+    colorSelectBackground2[]={MP_ACCENT,1}; \
+    colorScrollbar[]={MP_ACCENT,1}
+
+class mplus_List: RscListBox
+{
+    MP_LIST_COLORS;
+    colorBackground[]={MP_SURFACE,1};
+};
+class mplus_Reports: RscListNBox
+{
+    MP_LIST_COLORS;
+    colorBackground[]={MP_SURFACE,1};
 };
 class mplus_Combo: RscCombo
 {
     sizeEx="0.018 * safeZoneH";
+    MP_LIST_COLORS;
+    colorBackground[]={MP_SLOT,1};
+    colorActive[]={MP_ACCENT,1};
+    colorPicture[]={MP_TEXT,1};
+    colorPictureSelected[]={MP_MAIN,1};
+    colorPictureDisabled[]={MP_SECONDARY,1};
     wholeHeight="0.25 * safeZoneH";
+};
+class mplus_Slider: RscXSliderH
+{
+    color[]={MP_ACCENT,1};
+    colorActive[]={MP_PREVIEW,1};
+    colorDisabled[]={MP_SECONDARY,1};
+    colorBackground[]={MP_SLOT,1};
+};
+class mplus_Checkbox: RscCheckBox
+{
+    color[]={MP_TEXT,1};
+    colorFocused[]={MP_ACCENT,1};
+    colorHover[]={MP_ACCENT,1};
+    colorPressed[]={MP_PREVIEW,1};
+    colorDisabled[]={MP_SECONDARY,1};
+    colorBackground[]={MP_SLOT,1};
+    colorBackgroundFocused[]={MP_EDGE,1};
+    colorBackgroundHover[]={MP_EDGE,1};
+    colorBackgroundPressed[]={MP_EDGE,1};
+    colorBackgroundDisabled[]={MP_SURFACE,1};
 };
 class mplus_Button: RscButton
 {
     sizeEx="0.018 * safeZoneH";
+    colorText[]={MP_TEXT,1};
+    colorDisabled[]={MP_SECONDARY,1};
+    colorBackground[]={MP_SLOT,1};
+    colorBackgroundDisabled[]={MP_SURFACE,1};
+    colorBackgroundActive[]={MP_EDGE,1};
+    colorFocused[]={MP_EDGE,1};
+    colorBorder[]={MP_EDGE,1};
 };
-class mplus_IconTile: RscButton
+class mplus_IconTile: mplus_Button
 {
     style=2096; // Picture, keeping its aspect ratio.
-    colorText[]={1,1,1,1};
-    colorBackground[]={MP_RGB_TILE,1};
-    colorBackgroundActive[]={MP_RGB_ACTIVE,1};
-    colorFocused[]={MP_RGB_ACTIVE,1};
     shadow=0;
     borderSize=0;
     offsetX=0; offsetY=0;
@@ -47,19 +102,19 @@ class mplus_IconTile: RscButton
 
 class mplus_MapTool: mplus_IconTile
 {
-    colorBackground[]={MP_RGB_PANEL,0.98};
-    colorBorder[]={MP_RGB_ACTIVE,1};
+    colorText[]={MP_ACCENT,1};
+    colorBackground[]={MP_SURFACE,1};
     borderSize=0.001;
 };
 
 class mplus_Background: RscText
 {
     idc=-1; text="";
-    colorBackground[]={MP_RGB_PANEL,0.98};
+    colorBackground[]={MP_MAIN,MP_FADE};
 };
 class mplus_ControlsHint: mplus_Text
 {
     text="$STR_mplus_ui_Controls";
     sizeEx="0.013 * safeZoneH";
-    colorText[]={MP_RGB_MUTED,1};
+    colorText[]={MP_SECONDARY,1};
 };
