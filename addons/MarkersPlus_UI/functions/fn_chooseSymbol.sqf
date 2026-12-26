@@ -8,7 +8,7 @@ if (_type == "") exitWith {};
 _display setVariable ["mplus_selectedType",_type];
 {
     private _selected = (_x getVariable ["mplus_type",""]) == _type;
-    _x ctrlSetBackgroundColor ([[0.14,0.15,0.16,1],[0.40,0.32,0.10,1]] select _selected);
+    _x ctrlSetBackgroundColor ([[MP_RGB_TILE,1],[MP_RGB_SELECTED,1]] select _selected);
 } forEach (_display getVariable ["mplus_gridTiles",[]]);
 [_display,_type] call mplus_fnc_showPurpose;
 if ((_display getVariable ["mplus_selectedMarker",""]) == "") then {

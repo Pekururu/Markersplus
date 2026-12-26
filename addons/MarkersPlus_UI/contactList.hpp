@@ -1,15 +1,12 @@
-class RscListNBox;
 class mplus_ContactListPanel: RscControlsGroupNoScrollbars
 {
     idc=MP_CONTACT_LIST_PANEL;
     x=0; y=0; w=MP_W(0.44); h="0.36 * safeZoneH";
     class controls
     {
-        class Background: RscText
+        class Background: mplus_Background
         {
-            idc=-1; text=""; style=0;
             x=0; y=0; w=MP_W(0.44); h="0.36 * safeZoneH";
-            colorBackground[]={0.07,0.08,0.09,0.98};
         };
         class Title: mplus_Text
         {
@@ -41,10 +38,10 @@ class mplus_ContactListPanel: RscControlsGroupNoScrollbars
             w=MP_W(0.422); h="0.229 * safeZoneH";
             columns[]={0,0.20,0.40,0.68,0.83};
             sizeEx="0.016 * safeZoneH"; rowHeight="0.03 * safeZoneH";
-            colorText[]={0.94,0.94,0.94,1};
-            colorBackground[]={0.10,0.11,0.12,1};
-            colorSelectBackground[]={0.28,0.30,0.32,1};
-            colorSelectBackground2[]={0.28,0.30,0.32,1};
+            colorText[]={MP_RGB_TEXT,1};
+            colorBackground[]={MP_RGB_LIST,1};
+            colorSelectBackground[]={MP_RGB_ACTIVE,1};
+            colorSelectBackground2[]={MP_RGB_ACTIVE,1};
             drawSideArrows=0; idcLeft=-1; idcRight=-1;
             tooltip="Click a report to center the map and open its details";
             onLBSelChanged="_this call mplus_fnc_selectContactList";

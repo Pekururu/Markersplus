@@ -1,3 +1,4 @@
+#include "\markersplus_ui\script_component.hpp"
 // Shared screen-sized highlight: constant stroke and padding at every map zoom.
 params ["_map","_position",["_marker",""]];
 private _center = _map ctrlMapWorldToScreen _position;
@@ -26,6 +27,6 @@ private _radius = (0.5 * (_extentX max _extentY) + 12) max 28;
         ]
     };
     for "_i" from 0 to 3 do {
-        _map drawLine [_corners select _i,_corners select ((_i + 1) % 4),[1,0.85,0.15,1]];
+        _map drawLine [_corners select _i,_corners select ((_i + 1) % 4),[MP_RGB_HIGHLIGHT,1]];
     };
 } forEach [-0.5,0.5];

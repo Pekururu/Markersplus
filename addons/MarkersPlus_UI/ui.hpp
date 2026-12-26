@@ -1,54 +1,6 @@
 #include "script_component.hpp"
 
-class RscText;
-class RscStructuredText;
-class RscEdit;
-class RscXSliderH;
-class RscCombo;
-class RscControlsGroup;
-class RscButton;
-class RscCheckbox;
-class RscControlsGroupNoScrollbars;
-
-class mplus_Text: RscText
-{
-    sizeEx="0.018 * safeZoneH";
-    shadow=0;
-    colorText[]={0.94,0.94,0.94,1};
-};
-class mplus_Edit: RscEdit
-{
-    sizeEx="0.018 * safeZoneH";
-    colorBackground[]={0.15,0.16,0.17,1};
-};
-class mplus_Combo: RscCombo
-{
-    sizeEx="0.018 * safeZoneH";
-    wholeHeight="0.25 * safeZoneH";
-};
-class mplus_Button: RscButton
-{
-    sizeEx="0.018 * safeZoneH";
-};
-class mplus_IconTile: RscButton
-{
-    style=2096; // Picture, keeping its aspect ratio.
-    colorText[]={1,1,1,1};
-    colorBackground[]={0.14,0.15,0.16,1};
-    colorBackgroundActive[]={0.28,0.30,0.32,1};
-    colorFocused[]={0.28,0.30,0.32,1};
-    shadow=0;
-    borderSize=0;
-    offsetX=0; offsetY=0;
-    offsetPressedX=0; offsetPressedY=0;
-};
-
-class mplus_MapTool: mplus_IconTile
-{
-    colorBackground[]={0.07,0.08,0.09,0.98};
-    colorBorder[]={0.28,0.30,0.32,1};
-    borderSize=0.001;
-};
+#include "baseControls.hpp"
 
 class mplus_Panel: RscControlsGroupNoScrollbars
 {
@@ -58,11 +10,10 @@ class mplus_Panel: RscControlsGroupNoScrollbars
     h="0.64 * safeZoneH";
     class controls
     {
-        class Background: RscText
+        class Background: mplus_Background
         {
-            idc=-1; x=0; y=0;
+            x=0; y=0;
             w=MP_W(0.24); h="0.64 * safeZoneH";
-            colorBackground[]={0.07,0.08,0.09,0.98};
         };
         class Title: mplus_Text
         {
@@ -235,10 +186,9 @@ class mplus_Panel: RscControlsGroupNoScrollbars
             x=MP_W(0.009); y="0.596 * safeZoneH";
             w=MP_W(0.177); h="0.036 * safeZoneH";
         };
-        class ControlsHint: mplus_Text
+        class ControlsHint: mplus_ControlsHint
         {
-            idc=MP_CONTROLS; text="Controls"; sizeEx="0.013 * safeZoneH";
-            colorText[]={0.63,0.65,0.62,1};
+            idc=MP_CONTROLS;
             x=MP_W(0.19); y="0.596 * safeZoneH";
             w=MP_W(0.041); h="0.025 * safeZoneH";
             onMouseEnter="[_this select 0,'markers'] call mplus_fnc_controlsHint";

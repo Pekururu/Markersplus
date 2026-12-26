@@ -37,7 +37,6 @@ class CfgFunctions
             class placeNumbered {};
             class nextMarkerLabel {};
             class deleteLocalMarker {};
-            class isOwnMarker {};
             class canEditMarker {};
             class markerAtCursor {};
             class selectMarker {};
