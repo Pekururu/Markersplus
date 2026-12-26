@@ -49,22 +49,27 @@ if (_channel == -2) then {_marker setMarkerTextLocal _text} else {
 // Advance the mission-local numbering seed only after creating the marker.
 missionNamespace setVariable ["mplus_numberedLabel",_text];
 missionNamespace setVariable ["mplus_numberedInputLabel",if (_numbered) then {ctrlText (_panel controlsGroupCtrl MP_LABEL)} else {""}];
+private _keep = missionNamespace getVariable ["mplus_keepPlacing",false] && {_display getVariable ["mplus_placing",false]};
 // Numbered placement leaves the editor fields intact, including an edited marker.
 if (!_numbered) then {
     _options set [1,""];
     _options set [4,0];
     missionNamespace setVariable ["mplus_lastOptions",_options];
-    (_panel controlsGroupCtrl MP_LABEL) ctrlSetText "";
-    (_panel controlsGroupCtrl MP_DIRECTION) sliderSetPosition 0;
+    missionNamespace setVariable ["mplus_lastChannel",_channel];
+    // Repeated duplicates keep the copied label and angle.
+    if (!_keep || {_copyStyle isEqualTo []}) then {
+        (_panel controlsGroupCtrl MP_LABEL) ctrlSetText "";
+        (_panel controlsGroupCtrl MP_DIRECTION) sliderSetPosition 0;
+    };
 };
 _display setVariable ["mplus_lastPlaced",diag_tickTime];
 ace_markers_userPlacedMarkers pushBackUnique _marker;
 [_marker] call mplus_fnc_syncAceMarker;
-[_display,false] call mplus_fnc_setPlacement;
+[_display,_keep] call mplus_fnc_setPlacement;
 private _channels = _panel controlsGroupCtrl MP_CHANNEL;
 private _audience = str _channel;
 for "_i" from 0 to (lbSize _channels - 1) do {
     if (_channels lbValue _i == _channel) then {_audience = _channels lbText _i};
 };
-(_panel controlsGroupCtrl MP_STATUS) ctrlSetText format ["Placed: %1 | Alt-double-click adds the next number.",_audience];
+(_panel controlsGroupCtrl MP_STATUS) ctrlSetText format [["Placed: %1 | Alt-double-click adds the next number.","Placed: %1 | Click to place another. Esc stops."] select _keep,_audience];
 true

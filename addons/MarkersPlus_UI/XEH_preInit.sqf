@@ -11,8 +11,8 @@ private _names = _colors apply {_x select 1};
 ["mplus_pauseGestures", "CHECKBOX", ["Pause ACE map gestures", "Pause pointing gestures while the marker, contact or saved-plan panel is open."], ["MarkersPlus","Interface"],
     true, 2, {if (hasInterface) then {call mplus_fnc_updateMapGestures}}] call CBA_fnc_addSetting;
 private _channels = [[-2,3,1,2,4,0],["Local only (you)","Group","Side","Command","Vehicle","Global (everyone)"],2];
-["mplus_defaultChannel", "LIST", ["Default sharing channel", "Sharing for new markers. Falls back to Local when unavailable."], ["MarkersPlus","Markers"],
-    _channels, 2] call CBA_fnc_addSetting;
+["mplus_defaultChannel", "LIST", ["Default sharing channel", "Sharing for your first marker in a mission. The panel then remembers your last channel. Falls back to Local when unavailable."], ["MarkersPlus","Markers"],
+    _channels, 2, {missionNamespace setVariable ["mplus_lastChannel",nil]}] call CBA_fnc_addSetting;
 ["mplus_rotationDelay", "SLIDER", ["Hold duration before rotation", "Seconds to hold the mouse before rotating a new or existing marker."], ["MarkersPlus","Markers"],
     [0.15,0.75,0.5,2], 2] call CBA_fnc_addSetting;
 ["mplus_contactChannel", "LIST", ["Default sharing channel", "Sharing for new contact reports. Falls back to Local when unavailable."], ["MarkersPlus","Contact reports"],
