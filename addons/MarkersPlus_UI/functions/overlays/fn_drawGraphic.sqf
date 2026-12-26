@@ -1,6 +1,9 @@
 // Points stay in world space. Label offsets and dashes stay in screen pixels.
 params ["_map","_graphic"];
 _graphic params ["_kind","_points","_label","_rgba","_planned","_level","_icon","_layer"];
+// Arma 2.18 added the optional drawLine width.
+private _stroke = [_rgba];
+if (productVersion select 2 >= 218) then {_stroke pushBack 5};
 private _first = _points select 0;
 private _last = _points select (count _points - 1);
 private _area = _kind in ["OBJ","AO"];
@@ -29,17 +32,17 @@ if (_layer == 0) then {
             private _steps = (ceil (_length / 18) max 1) min 64;
             private _step = (_b vectorDiff _a) vectorMultiply (1 / _steps);
             for "_j" from 0 to (_steps - 1) do {
-                _map drawLine [_a vectorAdd (_step vectorMultiply _j),_a vectorAdd (_step vectorMultiply (_j + 0.65)),_rgba];
+                _map drawLine ([_a vectorAdd (_step vectorMultiply _j),_a vectorAdd (_step vectorMultiply (_j + 0.65))] + _stroke);
             };
         } else {
-            _map drawLine [_a,_b,_rgba];
+            _map drawLine ([_a,_b] + _stroke);
         };
         if (_kind == "AXIS" && {_i == _edges - 1}) then {
             private _tip = _map ctrlMapWorldToScreen _b;
             private _angle = _a getDir _b;
             {
                 private _wing = _map ctrlMapScreenToWorld [(_tip select 0) - 14 * pixelW * sin _x,(_tip select 1) + 14 * pixelH * cos _x];
-                _map drawLine [_b,_wing,_rgba];
+                _map drawLine ([_b,_wing] + _stroke);
             } forEach [_angle - 30,_angle + 30];
         };
     };
