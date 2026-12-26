@@ -1,3 +1,4 @@
+#define MP_CONFIG
 #include "script_component.hpp"
 
 #include "baseControls.hpp"
@@ -15,7 +16,7 @@ class mplus_Panel: RscControlsGroupNoScrollbars
             x=0; y=0;
             w=MP_W(0.24); h="0.64 * safeZoneH";
         };
-        class Title: mplus_Text
+        class Title: mplus_Title
         {
             idc=MP_TITLE; text="$STR_mplus_ui_Markers";
             font="RobotoCondensedBold";
@@ -129,7 +130,7 @@ class mplus_Panel: RscControlsGroupNoScrollbars
         {
             idc=MP_DIRECTION_TITLE; text="$STR_mplus_ui_Angle"; x=MP_W(0.123);
         };
-        class Size: RscXSliderH
+        class Size: mplus_Slider
         {
             idc=MP_SIZE; tooltip="$STR_mplus_ui_SizeMultiplierFrom025";
             sliderRange[]={0.25,4}; sliderPosition=1; sliderStep=0.05; lineSize=0.05;
@@ -166,7 +167,7 @@ class mplus_Panel: RscControlsGroupNoScrollbars
             w=MP_W(0.140); h="0.034 * safeZoneH";
             onButtonClick="private _display=ctrlParent (_this select 0); [_display,!(_display getVariable ['mplus_placing',false])] call mplus_fnc_setPlacement";
         };
-        class Keep: RscCheckbox
+        class Keep: mplus_Checkbox
         {
             idc=MP_KEEP; tooltip="$STR_mplus_ui_StayInPlacementModeAfter";
             x=MP_W(0.154); y="0.562 * safeZoneH";

@@ -29,7 +29,7 @@ if (count _held >= 5 && {(_held select 4) != ""}) exitWith {
     _rgba set [3,markerAlpha _marker * 0.7];
     _map drawIcon [getText (_config >> "icon"),_rgba,_position,
         _pixels * (_size select 0),_pixels * (_size select 1),_direction,markerText _marker,0,0.035,"RobotoCondensed","right"];
-    _map drawLine [_position,_map ctrlMapScreenToWorld getMousePosition,[MP_RGB_HIGHLIGHT,0.8]];
+    _map drawLine [_position,_map ctrlMapScreenToWorld getMousePosition,[MP_PREVIEW,0.8]];
 };
 if !(_display getVariable ["mplus_placing",false]) exitWith {};
 private _mouse = getMousePosition;
@@ -48,7 +48,7 @@ private _rotation = [_map,_mouse] call mplus_fnc_rotationGesture;
 if (_rotation isNotEqualTo []) then {
     _position = _rotation select 0;
     _direction = _rotation select 1;
-    _map drawLine [_position,_map ctrlMapScreenToWorld _mouse,[MP_RGB_HIGHLIGHT,0.8]];
+    _map drawLine [_position,_map ctrlMapScreenToWorld _mouse,[MP_PREVIEW,0.8]];
 };
 private _config = configFile >> "CfgMarkers" >> _type;
 private _rgba = [_color] call mplus_fnc_markerColor;

@@ -24,6 +24,8 @@ Open the map and use the pin button for markers or the crosshair for contact rep
 
 Change preferences under **Addon Options → MarkersPlus** and shortcuts under **Controls → Configure Addons → MarkersPlus**. Hover **Controls** in a panel for your current bindings and mouse gestures.
 
+Under **Appearance**, choose Amber (default), Olive, Steel, Violet, Mono or Custom. Custom uses your background, accent and text colors. Background transparency starts at 0% and leaves controls and text solid. Reopen the panel to apply changes. These preferences affect only your interface. Marker colors and shared reports stay the same.
+
 For full shared contact reports in multiplayer, install MarkersPlus on the server and clients. On a dedicated server, the report relay itself needs only `MarkersPlus_Sync.pbo` and CBA_A3.
 
 Found a problem or have a suggestion? [Open an issue](https://github.com/Pekururu/Markersplus/issues).

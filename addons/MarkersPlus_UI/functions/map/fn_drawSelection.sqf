@@ -27,6 +27,6 @@ private _radius = (0.5 * (_extentX max _extentY) + 12) max 28;
         ]
     };
     for "_i" from 0 to 3 do {
-        _map drawLine [_corners select _i,_corners select ((_i + 1) % 4),[MP_RGB_HIGHLIGHT,1]];
+        _map drawLine [_corners select _i,_corners select ((_i + 1) % 4),[MP_PREVIEW,1]];
     };
 } forEach [-0.5,0.5];

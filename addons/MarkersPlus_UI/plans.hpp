@@ -12,7 +12,7 @@ class mplus_Plans
             x=MP_CENTER_X(0.29); y="safeZoneY + 0.22 * safeZoneH";
             w=MP_W(0.42); h="0.56 * safeZoneH";
         };
-        class Title: mplus_Text
+        class Title: mplus_Title
         {
             idc=-1; text="$STR_mplus_ui_SavedPlans";
             font="RobotoCondensedBold";
@@ -40,7 +40,7 @@ class mplus_Plans
             w=MP_W(0.40); h="0.03 * safeZoneH";
             onLBSelChanged="private _d=ctrlParent (_this select 0); if !(_d getVariable ['mplus_plansInit',true]) then {[_d,false] call mplus_fnc_refreshPlans}";
         };
-        class Plans: RscListbox
+        class Plans: mplus_List
         {
             idc=MP_PLAN_LIST; tooltip="$STR_mplus_ui_SelectAPlanDoubleClick"; sizeEx="0.018 * safeZoneH";
             x=MP_CENTER_X(0.30); y="safeZoneY + 0.31 * safeZoneH";

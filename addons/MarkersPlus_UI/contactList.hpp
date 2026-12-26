@@ -8,7 +8,7 @@ class mplus_ContactListPanel: RscControlsGroupNoScrollbars
         {
             x=0; y=0; w=MP_W(0.44); h="0.36 * safeZoneH";
         };
-        class Title: mplus_Text
+        class Title: mplus_Title
         {
             idc=-1; text="$STR_mplus_ui_ContactReports"; font="RobotoCondensedBold";
             x=MP_W(0.009); y="0.009 * safeZoneH";
@@ -31,17 +31,13 @@ class mplus_ContactListPanel: RscControlsGroupNoScrollbars
         class ActivityTitle: IdTitle { text="$STR_mplus_ui_ActivityHeading"; x=MP_W(0.18); w=MP_W(0.112); };
         class GridTitle: IdTitle { text="$STR_mplus_ui_GridHeading"; x=MP_W(0.298); w=MP_W(0.06); };
         class TimeTitle: IdTitle { text="$STR_mplus_ui_ObservedHeading"; x=MP_W(0.361); w=MP_W(0.07); };
-        class Reports: RscListNBox
+        class Reports: mplus_Reports
         {
             idc=MP_CONTACT_LIST;
             x=MP_W(0.009); y="0.078 * safeZoneH";
             w=MP_W(0.422); h="0.229 * safeZoneH";
             columns[]={0,0.20,0.40,0.68,0.83};
             sizeEx="0.016 * safeZoneH"; rowHeight="0.03 * safeZoneH";
-            colorText[]={MP_RGB_TEXT,1};
-            colorBackground[]={MP_RGB_LIST,1};
-            colorSelectBackground[]={MP_RGB_ACTIVE,1};
-            colorSelectBackground2[]={MP_RGB_ACTIVE,1};
             drawSideArrows=0; idcLeft=-1; idcRight=-1;
             tooltip="$STR_mplus_ui_ClickAReportToCenter";
             onLBSelChanged="_this call mplus_fnc_selectContactList";

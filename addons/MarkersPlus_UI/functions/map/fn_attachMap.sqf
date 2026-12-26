@@ -2,7 +2,14 @@
 disableSerialization;
 params ["_display"];
 if (isNull _display || {isNull (_display displayCtrl 51)}) exitWith {};
-if (!isNull (_display displayCtrl MP_BUTTON)) exitWith {};
+// Recreate only the toolbar when its palette changes. Map input handlers persist.
+mplus_colors = call mplus_fnc_colors;
+private _attached = !isNull (_display displayCtrl MP_BUTTON);
+if (_attached && {_display getVariable ["mplus_toolbarColors",[]] isEqualTo mplus_colors}) exitWith {};
+if (_attached) then {
+    {ctrlDelete (_display displayCtrl _x)} forEach [MP_BUTTON,MP_CONTACT_BUTTON];
+};
+_display setVariable ["mplus_toolbarColors",mplus_colors];
 // Use pixel aspect ratio so each button stays square at any screen resolution.
 private _height = .040 * safeZoneH;
 private _width = _height * pixelW / pixelH;
@@ -22,6 +29,7 @@ _contactButton ctrlSetTooltip localize "STR_mplus_ui_ContactReport";
 _contactButton ctrlCommit 0;
 _contactButton ctrlAddEventHandler ["ButtonClick",{[] call mplus_fnc_openContacts}];
 call mplus_fnc_updateInterface;
+if (_attached) exitWith {};
 // Input persists when the panel is closed so selecting a marker can open it.
 private _map = _display displayCtrl 51;
 _map ctrlAddEventHandler ["MouseButtonDown",{["down",_this] call mplus_fnc_handleMapInput}];
