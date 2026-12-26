@@ -3,5 +3,5 @@ if (!hasInterface || {missionNamespace getVariable ["mplus_contactListQueued",fa
 missionNamespace setVariable ["mplus_contactListQueued",true];
 [{
     missionNamespace setVariable ["mplus_contactListQueued",false];
-    [findDisplay 12] call mplus_fnc_refreshContactList;
+    [call mplus_fnc_mapDisplay] call mplus_fnc_refreshContactList;
 }] call CBA_fnc_execNextFrame;

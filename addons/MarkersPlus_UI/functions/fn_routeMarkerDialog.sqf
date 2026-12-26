@@ -1,7 +1,8 @@
+#include "\markersplus_ui\script_component.hpp"
 disableSerialization;
 params ["_dialog"];
 private _mapDisplay = displayParent _dialog;
-if (isNull _mapDisplay || {ctrlIDD _mapDisplay != 12}) exitWith {false};
+if (isNull _mapDisplay || {!(ctrlIDD _mapDisplay in ([12] + MP_BRIEFING_IDDS))}) exitWith {false};
 if (diag_tickTime < (_mapDisplay getVariable ["mplus_numberedDialogUntil",-1])) exitWith {
     _mapDisplay setVariable ["mplus_numberedDialogUntil",-1];
     _dialog setVariable ["mplus_routed",true];
@@ -16,10 +17,12 @@ _dialog setVariable ["mplus_routed",true];
 [{
     params ["_dialog","_marker"];
     if (!isNull _dialog) then {_dialog closeDisplay 2};
-    if (visibleMap && {[_marker] call mplus_fnc_isContact}) exitWith {[_marker] call mplus_fnc_openContacts};
-    if (visibleMap && {[_marker] call mplus_fnc_canEditMarker}) then {
+    private _display = call mplus_fnc_mapDisplay;
+    if (isNull _display) exitWith {};
+    if ([_marker] call mplus_fnc_isContact) exitWith {[_marker] call mplus_fnc_openContacts};
+    if ([_marker] call mplus_fnc_canEditMarker) then {
         [true] call mplus_fnc_togglePanel;
-        [findDisplay 12,_marker] call mplus_fnc_selectMarker;
+        [_display,_marker] call mplus_fnc_selectMarker;
     };
 },[_dialog,_marker]] call CBA_fnc_execNextFrame;
 true

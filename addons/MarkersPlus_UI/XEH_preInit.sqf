@@ -18,4 +18,4 @@ private _channels = [[-2,3,1,2,4,0],["Local only (you)","Group","Side","Command"
 ["mplus_contactChannel", "LIST", ["Default sharing channel", "Sharing for new contact reports. Falls back to Local when unavailable."], ["MarkersPlus","Contact reports"],
     _channels, 2] call CBA_fnc_addSetting;
 ["mplus_showDisabledReports", "CHECKBOX", ["Show disabled reports in contact list", "Hiding a disabled report from the list leaves its map marker and saved details intact."], ["MarkersPlus","Contact reports"],
-    true, 2, {if (hasInterface) then {[findDisplay 12] call mplus_fnc_refreshContactList}}] call CBA_fnc_addSetting;
+    true, 2, {if (hasInterface) then {[call mplus_fnc_mapDisplay] call mplus_fnc_refreshContactList}}] call CBA_fnc_addSetting;

@@ -2,11 +2,11 @@
 disableSerialization;
 params [["_marker",""]];
 if (!hasInterface || {isNull player} || {dialog}) exitWith {};
-if (!visibleMap || {isNull findDisplay 12}) exitWith {
+if (isNull (call mplus_fnc_mapDisplay)) exitWith {
     openMap true;
-    [{visibleMap && {!isNull findDisplay 12}},{_this call mplus_fnc_openContacts},[_marker],3] call CBA_fnc_waitUntilAndExecute;
+    [{!isNull (call mplus_fnc_mapDisplay)},{_this call mplus_fnc_openContacts},[_marker],3] call CBA_fnc_waitUntilAndExecute;
 };
-private _display = findDisplay 12;
+private _display = call mplus_fnc_mapDisplay;
 if (_marker != "" && {!([_marker] call mplus_fnc_isContact)}) exitWith {};
 [_display] call mplus_fnc_closePanel;
 [_display] call mplus_fnc_attachMap;

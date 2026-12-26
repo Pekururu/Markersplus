@@ -18,7 +18,9 @@ class CfgFunctions
         class UI
         {
             file="\markersplus_ui\functions";
+            class mapDisplay {};
             class attachMap {};
+            class attachBriefing {};
             class updateMapGestures {};
             class updateInterface {};
             class controlsHint {};
@@ -105,6 +107,15 @@ class Extended_PostInit_EventHandlers
     class mplus_ui
     {
         init="call compile preprocessFileLineNumbers '\markersplus_ui\XEH_postInit.sqf'";
+    };
+};
+
+// Every map screen, including the briefing, loads under this vanilla class name.
+class Extended_DisplayLoad_EventHandlers
+{
+    class RscDiary
+    {
+        mplus_ui="if (!isNil 'mplus_fnc_attachBriefing' && {ctrlIDD (_this select 0) in [37,52,53]}) then {_this call mplus_fnc_attachBriefing}";
     };
 };
 

@@ -43,7 +43,7 @@ missionNamespace setVariable ["mplus_markerLibrary", _markers];
 missionNamespace setVariable ["mplus_markerSerial", 0];
 
 ["MarkersPlus", "togglePanel", ["Toggle marker panel", "Open or close the marker panel while the map is open."], {
-    if (!visibleMap || {isNull findDisplay 12}) exitWith {false};
+    if (isNull (call mplus_fnc_mapDisplay)) exitWith {false};
     [] call mplus_fnc_togglePanel;
     true
 }, {}, [50,[true,true,false]]] call CBA_fnc_addKeybind;
@@ -56,7 +56,7 @@ addMissionEventHandler ["Map", {
         if (visibleMap) then {[findDisplay 12] call mplus_fnc_attachMap};
     }, [], 2] call CBA_fnc_waitUntilAndExecute;
 }];
-if (visibleMap && {!isNull findDisplay 12}) then {[findDisplay 12] call mplus_fnc_attachMap};
+if (!isNull (call mplus_fnc_mapDisplay)) then {[call mplus_fnc_mapDisplay] call mplus_fnc_attachMap};
 
 // ACE sends [className], once per controlled class, rather than a unit object.
 private _addPlansAction = {
@@ -100,8 +100,8 @@ if (!isNull player) then {[typeOf player] call _addPlansAction};
     [] call mplus_fnc_openPlans; true
 },{},[-1,[false,false,false]]] call CBA_fnc_addKeybind;
 ["MarkersPlus","focusSearch",["Focus marker search","Focus the search field while the marker panel is open."],{
-    private _display = findDisplay 12;
-    if (!visibleMap || {isNull _display} || {dialog}) exitWith {false};
+    private _display = call mplus_fnc_mapDisplay;
+    if (isNull _display || {dialog}) exitWith {false};
     private _panel = _display displayCtrl MP_PANEL;
     if (isNull _panel) exitWith {false};
     ctrlSetFocus (_panel controlsGroupCtrl MP_SEARCH); true

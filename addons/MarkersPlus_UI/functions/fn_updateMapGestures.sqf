@@ -4,9 +4,9 @@ disableSerialization;
 // writing CBA settings or removing ACE's input handlers. Every ACE handler checks
 // that gate, so call this when a panel opens or closes instead of every frame.
 if (!hasInterface || {isNil "ace_map_gestures_enabled"}) exitWith {};
-private _display = findDisplay 12;
+private _display = call mplus_fnc_mapDisplay;
 private _active = !isNull findDisplay MP_PLANS_DISPLAY;
-if (!_active && {visibleMap} && {!isNull _display}) then {
+if (!_active && {!isNull _display}) then {
     _active = [MP_PANEL,MP_CONTACT_PANEL,MP_CONTACT_LIST_PANEL] findIf {
         private _panel = _display displayCtrl _x;
         !isNull _panel && {ctrlShown _panel}

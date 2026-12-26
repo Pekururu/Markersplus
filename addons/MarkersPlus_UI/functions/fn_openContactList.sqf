@@ -1,11 +1,11 @@
 #include "\markersplus_ui\script_component.hpp"
 disableSerialization;
 if (!hasInterface || {isNull player} || {dialog}) exitWith {};
-if (!visibleMap || {isNull findDisplay 12}) exitWith {
+if (isNull (call mplus_fnc_mapDisplay)) exitWith {
     openMap true;
-    [{visibleMap && {!isNull findDisplay 12}},{[] call mplus_fnc_openContactList},[],3] call CBA_fnc_waitUntilAndExecute;
+    [{!isNull (call mplus_fnc_mapDisplay)},{[] call mplus_fnc_openContactList},[],3] call CBA_fnc_waitUntilAndExecute;
 };
-private _display = findDisplay 12;
+private _display = call mplus_fnc_mapDisplay;
 if (isNull (_display displayCtrl MP_CONTACT_PANEL)) then {[] call mplus_fnc_openContacts};
 private _panel = _display displayCtrl MP_CONTACT_LIST_PANEL;
 if (!isNull _panel) exitWith {

@@ -1,8 +1,8 @@
 #include "\markersplus_ui\script_component.hpp"
 disableSerialization;
 params [["_openOnly",false]];
-private _display = findDisplay 12;
-if (!visibleMap || {isNull _display} || {isNull player}) exitWith {};
+private _display = call mplus_fnc_mapDisplay;
+if (isNull _display || {isNull player}) exitWith {};
 if (!isNull (_display displayCtrl MP_PANEL)) exitWith {if (!_openOnly) then {[_display] call mplus_fnc_closePanel}};
 [_display] call mplus_fnc_closeContacts;
 [_display] call mplus_fnc_attachMap;

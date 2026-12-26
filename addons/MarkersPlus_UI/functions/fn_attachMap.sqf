@@ -29,8 +29,16 @@ _map ctrlAddEventHandler ["MouseButtonUp",{["up",_this] call mplus_fnc_handleMap
 _map ctrlAddEventHandler ["MouseButtonDblClick",{["double",_this] call mplus_fnc_handleMapInput}];
 _display displayAddEventHandler ["KeyDown", {
     params ["_display","_key"];
-    if (_key != 211 || {!visibleMap}) exitWith {false};
+    if (_key != 211 || {isNull (call mplus_fnc_mapDisplay)}) exitWith {false};
     // Leave Delete available for editing labels, searches, and numeric fields.
     if (ctrlType (focusedCtrl _display) == 2) exitWith {false};
     [_display] call mplus_fnc_deleteLocalMarker
 }];
+// A briefing screen is destroyed at mission start: save edits and settings first.
+if (ctrlIDD _display != 12) then {
+    _display displayAddEventHandler ["Unload",{
+        params ["_display"];
+        [_display] call mplus_fnc_closePanel;
+        [_display] call mplus_fnc_closeContacts;
+    }];
+};
