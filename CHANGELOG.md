@@ -20,3 +20,4 @@
 - License MarkersPlus under APL-SA.
 - Redraw all 50 marker icons from vector masters with consistent line weights and clean edges.
 - Move the contact report relay to a small MarkersPlus_Sync addon, so dedicated servers can skip the interface addon and ACE3.
+- Move all visible text to stringtables, ready for translations.

@@ -5,20 +5,21 @@ private _civilianPeople = _affiliation == "Civilians" && {_type == "Infantry"};
 private _types = call mplus_fnc_contactTypes;
 private _index = _types findIf {(_x select 0) == _type};
 private _definition = _types select (_index max 0);
-private _description = if (_civilianPeople) then {"people"} else {toLower (_definition select 1)};
-private _quantity = if (_count == "") then {"Count unknown"} else {_count};
+private _description = if (_civilianPeople) then {toLower localize "STR_mplus_ui_People"} else {toLower (_definition select 1)};
+private _quantity = if (_count == "") then {localize "STR_mplus_ui_CountUnknown"} else {_count};
 private _labelCount = if (_count == "") then {"?"} else {_count};
 if (_count != "" && {_record param [13,false]}) then {
-    _quantity = "approximately " + _count;
+    _quantity = format [localize "STR_mplus_ui_Approximately",_count];
     _labelCount = "~" + _count;
 };
 private _labelType = _definition select 2;
 if (_civilianPeople) then {_labelType = "PERS"};
 private _hasNote = (toArray _note) findIf {!(_x in [9,10,13,32])} >= 0;
 if (_hasNote) then {_labelType = _labelType + "*"};
-private _activityText = if (_activity == "Unknown") then {"Activity unknown"} else {_activity};
+private _activityText = if (_activity == "Unknown") then {localize "STR_mplus_ui_ActivityUnknown"} else {[_activity] call mplus_fnc_contactValueName};
 if (_activity == "Moving" && {_movement != "Unknown"}) then {_activityText = _activityText + " " + _movement};
 // The marker's colour/frame carries identification; text carries the observation.
+// Map labels are shared as plain text, so their abbreviations stay the same in every language.
 private _labelParts = [format ["%1 %2",_labelCount,_labelType]];
 private _labelActivity = switch _activity do {
     case "Stationary": {"STATIC"};
@@ -32,13 +33,13 @@ if (_record param [12,false]) then {_labelParts pushBack "DISABLED"};
 private _label = _labelParts joinString " | ";
 private _bearingText = [round (_origin getDir _position) % 360,3] call CBA_fnc_formatNumber;
 private _distance = 50 * round ((_origin distance2D _position) / 50);
-private _lines = [format ["Contact: %1 %2. Identification: %3.",_quantity,_description,toLower _affiliation],
-    format ["Grid %1. %2. Position %3.",mapGridPosition _position,_activityText,toLower _accuracy],
-    format ["Observed %1 (mission time), %2-%3-%4.",_time,_date select 0,[_date select 1,2] call CBA_fnc_formatNumber,[_date select 2,2] call CBA_fnc_formatNumber],
-    format ["Reporter: %1.",_reporter],
-    format ["Map bearing %1 degrees | approx. %2 m from reporter's recorded grid %3.",_bearingText,_distance,mapGridPosition _origin]];
-if (_hasNote) then {_lines pushBack ("Note: " + _note)};
-if (_record param [12,false]) then {_lines insert [0,["Status: DISABLED. Contact marked as taken care of."]]};
+private _lines = [format [localize "STR_mplus_ui_ContactIdentification",_quantity,_description,toLower ([_affiliation] call mplus_fnc_contactValueName)],
+    format [localize "STR_mplus_ui_GridPosition",mapGridPosition _position,_activityText,toLower ([_accuracy] call mplus_fnc_contactValueName)],
+    format [localize "STR_mplus_ui_ObservedMissionTime",_time,_date select 0,[_date select 1,2] call CBA_fnc_formatNumber,[_date select 2,2] call CBA_fnc_formatNumber],
+    format [localize "STR_mplus_ui_Reporter",_reporter],
+    format [localize "STR_mplus_ui_MapBearingDegreesApproxM",_bearingText,_distance,mapGridPosition _origin]];
+if (_hasNote) then {_lines pushBack format [localize "STR_mplus_ui_Note",_note]};
+if (_record param [12,false]) then {_lines insert [0,[localize "STR_mplus_ui_StatusDISABLEDContactMarkedAs"]]};
 // Compose literal text so player-entered notes cannot be interpreted as markup.
 private _previewParts = [];
 private _addPreviewLine = {
@@ -49,15 +50,15 @@ private _addPreviewLine = {
     _valueText setAttributes ["color","#FFFFFF"];
     _previewParts append [_headingText,_valueText,lineBreak];
 };
-if (_record param [12,false]) then {["Status","Disabled"] call _addPreviewLine};
-["Location",format ["%1 · %2° · ~%3 m",mapGridPosition _position,_bearingText,_distance]] call _addPreviewLine;
-private _referenceHint = text "From reporter's recorded position";
+if (_record param [12,false]) then {[localize "STR_mplus_ui_Status",localize "STR_mplus_ui_Disabled"] call _addPreviewLine};
+[localize "STR_mplus_ui_Location",format ["%1 · %2° · ~%3 m",mapGridPosition _position,_bearingText,_distance]] call _addPreviewLine;
+private _referenceHint = text localize "STR_mplus_ui_FromReportersRecordedPosition";
 _referenceHint setAttributes ["color","#A0A69E","size","0.85"];
 _previewParts append [_referenceHint,lineBreak];
-["Type",if (_civilianPeople) then {"People"} else {_definition select 1}] call _addPreviewLine;
-["Activity",if (_activity == "Unknown") then {"Unknown"} else {_activityText}] call _addPreviewLine;
-["Count",if (_count == "") then {"Unknown"} else {_labelCount}] call _addPreviewLine;
-["Observed",_time] call _addPreviewLine;
+[localize "STR_mplus_ui_Type",if (_civilianPeople) then {localize "STR_mplus_ui_People"} else {_definition select 1}] call _addPreviewLine;
+[localize "STR_mplus_ui_Activity",if (_activity == "Unknown") then {["Unknown"] call mplus_fnc_contactValueName} else {_activityText}] call _addPreviewLine;
+[localize "STR_mplus_ui_Count",if (_count == "") then {["Unknown"] call mplus_fnc_contactValueName} else {_labelCount}] call _addPreviewLine;
+[localize "STR_mplus_ui_Observed",_time] call _addPreviewLine;
 _previewParts pushBack lineBreak;
-["Notes",if (_hasNote) then {_note} else {"None"}] call _addPreviewLine;
+[localize "STR_mplus_ui_Notes",if (_hasNote) then {_note} else {localize "STR_mplus_ui_None"}] call _addPreviewLine;
 [toUpper _label,_lines joinString toString [10],composeText _previewParts]

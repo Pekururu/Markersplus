@@ -6,7 +6,7 @@ private _fillCombo = {
     params ["_id","_values","_selected"];
     private _ctrl = _display displayCtrl _id;
     lbClear _ctrl;
-    {private _row = _ctrl lbAdd _x; _ctrl lbSetData [_row,_x]; if (_x == _selected) then {_ctrl lbSetCurSel _row}} forEach _values;
+    {private _row = _ctrl lbAdd ([_x] call mplus_fnc_contactValueName); _ctrl lbSetData [_row,_x]; if (_x == _selected) then {_ctrl lbSetCurSel _row}} forEach _values;
 };
 private _typeControl = _display displayCtrl MP_CONTACT_TYPE;
 lbClear _typeControl;
@@ -34,6 +34,6 @@ private _selectedChannel = if (_marker == "") then {missionNamespace getVariable
         private _row = _channels lbAdd _label; _channels lbSetValue [_row,_channel];
         if (_channel == _selectedChannel) then {_channels lbSetCurSel _row};
     };
-} forEach [["Local only (you)",-2],["Side",1],["Group",3],["Command",2],["Vehicle",4],["Global (everyone)",0]];
+} forEach [[localize "STR_mplus_ui_LocalOnlyYou",-2],[localize "STR_mplus_ui_Side",1],[localize "STR_mplus_ui_Group",3],[localize "STR_mplus_ui_Command",2],[localize "STR_mplus_ui_Vehicle",4],[localize "STR_mplus_ui_GlobalEveryone",0]];
 if (lbCurSel _channels < 0) then {_channels lbSetCurSel 0};
 _channels ctrlEnable (_marker == "");

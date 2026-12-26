@@ -42,7 +42,7 @@ if (_failed) exitWith {
         [_marker,_loadedChannel] call mplus_fnc_forgetContact;
         [_marker] call mplus_fnc_untrackMarker;
     } forEach _loaded;
-    "Could not create the full plan. This load was removed."
+    localize "STR_mplus_ui_CouldNotCreateTheFull"
 };
 // Publish structured details only after the complete batch was created.
 // Stored observation time, reporter and origin stay unchanged on reload.

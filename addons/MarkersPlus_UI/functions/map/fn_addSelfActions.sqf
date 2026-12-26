@@ -7,15 +7,15 @@ if (_class in _registered) exitWith {};
 private _category = ["mplus_menu","M+","\markersplus\data\logo.paa",{},
     {[_player,_target,[]] call ace_common_fnc_canInteractWith}] call ace_interact_menu_fnc_createAction;
 private _path = [_class,1,["ACE_SelfActions"],_category] call ace_interact_menu_fnc_addActionToClass;
-private _action = ["mplus_plans","Saved plans","\a3\ui_f\data\IGUI\Cfg\simpleTasks\types\map_ca.paa",{
+private _action = ["mplus_plans",localize "STR_mplus_ui_SavedPlans","\a3\ui_f\data\IGUI\Cfg\simpleTasks\types\map_ca.paa",{
     [] call mplus_fnc_openPlans;
 },{[_player,_target,[]] call ace_common_fnc_canInteractWith}] call ace_interact_menu_fnc_createAction;
 [_class,1,_path,_action] call ace_interact_menu_fnc_addActionToClass;
-private _contactAction = ["mplus_contacts","Contact report","\markersplus_ui\data\contact_tool.paa",{
+private _contactAction = ["mplus_contacts",localize "STR_mplus_ui_ContactReport","\markersplus_ui\data\contact_tool.paa",{
     [] call mplus_fnc_openContacts;
 },{[_player,_target,[]] call ace_common_fnc_canInteractWith}] call ace_interact_menu_fnc_createAction;
 [_class,1,_path,_contactAction] call ace_interact_menu_fnc_addActionToClass;
-private _contactList = ["mplus_contactList","Contact list","\a3\ui_f\data\IGUI\Cfg\simpleTasks\types\documents_ca.paa",{
+private _contactList = ["mplus_contactList",localize "STR_mplus_ui_ContactList","\a3\ui_f\data\IGUI\Cfg\simpleTasks\types\documents_ca.paa",{
     [] call mplus_fnc_openContactList;
 },{[_player,_target,[]] call ace_common_fnc_canInteractWith}] call ace_interact_menu_fnc_createAction;
 [_class,1,_path,_contactList] call ace_interact_menu_fnc_addActionToClass;

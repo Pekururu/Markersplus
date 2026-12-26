@@ -2,6 +2,10 @@
 
 Use HEMTT 1.24.0 from the project root. Run `hemtt check` and `hemtt build`. Load `.hemttout/build` as a local mod alongside CBA_A3 and ACE3. Disable the Workshop copy. The PBO prefixes must remain `markersplus`, `markersplus_sync` and `markersplus_ui`.
 
+## Text and translations
+
+Player-facing text lives in the `stringtable.xml` of each addon. To translate, add a language element such as `<German>` next to `<English>`. Contact types, activities and other stored values keep their English keys in scripts and network messages; translate only their displayed names. Map label abbreviations such as `INF` stay untranslated because labels are shared as plain text.
+
 ## Marker icons
 
 Edit the SVG masters in [artwork/icons](artwork/icons), then run `python tools/build_icons.py`. It renders all icons with Edge or Chrome and writes the `_ca.paa` textures. It needs Python with Pillow and HEMTT.

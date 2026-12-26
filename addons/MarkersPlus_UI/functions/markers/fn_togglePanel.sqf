@@ -29,7 +29,7 @@ private _categories = _panel controlsGroupCtrl MP_CATEGORY;
     _x params ["_name","_class"];
     private _row = _categories lbAdd _name;
     _categories lbSetData [_row,_class];
-} forEach [["All markers",""],["Favorites","favorites"],["Tasks","mplus_tasks"],["Movement","mplus_movement"],["Points","mplus_points"]];
+} forEach [[localize "STR_mplus_ui_AllMarkers",""],[localize "STR_mplus_ui_Favorites","favorites"],[localize "STR_mplus_ui_Tasks","mplus_tasks"],[localize "STR_mplus_ui_Movement","mplus_movement"],[localize "STR_mplus_ui_Points","mplus_points"]];
 _categories lbSetCurSel 0;
 
 private _colors = _panel controlsGroupCtrl MP_COLOR;
@@ -56,7 +56,7 @@ private _values = [];
         _channels lbSetValue [_row,_channel];
         _values pushBack _channel;
     };
-} forEach [["Local only (you)",-2],["Group",3],["Side",1],["Command",2],["Vehicle",4],["Global (everyone)",0]];
+} forEach [[localize "STR_mplus_ui_LocalOnlyYou",-2],[localize "STR_mplus_ui_Group",3],[localize "STR_mplus_ui_Side",1],[localize "STR_mplus_ui_Command",2],[localize "STR_mplus_ui_Vehicle",4],[localize "STR_mplus_ui_GlobalEveryone",0]];
 // Prefer the last channel used, then the configured default, then Local.
 private _channelIndex = _values find (missionNamespace getVariable ["mplus_lastChannel",_default]);
 if (_channelIndex < 0) then {_channelIndex = (_values find _default) max 0};

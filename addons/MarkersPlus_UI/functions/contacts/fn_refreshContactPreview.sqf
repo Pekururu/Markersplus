@@ -5,9 +5,9 @@ params ["_display","_record","_position","_missing"];
 private _y = [.287,.422] select (_display getVariable ["mplus_contactDetails",false]);
 private _title = _display displayCtrl MP_CONTACT_PREVIEW_TITLE;
 private _pos = ctrlPosition _title; _pos set [1,_y * safeZoneH]; _title ctrlSetPosition _pos; _title ctrlCommit 0;
-private _preview = text "Pick the observed location on the map.";
-if (_missing) then {_preview = text "Full report details are unavailable. Shared details require MarkersPlus on the server and reporting client."} else {
-    if (_record isEqualTo []) then {_preview = text "Enter a count using digits, or leave it blank. Observation time must use HH:MM (00:00 to 23:59)."} else {
+private _preview = text localize "STR_mplus_ui_PickTheObservedLocationOn";
+if (_missing) then {_preview = text localize "STR_mplus_ui_FullReportDetailsAreUnavailable"} else {
+    if (_record isEqualTo []) then {_preview = text localize "STR_mplus_ui_EnterACountUsingDigits"} else {
         if (_position isNotEqualTo []) then {_preview = ([_record,_position] call mplus_fnc_formatContact) select 2};
     };
 };

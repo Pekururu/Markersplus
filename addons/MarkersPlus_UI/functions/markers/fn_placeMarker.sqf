@@ -6,14 +6,14 @@ private _numbered = _numberedTemplate isNotEqualTo [];
 private _options = if (_numbered) then {+(_numberedTemplate select 0)} else {[_display] call mplus_fnc_readOptions};
 if (_options isEqualTo []) exitWith {
     [_display,false] call mplus_fnc_setPlacement;
-    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Choose a marker and size between 0.25 and 4.";
+    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText localize "STR_mplus_ui_ChooseAMarkerAndSize";
     false
 };
 if (_directionOverride >= 0) then {_options set [4,_directionOverride]};
 _options params ["_type","_text","_color","_size","_direction","_channel"];
 if !([_channel] call mplus_fnc_channelAvailable) exitWith {
     [_display,false] call mplus_fnc_setPlacement;
-    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Channel unavailable. Reopen the panel.";
+    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText localize "STR_mplus_ui_ChannelUnavailableReopenThePanel";
     false
 };
 // Native naming lets ACE move both shared and personal markers. Channel -2 in
@@ -24,7 +24,7 @@ private _marker = if (_channel == -2) then {
 } else {
     createMarker [_name,_position,_channel,player]
 };
-if (_marker == "") exitWith {(_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Marker could not be created."; false};
+if (_marker == "") exitWith {(_panel controlsGroupCtrl MP_STATUS) ctrlSetText localize "STR_mplus_ui_MarkerCouldNotBeCreated"; false};
 _marker setMarkerShapeLocal "ICON";
 _marker setMarkerTypeLocal _type;
 _marker setMarkerColorLocal _color;
@@ -71,5 +71,5 @@ private _audience = str _channel;
 for "_i" from 0 to (lbSize _channels - 1) do {
     if (_channels lbValue _i == _channel) then {_audience = _channels lbText _i};
 };
-(_panel controlsGroupCtrl MP_STATUS) ctrlSetText format [["Placed: %1 | Alt-double-click adds the next number.","Placed: %1 | Click to place another. Esc stops."] select _keep,_audience];
+(_panel controlsGroupCtrl MP_STATUS) ctrlSetText format [[localize "STR_mplus_ui_PlacedAltDoubleClickAdds",localize "STR_mplus_ui_PlacedClickToPlaceAnother"] select _keep,_audience];
 true

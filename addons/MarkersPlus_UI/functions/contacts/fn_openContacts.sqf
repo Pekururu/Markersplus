@@ -52,9 +52,9 @@ _display setVariable ["mplus_contactPosition",if (_marker == "") then {[]} else 
 } forEach [MP_CONTACT_TYPE,MP_CONTACT_COUNT,MP_CONTACT_ESTIMATE,MP_CONTACT_ACTIVITY,MP_CONTACT_AFFILIATION,
     MP_CONTACT_ACCURACY,MP_CONTACT_TIME,MP_CONTACT_NOTE,MP_CONTACT_NOW,MP_CONTACT_LOCATION];
 (_display displayCtrl MP_CONTACT_DELETE) ctrlShow (_marker != "" && {_editable});
-(_display displayCtrl MP_CONTACT_CREATE) ctrlSetText (if (_marker == "") then {"Create report"} else {if (_editable) then {"Update report"} else {"Read only"}});
-(_display displayCtrl MP_CONTACT_TITLE) ctrlSetText (if (_marker == "") then {"Contact report"} else {"Contact details"});
-(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText (if (_missing) then {"Details unavailable. Requesting from server."} else {if (_marker == "") then {"Click the observed location on the map."} else {if (_editable) then {"Change fields, then Update report."} else {"Outside this report's sharing scope. Read only."}}});
+(_display displayCtrl MP_CONTACT_CREATE) ctrlSetText (if (_marker == "") then {localize "STR_mplus_ui_CreateReport"} else {if (_editable) then {localize "STR_mplus_ui_UpdateReport"} else {localize "STR_mplus_ui_ReadOnly"}});
+(_display displayCtrl MP_CONTACT_TITLE) ctrlSetText (if (_marker == "") then {localize "STR_mplus_ui_ContactReport"} else {localize "STR_mplus_ui_ContactDetails"});
+(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText (if (_missing) then {localize "STR_mplus_ui_DetailsUnavailableRequestingFromServer"} else {if (_marker == "") then {localize "STR_mplus_ui_ClickTheObservedLocationOn"} else {if (_editable) then {localize "STR_mplus_ui_ChangeFieldsThenUpdateReport"} else {localize "STR_mplus_ui_OutsideThisReportsSharingScope"}}});
 _display setVariable ["mplus_contactInitializing",false];
 [_display] call mplus_fnc_refreshContact;
 if (_createdPanel) then {[_display] call mplus_fnc_addContactHandlers};

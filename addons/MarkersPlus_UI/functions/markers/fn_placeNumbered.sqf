@@ -5,7 +5,7 @@ private _panel = _display displayCtrl MP_PANEL;
 if (isNull _panel) exitWith {false};
 private _options = [_display] call mplus_fnc_readOptions;
 if (_options isEqualTo []) exitWith {
-    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Choose a marker and size between 0.25 and 4.";
+    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText localize "STR_mplus_ui_ChooseAMarkerAndSize";
     false
 };
 private _inputLabel = _options select 1;
@@ -14,7 +14,7 @@ private _previousInput = missionNamespace getVariable ["mplus_numberedInputLabel
 if (_inputLabel != "" && {_inputLabel != _previousInput} && {_inputLabel != _seed}) then {_seed = _inputLabel};
 private _next = [_seed] call mplus_fnc_nextMarkerLabel;
 if (_next isEqualTo []) exitWith {
-    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Use a blank label or end it with a number (e.g. CP 01).";
+    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText localize "STR_mplus_ui_UseABlankLabelOr";
     false
 };
 _options set [1,_next select 0];

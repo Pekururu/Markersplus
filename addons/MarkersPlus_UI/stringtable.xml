@@ -1,0 +1,866 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="MarkersPlus">
+    <Package name="MarkersPlus_UI">
+        <Key ID="STR_mplus_ui_AContactReportHasMissing">
+            <English>A contact report has missing details. Reopen its report before saving this plan.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_APlanMustContain1">
+            <English>A plan must contain 1 to 5000 markers.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_APlanWithThatName">
+            <English>A plan with that name exists. Click Import again within 5 seconds to replace it.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Activity">
+            <English>Activity</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ActivityHeading">
+            <English>ACTIVITY</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ActivityUnknown">
+            <English>Activity unknown</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AddSelectedSymbolToFavorites">
+            <English>Add selected symbol to favorites</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AddSelectedSymbolToFavoritesRight">
+            <English>Add selected symbol to favorites; right-click any grid icon also toggles favorites</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AddTheSelectedPlanTo">
+            <English>Add the selected plan to this map using the chosen sharing channel</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AircraftUnspecifiedUseWhenThe">
+            <English>Aircraft (unspecified): use when the aircraft type cannot be identified.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AllMarkers">
+            <English>All markers</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AllPublicMarkerColoursFrom">
+            <English>All public marker colours from loaded addons</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AllVisible">
+            <English>All visible</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AltDoubleClickAnEmpty">
+            <English>Alt-double-click an empty map position to add the next number.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AltDoubleClickNextNumbered">
+            <English>Alt + double-click: next numbered marker</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AltDragACEMarkerMovement">
+            <English>Alt + drag: ACE marker movement</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Angle">
+            <English>Angle</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AngleDeg">
+            <English>Angle: %1 deg</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Approximately">
+            <English>approximately %1</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ArmourTanksATankOr">
+            <English>Armour / tanks: a tank or armoured unit. Use Mechanized infantry for infantry with APCs/IFVs, or Artillery for guns and launchers.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ArtilleryGunsHowitzersOrRocket">
+            <English>Artillery: guns, howitzers or rocket artillery, including self-propelled systems. Use Mortars for mortar units.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_BrowseContactReportsVisibleTo">
+            <English>Browse contact reports visible to you</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CancelPlacement">
+            <English>Cancel placement</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChangeFieldsThenUpdateReport">
+            <English>Change fields, then Update report.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChangeTheSavedContactsStatus">
+            <English>Change the saved contact's status immediately. Other unsent field changes remain in the form.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChangesSavedAutomaticallyAltDrag">
+            <English>Changes saved automatically. Alt-drag moves.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChannelUnavailable">
+            <English>Channel %1 (unavailable)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChannelUnavailableReopenThePanel">
+            <English>Channel unavailable. Reopen the panel.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseAMarkerAndSize">
+            <English>Choose a marker and size between 0.25 and 4.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseAMarkerToSee">
+            <English>Choose a marker to see its purpose.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseASizeBetween0">
+            <English>Choose a size between 0.25 and 4 to duplicate this marker.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseASymbolThenClick">
+            <English>Choose a symbol, then click the map.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseASymbolToStart">
+            <English>Choose a symbol to start directly, or use this button. Esc cancels.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseAllMarkersAndRight">
+            <English>Choose All markers and right-click an icon to add it.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseAnIconThenClick">
+            <English>Choose an icon, then click the map.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseContactPosition">
+            <English>Choose contact position</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseOrChangeTheReported">
+            <English>Choose or change the reported map position</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseTheObservedLocation">
+            <English>Choose the observed location.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseTheObservedUnitType">
+            <English>Choose the observed unit type or role. Use Unknown when it cannot be identified.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CivilianIdentificationIsRetainedMilitary">
+            <English>Civilian identification is retained; military roles use a generic civilian symbol.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClearTheSearchOrChoose">
+            <English>Clear the search or choose another category.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickAReportMarkerOpen">
+            <English>Click a report marker: open details</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickAReportToCenter">
+            <English>Click a report to center the map and open its details</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickDeleteAgainWithin5">
+            <English>Click Delete again within 5 seconds to confirm.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickMapChooseReportLocation">
+            <English>Click map: choose report location</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickMapToSetLocation">
+            <English>Click map to set location</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickPlaceMarkerTickKeep">
+            <English>Click: place marker (tick Keep placing for several)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickPlacesHoldDragRotates">
+            <English>Click places; hold + drag rotates. Esc cancels.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickTheObservedLocationOn">
+            <English>Click the observed location on the map.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickTheObservedPositionMap">
+            <English>Click the observed position. Map dragging still works.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickToPlaceTheCopy">
+            <English>Click to place the copy. Hold + drag rotates. Esc cancels.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClipboardPlanIsTooLarge">
+            <English>Clipboard plan is too large.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CloseContactToolUnsentChanges">
+            <English>Close contact tool; unsent changes are discarded</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CloseMarkerPanel">
+            <English>Close marker panel</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CollapseTheReportList">
+            <English>Collapse the report list</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Colour">
+            <English>Colour</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ColourUsedWhenOpeningA">
+            <English>Colour used when opening a new marker panel.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Command">
+            <English>Command</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ConfigureShortcutsInControlsConfigure">
+            <English>Configure shortcuts in Controls &gt; Configure Addons &gt; MarkersPlus.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactCreatedNewStartsAnother">
+            <English>Contact created. New starts another report.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactDetails">
+            <English>Contact details</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactDisabled">
+            <English>Contact disabled.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactIdentification">
+            <English>Contact: %1 %2. Identification: %3.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactList">
+            <English>Contact list</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactReactivated">
+            <English>Contact reactivated.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactRemovedReadyForA">
+            <English>Contact removed. Ready for a new report.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactReport">
+            <English>Contact report</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactReports">
+            <English>Contact reports</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactUpdated">
+            <English>Contact updated.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Controls">
+            <English>Controls</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CopyReport">
+            <English>Copy report</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CopyTheSelectedPlanTo">
+            <English>Copy the selected plan to the clipboard</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CopyThisMarkerThenClick">
+            <English>Copy this marker, then click the map to place the copy</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CouldNotCreateMarkerTry">
+            <English>Could not create marker. Try again.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CouldNotCreateTheFull">
+            <English>Could not create the full plan. This load was removed.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Count">
+            <English>Count</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CountUnknown">
+            <English>Count unknown</English>
+        </Key>
+        <Key ID="STR_mplus_ui_CreateReport">
+            <English>Create report</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Current">
+            <English>%1 (current)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DefaultColour">
+            <English>Default colour</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DefaultSharingChannel">
+            <English>Default sharing channel</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DefaultSize">
+            <English>Default size</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DegreesClockwiseFromNorthRight">
+            <English>Degrees clockwise from north; right-click to reset to 0</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Delete">
+            <English>Delete</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DeleteDeleteSelectedMarker">
+            <English>Delete: delete selected marker</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DeletePlan">
+            <English>Delete plan</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DeleteSelectedMarker">
+            <English>Delete selected marker</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DeleteThisReportForEveryone">
+            <English>Delete this report for everyone it is shared with; click twice to confirm</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DeleteThisSavedPlanClick">
+            <English>Delete this saved plan? Click Delete plan again within 5 seconds.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DescriptionEquipmentOrLandmark">
+            <English>Description, equipment or landmark</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DetailsHide">
+            <English>Details -</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DetailsShow">
+            <English>Details +</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DetailsUnavailableRequestingFromServer">
+            <English>Details unavailable. Requesting from server.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DirectionTheContactIsMoving">
+            <English>Direction the contact is moving; set Activity to Moving to enable this field.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Disabled">
+            <English>Disabled</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Duplicate">
+            <English>Duplicate</English>
+        </Key>
+        <Key ID="STR_mplus_ui_DuplicateMarker">
+            <English>Duplicate marker</English>
+        </Key>
+        <Key ID="STR_mplus_ui_EditMarker">
+            <English>Edit marker</English>
+        </Key>
+        <Key ID="STR_mplus_ui_EditsSaveAutomaticallyAltDrag">
+            <English>Edits save automatically. Alt-drag moves.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_EditsSaveAutomaticallyDuplicateCopies">
+            <English>Edits save automatically. Duplicate copies this marker.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_EnterACountUsingDigits">
+            <English>Enter a count using digits, or leave it blank. Observation time must use HH:MM (00:00 to 23:59).</English>
+        </Key>
+        <Key ID="STR_mplus_ui_EnterAPlanNameFirst">
+            <English>Enter a plan name first.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_EscCancelPlacementPickingThen">
+            <English>Esc: cancel placement/picking, then close</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Estimate">
+            <English>Estimate</English>
+        </Key>
+        <Key ID="STR_mplus_ui_EstimatedCountDisplays8On">
+            <English>Estimated count: displays ~8 on the map and approximately 8 in the report. Blank still means unknown.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Export">
+            <English>Export</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Favorites">
+            <English>Favorites</English>
+        </Key>
+        <Key ID="STR_mplus_ui_FocusMarkerSearch">
+            <English>Focus marker search</English>
+        </Key>
+        <Key ID="STR_mplus_ui_FocusTheSearchFieldWhile">
+            <English>Focus the search field while the marker panel is open.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_FromReportersRecordedPosition">
+            <English>From reporter's recorded position</English>
+        </Key>
+        <Key ID="STR_mplus_ui_FullReportDetailsAreUnavailable">
+            <English>Full report details are unavailable. Shared details require MarkersPlus on the server and reporting client.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GlobalEveryone">
+            <English>Global (everyone)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Grid">
+            <English>Grid %1</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GridChange">
+            <English>Grid %1 / change</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GridHeading">
+            <English>GRID</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GridPosition">
+            <English>Grid %1. %2. Position %3.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Group">
+            <English>Group</English>
+        </Key>
+        <Key ID="STR_mplus_ui_HidingADisabledReportFrom">
+            <English>Hiding a disabled report from the list leaves its map marker and saved details intact.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_HoldAnExistingMarkerAnd">
+            <English>Hold an existing marker and aim: rotate while this panel is open; release saves</English>
+        </Key>
+        <Key ID="STR_mplus_ui_HoldDurationBeforeRotation">
+            <English>Hold duration before rotation</English>
+        </Key>
+        <Key ID="STR_mplus_ui_HoldSAndAimRotate">
+            <English>Hold %1 s and aim: rotate</English>
+        </Key>
+        <Key ID="STR_mplus_ui_IconsReportsLinesAreas">
+            <English>%1 icons (%2 reports) | %3 lines | %4 areas%5</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Identification">
+            <English>Identification</English>
+        </Key>
+        <Key ID="STR_mplus_ui_IdentificationHeading">
+            <English>IDENTIFICATION</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Import">
+            <English>Import</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ImportAPlanFromClipboard">
+            <English>Import a plan from clipboard text</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ImportedSelectItsTerrainIn">
+            <English>Imported '%1'. Select its terrain in the list.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Interface">
+            <English>Interface</English>
+        </Key>
+        <Key ID="STR_mplus_ui_InvalidContactRecord">
+            <English>Invalid contact record.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_InvalidContactReportInThis">
+            <English>Invalid contact report in this plan.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_InvalidLineCoordinates">
+            <English>Invalid line coordinates.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_InvalidMarkerCoordinatesOrSize">
+            <English>Invalid marker coordinates or size.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_InvalidMarkerProperties">
+            <English>Invalid marker properties.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_InvalidMarkerRecord">
+            <English>Invalid marker record.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_InvalidPlanFormat">
+            <English>Invalid plan format.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_InvalidPlanHeaderOrUnsupported">
+            <English>Invalid plan header or unsupported version.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_KeepPlacing">
+            <English>Keep placing</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Label">
+            <English>Label</English>
+        </Key>
+        <Key ID="STR_mplus_ui_List">
+            <English>List</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ListBrowseReceivedReports">
+            <English>List: browse received reports</English>
+        </Key>
+        <Key ID="STR_mplus_ui_LoadAs">
+            <English>Load as</English>
+        </Key>
+        <Key ID="STR_mplus_ui_LoadPlan">
+            <English>Load plan</English>
+        </Key>
+        <Key ID="STR_mplus_ui_LoadedMarkersUndoLoadRemoves">
+            <English>Loaded '%1': %2 markers. %3. Undo load removes only this batch.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_LocalOnlyYou">
+            <English>Local only (you)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Location">
+            <English>Location</English>
+        </Key>
+        <Key ID="STR_mplus_ui_LocationAccuracy">
+            <English>Location accuracy</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MapBearingDegreesApproxM">
+            <English>Map bearing %1 degrees | approx. %2 m from reporter's recorded grid %3.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MapIconChooseASymbol">
+            <English>Map icon. Choose a symbol to change its type.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MarkAsDisabled">
+            <English>Mark as disabled</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MarkerCategory">
+            <English>Marker category</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MarkerCouldNotBeCreated">
+            <English>Marker could not be created.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MarkerDeleted">
+            <English>Marker deleted.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MarkerLibrary">
+            <English>Marker library</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MarkerNoLongerAvailableSelect">
+            <English>Marker no longer available. Select another.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Markers">
+            <English>Markers</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MechanizedInfantryInfantryWithArmoured">
+            <English>Mechanized infantry: infantry with armoured personnel carriers or infantry fighting vehicles.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MissingAreaBrush">
+            <English>Missing area brush: %1.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MissingColour">
+            <English>Missing colour: %1.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MissingMarkerTypeLoadIts">
+            <English>Missing marker type: %1. Load its addon first.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MotorizedInfantryInfantryTransportedBy">
+            <English>Motorized infantry: infantry transported by motor vehicles.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Movement">
+            <English>Movement</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MovementDirection">
+            <English>Movement direction</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MultiplierAppliedToTheSymbols">
+            <English>Multiplier applied to the symbol's normal size.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MyMarkers">
+            <English>My markers</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MyMarkersOnlyMarkersYou">
+            <English>My markers: only markers you placed. All visible: also includes markers shared by other players. Mission markers are never saved.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Name">
+            <English>Name</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NameForSavingTheCurrent">
+            <English>Name for saving the current markers. Existing names require a second click to replace.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_New">
+            <English>New</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NoContactReportsAvailable">
+            <English>No contact reports available.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NoFavoritesYet">
+            <English>No favorites yet.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NoLoadToUndoIn">
+            <English>No load to undo in this mission.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NoMatchingMarkers">
+            <English>No matching markers.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NoPlayerMarkersAreVisible">
+            <English>No player markers are visible to save.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NoSavedPlansOnThis">
+            <English>No saved plans on this terrain.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NoSavedPlansYet">
+            <English>No saved plans yet.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_None">
+            <English>None</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Note">
+            <English>Note: %1</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NoteOptional">
+            <English>Note (optional)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Notes">
+            <English>Notes</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Now">
+            <English>Now</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NumberObservedBlankMeansUnknown">
+            <English>Number observed. Blank means unknown.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Observed">
+            <English>Observed</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ObservedHHMM">
+            <English>Observed (HH:MM)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ObservedHeading">
+            <English>OBSERVED</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ObservedMissionTime">
+            <English>Observed %1 (mission time), %2-%3-%4.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OpenContactReport">
+            <English>Open contact report</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OpenOrCloseTheMarker">
+            <English>Open or close the marker panel while the map is open.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OpenSavedPlans">
+            <English>Open saved plans</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OpenTheContactReportTool">
+            <English>Open the contact report tool and choose a position on the map.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OpenTheMapAndExpand">
+            <English>Open the map and expand or collapse the contact list.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OptionalLeaveBlankIfThe">
+            <English>Optional: leave blank if the count is unknown</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OptionalMarkerLabelEditsSave">
+            <English>Optional marker label; edits save immediately. Alt-double-click empty map positions to number markers using the current UI settings. A changed label seeds the sequence (e.g. CP 01 becomes CP 02).</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OriginalSharingChannelIsUnavailable">
+            <English>Original sharing channel is unavailable.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OtherTerrainLoadUnavailable">
+            <English>Other terrain: load unavailable</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OutsideThisReportsSharingScope">
+            <English>Outside this report's sharing scope. Read only.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PauseACEMapGestures">
+            <English>Pause ACE map gestures</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PausePointingGesturesWhileThe">
+            <English>Pause pointing gestures while the marker, contact or saved-plan panel is open.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_People">
+            <English>People</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PickTheObservedLocationOn">
+            <English>Pick the observed location on the map.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PickingCancelledClickTheLocation">
+            <English>Picking cancelled. Click the location button to resume.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PlaceMarker">
+            <English>Place marker</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PlaceNewMarker">
+            <English>Place new marker</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PlaceYourMarkersEnterA">
+            <English>Place your markers, enter a name below, then Save map.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PlacedAltDoubleClickAdds">
+            <English>Placed: %1 | Alt-double-click adds the next number.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PlacedClickToPlaceAnother">
+            <English>Placed: %1 | Click to place another. Esc stops.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PlacementStoppedEscClosesThe">
+            <English>Placement stopped. Esc closes the panel.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PlanCopiedToClipboardShare">
+            <English>Plan copied to clipboard. Share that text to import it into another Arma profile.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Plans">
+            <English>Plans</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PlansAreGroupedByTerrain">
+            <English>Plans are grouped by terrain. Load on the original terrain.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Points">
+            <English>Points</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PositionChosenCompleteTheReport">
+            <English>Position chosen. Complete the report, then submit.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Reactivate">
+            <English>Reactivate</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ReadOnly">
+            <English>Read only</English>
+        </Key>
+        <Key ID="STR_mplus_ui_RecordANewObservationTime">
+            <English>Record a new observation time and your current reporter position</English>
+        </Key>
+        <Key ID="STR_mplus_ui_RemoveOnlyTheMarkersCreated">
+            <English>Remove only the markers created by the last load</English>
+        </Key>
+        <Key ID="STR_mplus_ui_RemoveSelectedSymbolFromFavorites">
+            <English>Remove selected symbol from favorites</English>
+        </Key>
+        <Key ID="STR_mplus_ui_RemoveTheSavedPlanPlaced">
+            <English>Remove the saved plan; placed markers remain</English>
+        </Key>
+        <Key ID="STR_mplus_ui_RemovedTheLastLoadedBatch">
+            <English>Removed the last loaded batch. Saved plans and other map markers remain.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ReplaceClickSaveMapAgain">
+            <English>Replace '%1'? Click Save map again within 5 seconds.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ReportCopiedForVoiceRadio">
+            <English>Report copied for voice/radio use.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ReportPreview">
+            <English>Report preview</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ReportUnavailableOrOutsideYour">
+            <English>Report unavailable or outside your sharing scope.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ReportedAllegianceUnknownFriendlyHostile">
+            <English>Reported allegiance: Unknown, Friendly, Hostile or Civilians. Sharing and observation accuracy stay independent.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Reporter">
+            <English>Reporter: %1.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ReportsClickARowTo">
+            <English>%1 reports | Click a row to open.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_RightClickAnIconTo">
+            <English>Right-click an icon to toggle favorites.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_RightClickAnIconToggle">
+            <English>Right-click an icon: toggle favorite</English>
+        </Key>
+        <Key ID="STR_mplus_ui_RightClickToAddFavorite">
+            <English>%1 | Right-click to add favorite</English>
+        </Key>
+        <Key ID="STR_mplus_ui_RightClickToRemoveFavorite">
+            <English>* %1 | Right-click to remove favorite</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SaveAndLoadYourMap">
+            <English>Save and load your map markers, lines and areas</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SaveIconsLinesAndAreas">
+            <English>Save icons, lines and areas on this terrain under this name</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SaveMap">
+            <English>Save map</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SaveOrLoadYourMap">
+            <English>Save or load your map plans.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SavedMarkersLinesAndAreas">
+            <English>Saved '%1': %2 markers, lines and areas in your Arma profile.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SavedPlanDeletedPlacedMarkers">
+            <English>Saved plan deleted. Placed markers remain.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SavedPlans">
+            <English>Saved plans</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SearchMarkersByNameClear">
+            <English>Search markers by name; clear this field to show all results</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SecondsToHoldTheMouse">
+            <English>Seconds to hold the mouse before rotating a new or existing marker.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SelectAPlanDoubleClick">
+            <English>Select a plan; double-click loads it using Load as below</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SelectAPlanFirst">
+            <English>Select a plan first.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SelectAPlanThenLoad">
+            <English>Select a plan, then Load plan. Double-click also loads. Local only keeps it private.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ShareWith">
+            <English>Share with</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SharingChannelLockedWhenEditing">
+            <English>Sharing channel; locked when editing</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SharingChannelUnavailable">
+            <English>Sharing channel unavailable.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SharingForNewContactReports">
+            <English>Sharing for new contact reports. Falls back to Local when unavailable.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SharingForYourFirstMarker">
+            <English>Sharing for your first marker in a mission. The panel then remembers your last channel. Falls back to Local when unavailable.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SharingWhenLoadingLocalOnly">
+            <English>Sharing when loading. Local only keeps the plan private.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ShowDisabledReportsInContact">
+            <English>Show disabled reports in contact list</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ShowMapToolbar">
+            <English>Show map toolbar</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ShowTheMarkerAndContact">
+            <English>Show the marker and contact buttons on the map.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Side">
+            <English>Side</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Size">
+            <English>Size</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SizeMultiplierFrom025">
+            <English>Size multiplier from 0.25 to 4; right-click to reset to 1</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SizeX">
+            <English>Size: %1x</English>
+        </Key>
+        <Key ID="STR_mplus_ui_SkippedReportsWithoutDetails">
+            <English>Skipped %1 reports without details.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_StartANewContactReport">
+            <English>Start a new contact report</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Status">
+            <English>Status</English>
+        </Key>
+        <Key ID="STR_mplus_ui_StatusDISABLEDContactMarkedAs">
+            <English>Status: DISABLED. Contact marked as taken care of.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_StayInPlacementModeAfter">
+            <English>Stay in placement mode after each marker. Esc stops.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Tasks">
+            <English>Tasks</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ThatChannelIsUnavailableChoose">
+            <English>That channel is unavailable. Choose another channel.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ThatSharingChannelIsUnavailable">
+            <English>That sharing channel is unavailable.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_TheLoadedChannelIsCurrently">
+            <English>The loaded channel is currently unavailable. Undo when it is available again.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ThisPlanBelongsToAnother">
+            <English>This plan belongs to another terrain. Open that terrain to load it.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_TimeOfObservationInThe">
+            <English>Time of observation in the mission clock; editing notes does not reset it</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ToggleContactList">
+            <English>Toggle contact list</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ToggleMarkerPanel">
+            <English>Toggle marker panel</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Type">
+            <English>Type</English>
+        </Key>
+        <Key ID="STR_mplus_ui_TypeCountHeading">
+            <English>TYPE / COUNT</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Unbound">
+            <English>Unbound</English>
+        </Key>
+        <Key ID="STR_mplus_ui_UndoLoad">
+            <English>Undo load</English>
+        </Key>
+        <Key ID="STR_mplus_ui_UpdateReport">
+            <English>Update report</English>
+        </Key>
+        <Key ID="STR_mplus_ui_UpdateReportSubmitChanges">
+            <English>Update report: submit changes</English>
+        </Key>
+        <Key ID="STR_mplus_ui_UseABlankLabelOr">
+            <English>Use a blank label or end it with a number (e.g. CP 01).</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Vehicle">
+            <English>Vehicle</English>
+        </Key>
+        <Key ID="STR_mplus_ui_VehicleUnspecifiedUseWhenThe">
+            <English>Vehicle (unspecified): use when the vehicle's role cannot be identified. This does not imply motorized infantry.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_YouCanAlsoImportA">
+            <English>You can also import a plan from the clipboard.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_YouHaveNoMarkersTo">
+            <English>You have no markers to save. Place markers first, or choose All visible to include your team's.</English>
+        </Key>
+        <Key ID="STR_mplus_value_Civilians">
+            <English>Civilians</English>
+        </Key>
+        <Key ID="STR_mplus_value_Estimated">
+            <English>Estimated</English>
+        </Key>
+        <Key ID="STR_mplus_value_Firing">
+            <English>Firing</English>
+        </Key>
+        <Key ID="STR_mplus_value_Friendly">
+            <English>Friendly</English>
+        </Key>
+        <Key ID="STR_mplus_value_Hostile">
+            <English>Hostile</English>
+        </Key>
+        <Key ID="STR_mplus_value_Moving">
+            <English>Moving</English>
+        </Key>
+        <Key ID="STR_mplus_value_Precise">
+            <English>Precise</English>
+        </Key>
+        <Key ID="STR_mplus_value_Stationary">
+            <English>Stationary</English>
+        </Key>
+        <Key ID="STR_mplus_value_Unknown">
+            <English>Unknown</English>
+        </Key>
+    </Package>
+</Project>

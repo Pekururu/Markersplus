@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="MarkersPlus">
+    <Package name="MarkersPlus_Sync">
+        <Key ID="STR_mplus_type_Air">
+            <English>Aircraft (unspecified)</English>
+        </Key>
+        <Key ID="STR_mplus_type_AntiAir">
+            <English>Air defence</English>
+        </Key>
+        <Key ID="STR_mplus_type_Armour">
+            <English>Armour / tanks</English>
+        </Key>
+        <Key ID="STR_mplus_type_Artillery">
+            <English>Artillery</English>
+        </Key>
+        <Key ID="STR_mplus_type_FixedWing">
+            <English>Fixed-wing aircraft</English>
+        </Key>
+        <Key ID="STR_mplus_type_HQ">
+            <English>Headquarters</English>
+        </Key>
+        <Key ID="STR_mplus_type_Helicopter">
+            <English>Helicopters</English>
+        </Key>
+        <Key ID="STR_mplus_type_Infantry">
+            <English>Infantry</English>
+        </Key>
+        <Key ID="STR_mplus_type_Installation">
+            <English>Installation</English>
+        </Key>
+        <Key ID="STR_mplus_type_Maintenance">
+            <English>Maintenance / repair</English>
+        </Key>
+        <Key ID="STR_mplus_type_MechanizedInfantry">
+            <English>Mechanized infantry</English>
+        </Key>
+        <Key ID="STR_mplus_type_Medical">
+            <English>Medical</English>
+        </Key>
+        <Key ID="STR_mplus_type_Mortar">
+            <English>Mortars</English>
+        </Key>
+        <Key ID="STR_mplus_type_MotorizedInfantry">
+            <English>Motorized infantry</English>
+        </Key>
+        <Key ID="STR_mplus_type_Naval">
+            <English>Naval / boats</English>
+        </Key>
+        <Key ID="STR_mplus_type_Ordnance">
+            <English>Ordnance / EOD</English>
+        </Key>
+        <Key ID="STR_mplus_type_Reconnaissance">
+            <English>Reconnaissance</English>
+        </Key>
+        <Key ID="STR_mplus_type_Service">
+            <English>Service / logistics</English>
+        </Key>
+        <Key ID="STR_mplus_type_Support">
+            <English>Support</English>
+        </Key>
+        <Key ID="STR_mplus_type_UAV">
+            <English>Unmanned aircraft (UAV)</English>
+        </Key>
+        <Key ID="STR_mplus_type_Unknown">
+            <English>Unknown</English>
+        </Key>
+        <Key ID="STR_mplus_type_Vehicle">
+            <English>Vehicle (unspecified)</English>
+        </Key>
+    </Package>
+</Project>

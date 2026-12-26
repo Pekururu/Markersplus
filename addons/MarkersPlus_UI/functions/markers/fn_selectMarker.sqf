@@ -9,7 +9,7 @@ _display setVariable ["mplus_selectedMarker",_marker];
 _display setVariable ["mplus_editInputs",[]];
 [_display,false] call mplus_fnc_setPlacement;
 private _editing = _marker != "";
-(_panel controlsGroupCtrl MP_TITLE) ctrlSetText (["Markers","Edit marker"] select _editing);
+(_panel controlsGroupCtrl MP_TITLE) ctrlSetText ([localize "STR_mplus_ui_Markers",localize "STR_mplus_ui_EditMarker"] select _editing);
 {
     (_panel controlsGroupCtrl _x) ctrlEnable _editing;
     (_panel controlsGroupCtrl _x) ctrlShow _editing;
@@ -17,7 +17,7 @@ private _editing = _marker != "";
 (_panel controlsGroupCtrl MP_CHANNEL) ctrlEnable (!_editing);
 [_display] call mplus_fnc_layoutPanel;
 if (!_editing) exitWith {
-    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Choose a symbol, then click the map.";
+    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText localize "STR_mplus_ui_ChooseASymbolThenClick";
 };
 // Clear filters so the existing symbol is always present in the grid.
 _display setVariable ["mplus_initializing",true];
@@ -44,11 +44,11 @@ for "_i" from 0 to (lbSize _channels - 1) do {
     if (_channels lbValue _i == _channel) then {_channelRow = _i};
 };
 if (_channelRow < 0) then {
-    _channelRow = _channels lbAdd format ["Channel %1 (unavailable)",_channel];
+    _channelRow = _channels lbAdd format [localize "STR_mplus_ui_ChannelUnavailable",_channel];
     _channels lbSetValue [_channelRow,_channel];
 };
 _channels lbSetCurSel _channelRow;
 _display setVariable ["mplus_initializing",false];
 [_display] call mplus_fnc_filterMarkers;
 [_display] call mplus_fnc_liveEdit;
-(_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Edits save automatically. Alt-drag moves.";
+(_panel controlsGroupCtrl MP_STATUS) ctrlSetText localize "STR_mplus_ui_EditsSaveAutomaticallyAltDrag";

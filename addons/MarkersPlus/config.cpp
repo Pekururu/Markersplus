@@ -63,8 +63,8 @@ class CfgMarkers
     };
     class mplus_aapoint: mplus_BaseMarker
     {
-        name="Generic Point";
-        mplus_purpose="Mark a reference location.";
+        name="$STR_mplus_marker_aapoint";
+        mplus_purpose="$STR_mplus_purpose_aapoint";
         icon="markersplus\data\img\aapoint_ca.paa";
         scope=2;
         markerClass="mplus_points";
@@ -72,8 +72,8 @@ class CfgMarkers
     };
     class mplus_ambush: mplus_BaseMarker
     {
-        name="Ambush";
-        mplus_purpose="Mark a planned surprise attack location.";
+        name="$STR_mplus_marker_ambush";
+        mplus_purpose="$STR_mplus_purpose_ambush";
         icon="markersplus\data\img\ambush_ca.paa";
         scope=2;
         markerClass="mplus_tasks";
@@ -83,185 +83,185 @@ class CfgMarkers
     // Tasks - Use inheritance to specify unique icons
     class mplus_attackbyfire: mplus_ambush 
     {
-        name="Attack by Fire";
-        mplus_purpose="Engage from range without assaulting the objective.";
+        name="$STR_mplus_marker_attackbyfire";
+        mplus_purpose="$STR_mplus_purpose_attackbyfire";
         icon="markersplus\data\img\attackbyfire_ca.paa";
     };
     class mplus_breach: mplus_ambush 
     {
-        name="Breach";
-        mplus_purpose="Open a passage through an obstacle.";
+        name="$STR_mplus_marker_breach";
+        mplus_purpose="$STR_mplus_purpose_breach";
         icon="markersplus\data\img\breach_ca.paa";
     };
     class mplus_bypass: mplus_ambush 
     {
-        name="Bypass";
-        mplus_purpose="Move around an obstacle or enemy position.";
+        name="$STR_mplus_marker_bypass";
+        mplus_purpose="$STR_mplus_purpose_bypass";
         icon="markersplus\data\img\bypass_ca.paa";
     };
     class mplus_clear: mplus_ambush 
     {
-        name="Clear";
-        mplus_purpose="Remove enemy forces from an area.";
+        name="$STR_mplus_marker_clear";
+        mplus_purpose="$STR_mplus_purpose_clear";
         icon="markersplus\data\img\clear_ca.paa";
     };
     class mplus_disengage: mplus_ambush 
     {
-        name="Disengage";
-        mplus_purpose="Break contact with the enemy.";
+        name="$STR_mplus_marker_disengage";
+        mplus_purpose="$STR_mplus_purpose_disengage";
         icon="markersplus\data\img\disengage_ca.paa";
     };
     class mplus_exfiltrate: mplus_ambush 
     {
-        name="Exfiltrate";
-        mplus_purpose="Withdraw from an enemy-controlled area.";
+        name="$STR_mplus_marker_exfiltrate";
+        mplus_purpose="$STR_mplus_purpose_exfiltrate";
         icon="markersplus\data\img\exfiltrate_ca.paa";
     };
     class mplus_followassume: mplus_ambush 
     {
-        name="Follow and Assume";
-        mplus_purpose="Follow the lead force and take over if needed.";
+        name="$STR_mplus_marker_followassume";
+        mplus_purpose="$STR_mplus_purpose_followassume";
         icon="markersplus\data\img\followassume_ca.paa";
     };
     class mplus_followsupport: mplus_ambush 
     {
-        name="Follow and Support";
-        mplus_purpose="Support the lead force and handle bypassed threats.";
+        name="$STR_mplus_marker_followsupport";
+        mplus_purpose="$STR_mplus_purpose_followsupport";
         icon="markersplus\data\img\followsupport_ca.paa";
     };
     class mplus_occupy: mplus_ambush 
     {
-        name="Occupy";
-        mplus_purpose="Move into and establish control of a location.";
+        name="$STR_mplus_marker_occupy";
+        mplus_purpose="$STR_mplus_purpose_occupy";
         icon="markersplus\data\img\occupy_ca.paa";
     };
     class mplus_retain: mplus_ambush 
     {
-        name="Retain";
-        mplus_purpose="Keep control of a location.";
+        name="$STR_mplus_marker_retain";
+        mplus_purpose="$STR_mplus_purpose_retain";
         icon="markersplus\data\img\retain_ca.paa";
     };
     class mplus_secure: mplus_ambush 
     {
-        name="Secure";
-        mplus_purpose="Protect a location from enemy interference.";
+        name="$STR_mplus_marker_secure";
+        mplus_purpose="$STR_mplus_purpose_secure";
         icon="markersplus\data\img\secure_ca.paa";
     };
     class mplus_seize: mplus_ambush 
     {
-        name="Seize";
-        mplus_purpose="Capture an objective using force.";
+        name="$STR_mplus_marker_seize";
+        mplus_purpose="$STR_mplus_purpose_seize";
         icon="markersplus\data\img\seize_ca.paa";
     };
     class mplus_supportbyfire: mplus_ambush 
     {
-        name="Support by Fire";
-        mplus_purpose="Cover another force with direct fire.";
+        name="$STR_mplus_marker_supportbyfire";
+        mplus_purpose="$STR_mplus_purpose_supportbyfire";
         icon="markersplus\data\img\supportbyfire_ca.paa";
     };
     class mplus_block: mplus_ambush 
     {
-        name="Block";
-        mplus_purpose="Prevent enemy movement along a route.";
+        name="$STR_mplus_marker_block";
+        mplus_purpose="$STR_mplus_purpose_block";
         icon="markersplus\data\img\block_ca.paa";
     };
     class mplus_canalize: mplus_ambush 
     {
-        name="Canalize";
-        mplus_purpose="Channel enemy movement into a chosen area.";
+        name="$STR_mplus_marker_canalize";
+        mplus_purpose="$STR_mplus_purpose_canalize";
         icon="markersplus\data\img\canalize_ca.paa";
     };
     class mplus_contain: mplus_ambush 
     {
-        name="Contain";
-        mplus_purpose="Keep enemy forces within an area.";
+        name="$STR_mplus_marker_contain";
+        mplus_purpose="$STR_mplus_purpose_contain";
         icon="markersplus\data\img\contain_ca.paa";
     };
     class mplus_destroy: mplus_ambush 
     {
-        name="Destroy";
-        mplus_purpose="Render an enemy force combat-ineffective.";
+        name="$STR_mplus_marker_destroy";
+        mplus_purpose="$STR_mplus_purpose_destroy";
         icon="markersplus\data\img\destroy_ca.paa";
     };
     class mplus_disrupt: mplus_ambush 
     {
-        name="Disrupt";
-        mplus_purpose="Break up enemy coordination and formations.";
+        name="$STR_mplus_marker_disrupt";
+        mplus_purpose="$STR_mplus_purpose_disrupt";
         icon="markersplus\data\img\disrupt_ca.paa";
     };
     class mplus_fix: mplus_ambush 
     {
-        name="Fix";
-        mplus_purpose="Prevent an enemy force from moving away.";
+        name="$STR_mplus_marker_fix";
+        mplus_purpose="$STR_mplus_purpose_fix";
         icon="markersplus\data\img\fix_ca.paa";
     };
     class mplus_isolate: mplus_ambush 
     {
-        name="Isolate";
-        mplus_purpose="Cut off enemy support and escape routes.";
+        name="$STR_mplus_marker_isolate";
+        mplus_purpose="$STR_mplus_purpose_isolate";
         icon="markersplus\data\img\isolate_ca.paa";
     };
     class mplus_interdict: mplus_ambush 
     {
-        name="Interdict";
-        mplus_purpose="Prevent enemy use of a route or area.";
+        name="$STR_mplus_marker_interdict";
+        mplus_purpose="$STR_mplus_purpose_interdict";
         icon="markersplus\data\img\interdict_ca.paa";
     };
     class mplus_neutralize: mplus_ambush 
     {
-        name="Neutralize";
-        mplus_purpose="Temporarily render enemy forces ineffective.";
+        name="$STR_mplus_marker_neutralize";
+        mplus_purpose="$STR_mplus_purpose_neutralize";
         icon="markersplus\data\img\neutralize_ca.paa";
     };
     class mplus_supress: mplus_ambush 
     {
         // Keep the original identifier for existing missions.
-        name="Suppress";
-        mplus_purpose="Reduce enemy fire and observation temporarily.";
+        name="$STR_mplus_marker_suppress";
+        mplus_purpose="$STR_mplus_purpose_suppress";
         icon="markersplus\data\img\suppress_ca.paa";
     };
     class mplus_turn: mplus_ambush 
     {
-        name="Turn";
-        mplus_purpose="Force enemy movement in another direction.";
+        name="$STR_mplus_marker_turn";
+        mplus_purpose="$STR_mplus_purpose_turn";
         icon="markersplus\data\img\turn_ca.paa";
     };
     class mplus_cordonknock: mplus_ambush 
     {
-        name="Cordon and Knock";
-        mplus_purpose="Isolate an area for controlled contact with occupants.";
+        name="$STR_mplus_marker_cordonknock";
+        mplus_purpose="$STR_mplus_purpose_cordonknock";
         icon="markersplus\data\img\cordonknock_ca.paa";
     };
     class mplus_cordonsearch: mplus_ambush 
     {
-        name="Cordon and Search";
-        mplus_purpose="Isolate an area for a search.";
+        name="$STR_mplus_marker_cordonsearch";
+        mplus_purpose="$STR_mplus_purpose_cordonsearch";
         icon="markersplus\data\img\cordonsearch_ca.paa";
     };
     class mplus_guard: mplus_ambush 
     {
-        name="Guard";
-        mplus_purpose="Protect the main force by fighting for time.";
+        name="$STR_mplus_marker_guard";
+        mplus_purpose="$STR_mplus_purpose_guard";
         icon="markersplus\data\img\guard_ca.paa";
     };
     class mplus_screen: mplus_ambush 
     {
-        name="Screen";
-        mplus_purpose="Provide observation and early warning.";
+        name="$STR_mplus_marker_screen";
+        mplus_purpose="$STR_mplus_purpose_screen";
         icon="markersplus\data\img\screen_ca.paa";
     };
     class mplus_cover: mplus_ambush 
     {
-        name="Cover";
-        mplus_purpose="Protect the main force with an independent security force.";
+        name="$STR_mplus_marker_cover";
+        mplus_purpose="$STR_mplus_purpose_cover";
         icon="markersplus\data\img\cover_ca.paa";
     };
 
     // Movement and Maneuver
     class mplus_feintattack: mplus_BaseMarker
     {
-        name="Feint Attack Arrow";
-        mplus_purpose="Show a diversionary attack direction.";
+        name="$STR_mplus_marker_feintattack";
+        mplus_purpose="$STR_mplus_purpose_feintattack";
         icon="markersplus\data\img\feintattack_ca.paa";
         scope=2;
         markerClass="mplus_movement";
@@ -269,113 +269,113 @@ class CfgMarkers
     };
     class mplus_mainattack: mplus_feintattack 
     {
-        name="Main Attack Arrow";
-        mplus_purpose="Show the main attack direction.";
+        name="$STR_mplus_marker_mainattack";
+        mplus_purpose="$STR_mplus_purpose_mainattack";
         icon="markersplus\data\img\mainattack_ca.paa";
     };
     class mplus_phaseline: mplus_feintattack 
     {
-        name="Phase Line";
-        mplus_purpose="Mark a reference line for coordinating movement.";
+        name="$STR_mplus_marker_phaseline";
+        mplus_purpose="$STR_mplus_purpose_phaseline";
         icon="markersplus\data\img\phaseline_ca.paa";
     };
 
     // Points
     class mplus_checkpoint: mplus_aapoint 
     {
-        name="Checkpoint";
-        mplus_purpose="Mark a movement control or reporting point.";
+        name="$STR_mplus_marker_checkpoint";
+        mplus_purpose="$STR_mplus_purpose_checkpoint";
         icon="markersplus\data\img\checkpoint_ca.paa";
         size=40;
     };
     class mplus_linkuppoint: mplus_checkpoint 
     {
-        name="Link-up Point";
-        mplus_purpose="Mark where friendly forces meet.";
+        name="$STR_mplus_marker_linkuppoint";
+        mplus_purpose="$STR_mplus_purpose_linkuppoint";
         icon="markersplus\data\img\linkuppoint_ca.paa";
     };
     class mplus_passagepoint: mplus_checkpoint 
     {
-        name="Passage Point";
-        mplus_purpose="Mark a passage through friendly lines.";
+        name="$STR_mplus_marker_passagepoint";
+        mplus_purpose="$STR_mplus_purpose_passagepoint";
         icon="markersplus\data\img\passagepoint_ca.paa";
     };
     class mplus_rallypoint: mplus_checkpoint 
     {
-        name="Rally Point";
-        mplus_purpose="Mark where a unit regroups.";
+        name="$STR_mplus_marker_rallypoint";
+        mplus_purpose="$STR_mplus_purpose_rallypoint";
         icon="markersplus\data\img\rallypoint_ca.paa";
     };
     class mplus_releasepoint: mplus_checkpoint 
     {
-        name="Release Point";
-        mplus_purpose="Mark where elements leave a shared route.";
+        name="$STR_mplus_marker_releasepoint";
+        mplus_purpose="$STR_mplus_purpose_releasepoint";
         icon="markersplus\data\img\releasepoint_ca.paa";
     };
     class mplus_startpoint: mplus_checkpoint 
     {
-        name="Start Point";
-        mplus_purpose="Mark where controlled movement begins.";
+        name="$STR_mplus_marker_startpoint";
+        mplus_purpose="$STR_mplus_purpose_startpoint";
         icon="markersplus\data\img\startpoint_ca.paa";
     };
     class mplus_departurepoint: mplus_checkpoint 
     {
-        name="Point of Departure";
-        mplus_purpose="Mark where a force begins its advance.";
+        name="$STR_mplus_marker_departurepoint";
+        mplus_purpose="$STR_mplus_purpose_departurepoint";
         icon="markersplus\data\img\departurepoint_ca.paa";
     };
     class mplus_civpoint: mplus_checkpoint 
     {
-        name="Civilian Collection Point";
-        mplus_purpose="Mark a civilian collection location.";
+        name="$STR_mplus_marker_civpoint";
+        mplus_purpose="$STR_mplus_purpose_civpoint";
         icon="markersplus\data\img\civpoint_ca.paa";
     };
     class mplus_detaineepoint: mplus_checkpoint
     {
-        name="Detainee Collection Point";
-        mplus_purpose="Mark a detainee collection location.";
+        name="$STR_mplus_marker_detaineepoint";
+        mplus_purpose="$STR_mplus_purpose_detaineepoint";
         icon="markersplus\data\img\detaineepoint_ca.paa";
     };
     class mplus_iprp: mplus_checkpoint 
     {
-        name="Isolated Personnel Recovery Point";
-        mplus_purpose="Mark a recovery location for isolated personnel.";
+        name="$STR_mplus_marker_iprp";
+        mplus_purpose="$STR_mplus_purpose_iprp";
         icon="markersplus\data\img\iprp_ca.paa";
     };
     class mplus_sarpoint: mplus_checkpoint 
     {
-        name="Search and Rescue Point";
-        mplus_purpose="Mark a search and rescue coordination location.";
+        name="$STR_mplus_marker_sarpoint";
+        mplus_purpose="$STR_mplus_purpose_sarpoint";
         icon="markersplus\data\img\sarpoint_ca.paa";
     };
     class mplus_ammopoint: mplus_checkpoint 
     {
-        name="Ammunition Supply Point";
-        mplus_purpose="Mark an ammunition supply location.";
+        name="$STR_mplus_marker_ammopoint";
+        mplus_purpose="$STR_mplus_purpose_ammopoint";
         icon="markersplus\data\img\ammopoint_ca.paa";
     };
     class mplus_ccppoint: mplus_checkpoint 
     {
-        name="Casualty Collection Point";
-        mplus_purpose="Mark where casualties gather for evacuation.";
+        name="$STR_mplus_marker_ccppoint";
+        mplus_purpose="$STR_mplus_purpose_ccppoint";
         icon="markersplus\data\img\ccppoint_ca.paa";
     };
     class mplus_medevac: mplus_checkpoint 
     {
-        name="Medical Evacuation Point";
-        mplus_purpose="Mark a medical evacuation pickup location.";
+        name="$STR_mplus_marker_medevac";
+        mplus_purpose="$STR_mplus_purpose_medevac";
         icon="markersplus\data\img\medevac_ca.paa";
     };
     class mplus_r3p: mplus_checkpoint 
     {
-        name="Rearm, Refuel, and Resupply Point";
-        mplus_purpose="Mark a rearm, refuel, and resupply location.";
+        name="$STR_mplus_marker_r3p";
+        mplus_purpose="$STR_mplus_purpose_r3p";
         icon="markersplus\data\img\r3p_ca.paa";
     };
     class mplus_waypoint: mplus_checkpoint 
     {
-        name="Waypoint";
-        mplus_purpose="Mark a navigation point along a route.";
+        name="$STR_mplus_marker_waypoint";
+        mplus_purpose="$STR_mplus_purpose_waypoint";
         icon="markersplus\data\img\waypoint_ca.paa";
     };
 };
@@ -384,14 +384,14 @@ class CfgMarkerClasses
 {
     class mplus_tasks 
     {
-        displayName="(M+) Tasks";
+        displayName="$STR_mplus_marker_tasks";
     };
     class mplus_movement 
     {
-        displayName="(M+) Movement and Maneuver";
+        displayName="$STR_mplus_marker_movement";
     };
     class mplus_points 
     {
-        displayName="(M+) Points";
+        displayName="$STR_mplus_marker_points";
     };
 };

@@ -28,7 +28,7 @@ private _tiles = [];
     _tile setVariable ["mplus_type",_class];
     _tile ctrlSetText _icon;
     private _favorite = _class in (profileNamespace getVariable ["mplus_favorites",[]]);
-    _tile ctrlSetTooltip format ["%1%2 | Right-click to %3 favorite",if (_favorite) then {"* "} else {""},_name,if (_favorite) then {"remove"} else {"add"}];
+    _tile ctrlSetTooltip format [if (_favorite) then {localize "STR_mplus_ui_RightClickToRemoveFavorite"} else {localize "STR_mplus_ui_RightClickToAddFavorite"},_name];
     if (_favorite) then {_tile ctrlSetTextColor [MP_RGB_FAVORITE,1]};
     _tile ctrlSetPosition [(_forEachIndex % 5) * 0.042 * MP_UI_W,
         floor (_forEachIndex / 5) * 0.050 * safeZoneH,0.038 * MP_UI_W,0.046 * safeZoneH];
@@ -54,17 +54,17 @@ _display setVariable ["mplus_gridTiles",_tiles];
 private _empty = _panel controlsGroupCtrl MP_GRID_EMPTY;
 _empty ctrlShow (_tiles isEqualTo []);
 _empty ctrlSetText (if (_category == "favorites" && {_search == ""}) then {
-    (["No favorites yet.","Choose All markers and right-click an icon to add it."] joinString toString [10])
-} else {(["No matching markers.","Clear the search or choose another category."] joinString toString [10])});
+    ([localize "STR_mplus_ui_NoFavoritesYet",localize "STR_mplus_ui_ChooseAllMarkersAndRight"] joinString toString [10])
+} else {([localize "STR_mplus_ui_NoMatchingMarkers",localize "STR_mplus_ui_ClearTheSearchOrChoose"] joinString toString [10])});
 if (_tiles isNotEqualTo []) then {
     private _hint = if ((_display getVariable ["mplus_selectedMarker",""]) != "") then {
-        "Edits save automatically. Alt-drag moves."
+        localize "STR_mplus_ui_EditsSaveAutomaticallyAltDrag"
     } else {
-        if (_display getVariable ["mplus_placing",false]) then {"Click places; hold + drag rotates. Esc cancels."} else {"Choose an icon, then click the map."}
+        if (_display getVariable ["mplus_placing",false]) then {localize "STR_mplus_ui_ClickPlacesHoldDragRotates"} else {localize "STR_mplus_ui_ChooseAnIconThenClick"}
     };
     (_panel controlsGroupCtrl MP_STATUS) ctrlSetText _hint;
 } else {
     [_display,false] call mplus_fnc_setPlacement;
-    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText (if ((_display getVariable ["mplus_selectedMarker",""]) != "") then {"Edits save automatically. Duplicate copies this marker."} else {"Right-click an icon to toggle favorites."});
+    (_panel controlsGroupCtrl MP_STATUS) ctrlSetText (if ((_display getVariable ["mplus_selectedMarker",""]) != "") then {localize "STR_mplus_ui_EditsSaveAutomaticallyDuplicateCopies"} else {localize "STR_mplus_ui_RightClickAnIconTo"});
 };
 [_display] call mplus_fnc_showPurpose;
