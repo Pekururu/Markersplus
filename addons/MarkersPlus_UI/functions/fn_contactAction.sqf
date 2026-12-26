@@ -76,6 +76,12 @@ if (_action == "disable") exitWith {
 };
 if (_action == "delete") exitWith {
     if (_selected == "") exitWith {};
+    // Deleting a shared report cannot be undone. A second click within five seconds confirms.
+    (_display getVariable ["mplus_contactConfirm",["",-10]]) params ["_armed","_armedAt"];
+    if (_armed != _selected || {diag_tickTime - _armedAt >= 5}) exitWith {
+        _display setVariable ["mplus_contactConfirm",[_selected,diag_tickTime]];
+        (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText "Click Delete again within 5 seconds to confirm.";
+    };
     if (_channel == -2) then {deleteMarkerLocal _selected} else {
         deleteMarker _selected;
     };

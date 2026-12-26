@@ -23,6 +23,7 @@ call mplus_fnc_updateMapGestures;
 _display setVariable ["mplus_contactSelected",_marker];
 _display setVariable ["mplus_contactPicking",_marker == ""];
 _display setVariable ["mplus_contactDown",[]];
+_display setVariable ["mplus_contactConfirm",["",-10]];
 _display setVariable ["mplus_contactPositionDirty",false];
 _display setVariable ["mplus_contactInputs",[]];
 _display setVariable ["mplus_contactDetails",false];
