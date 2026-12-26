@@ -4,7 +4,7 @@ Use HEMTT 1.24.0 from the project root. Run `hemtt check` and `hemtt build`. Loa
 
 ## In-game tests
 
-Use a disposable multiplayer session. Run each script in [tests](tests) with Execute Local. For the rotation test, open the map and marker panel and release the mouse. For the slider test, open the panel with no marker selected. Check the RPT for empty failure lists. Verify shared edits with a second player.
+Use a disposable multiplayer session. Run each script in [tests](tests) with Execute Local. The label, contact and plan tests need no open map. For the rotation test, open the map and marker panel and release the mouse. For the slider test, open the panel with no marker selected. Check the RPT for empty failure lists. Verify shared edits with a second player.
 
 GitHub Actions checks both addons and compiles the test scripts separately after the build. It does not launch Arma or sign files.
 
