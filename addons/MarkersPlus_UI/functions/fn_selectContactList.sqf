@@ -8,7 +8,7 @@ if (!([_marker] call mplus_fnc_isContact) || {isNil {(missionNamespace getVariab
 private _map = _display displayCtrl 51;
 // Keep the selected marker visible below the expanded list instead of behind it.
 private _center = _map ctrlMapScreenToWorld [safeZoneX + .5 * safeZoneW,safeZoneY + .5 * safeZoneH];
-private _visiblePoint = _map ctrlMapScreenToWorld [safeZoneX + .49 * safeZoneW,safeZoneY + .67 * safeZoneH];
+private _visiblePoint = _map ctrlMapScreenToWorld [safeZoneX + safeZoneW - .51 * MP_UI_W,safeZoneY + .67 * safeZoneH];
 private _position = markerPos _marker;
 private _target = [(_position select 0) + (_center select 0) - (_visiblePoint select 0),
     (_position select 1) + (_center select 1) - (_visiblePoint select 1),0];
