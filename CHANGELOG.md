@@ -6,3 +6,4 @@
 - Show the Saved plans controls hint and empty-list message in their correct places.
 - Keep contact report creators' access on dedicated servers after they leave the vehicle or hand off squad lead.
 - Update the in-game mod description, color and GitHub link.
+- Ask for a second click before deleting a contact report from its panel.
