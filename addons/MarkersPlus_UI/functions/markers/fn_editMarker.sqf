@@ -35,7 +35,7 @@ switch _action do {
         _options params ["_type","_text","_color","_size","_direction"];
         _marker setMarkerTypeLocal _type;
         _marker setMarkerColorLocal _color;
-        _marker setMarkerSizeLocal [_size,_size];
+        if (_size != (markerSize _marker select 0)) then {_marker setMarkerSizeLocal [_size,_size]};
         _marker setMarkerDirLocal _direction;
         _marker setMarkerTextLocal _text;
         // Keep slider drags and typing local; other players get one update after a pause.

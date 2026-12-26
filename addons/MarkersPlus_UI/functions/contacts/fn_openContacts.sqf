@@ -9,10 +9,10 @@ if (isNull (call mplus_fnc_mapDisplay)) exitWith {
 private _display = call mplus_fnc_mapDisplay;
 if (_marker != "" && {!([_marker] call mplus_fnc_isContact)}) exitWith {};
 [_display] call mplus_fnc_closePanel;
-[_display] call mplus_fnc_attachMap;
 private _panel = _display displayCtrl MP_CONTACT_PANEL;
 private _createdPanel = isNull _panel;
 if (_createdPanel) then {
+    [_display] call mplus_fnc_attachMap;
     _panel = _display ctrlCreate ["mplus_ContactPanel",MP_CONTACT_PANEL];
     _panel ctrlSetPosition [safeZoneX + safeZoneW - .29 * MP_UI_W,safeZoneY + .18 * safeZoneH,.24 * MP_UI_W,.64 * safeZoneH];
     _panel ctrlCommit 0;

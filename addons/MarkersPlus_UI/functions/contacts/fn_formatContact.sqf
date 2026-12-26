@@ -8,7 +8,7 @@ private _index = _types findIf {(_x select 0) == _type};
 private _definition = _types select (_index max 0);
 private _description = if (_civilianPeople) then {toLower localize "STR_mplus_ui_People"} else {toLower (_definition select 1)};
 private _quantity = if (_count == "") then {localize "STR_mplus_ui_CountUnknown"} else {_count};
-private _labelCount = if (_count == "") then {"?"} else {_count};
+private _labelCount = [_count,"?"] select (_count == "");
 if (_count != "" && {_record param [13,false]}) then {
     _quantity = format [localize "STR_mplus_ui_Approximately",_count];
     _labelCount = "~" + _count;

@@ -2,25 +2,12 @@
 disableSerialization;
 params ["_display","_action"];
 if (isNull _display || {_display getVariable ["mplus_plansInit",true]}) exitWith {};
-private _plans = +(call mplus_fnc_savedPlans);
+private _plans = call mplus_fnc_savedPlans;
 private _list = _display displayCtrl MP_PLAN_LIST;
 private _row = lbCurSel _list;
 private _index = if (_row < 0) then {-1} else {_list lbValue _row};
 private _plan = if (_index < 0 || {_index >= count _plans}) then {[]} else {_plans select _index};
-if (_action == "select") exitWith {
-    private _details = localize "STR_mplus_ui_NoSavedPlansOnThis";
-    if (_plan isNotEqualTo []) then {
-        (_display displayCtrl MP_PLAN_NAME) ctrlSetText (_plan select 2);
-        private _entries = _plan select 3;
-        private _icons = {_x select 7 == "ICON"} count _entries;
-        private _lines = {_x select 7 == "POLYLINE"} count _entries;
-        private _areas = count _entries - _icons - _lines;
-        private _contacts = {count _x == 12 && {(_x select 11) isNotEqualTo []}} count _entries;
-        _details = format [localize "STR_mplus_ui_IconsReportsLinesAreas",_icons,_contacts,_lines,_areas,
-            if ((_plan select 1) != worldName) then {" / " + localize "STR_mplus_ui_OtherTerrainLoadUnavailable"} else {""}];
-    } else {(_display displayCtrl MP_PLAN_NAME) ctrlSetText ""};
-    (_display displayCtrl MP_PLAN_DETAILS) ctrlSetText _details;
-};
+if (_action == "select") exitWith {[_display,_plan] call mplus_fnc_planDetails};
 // Repeating an overwrite/delete within five seconds confirms that exact operation.
 private _confirm = {
     params ["_key"];
@@ -43,6 +30,8 @@ private _store = {
     saveProfileNamespace;
     [_display] call mplus_fnc_refreshPlans;
 };
+// Copy only when a write may mutate the saved registry.
+if (_action in ["save","import","delete"]) then {_plans = +_plans};
 private _result = switch (_action) do {
     case "save": {
         private _chars = toArray ctrlText (_display displayCtrl MP_PLAN_NAME);

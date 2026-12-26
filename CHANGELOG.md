@@ -7,7 +7,7 @@
 - Show the Saved plans controls hint and empty-list message in their correct places.
 - Keep contact report creators' access on dedicated servers after they leave the vehicle or hand off squad lead.
 - Update the in-game mod description, color and GitHub link.
-- Ask for a second click before deleting a contact report from its panel.
+- Confirm contact deletion in the report panel. Pressing Delete on the map opens the report for confirmation.
 - Keep the marker panel closed while dragging the map or holding a marker. A short click still opens it.
 - Cap panel widths at 16:9 so ultrawide monitors keep a compact layout.
 - Refresh the contact list, unit type icons and ACE gesture pause only when something changes.

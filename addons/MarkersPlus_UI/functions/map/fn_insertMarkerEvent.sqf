@@ -5,6 +5,10 @@ params ["_event","_args"];
 private _loading = _event == "onLoad";
 if (_loading && {_args call mplus_fnc_routeMarkerDialog}) exitWith {};
 if (!_loading && {(_args select 0) getVariable ["mplus_routed",false]}) exitWith {};
-private _handler = missionNamespace getVariable [["ace_markers_fnc_placeMarker","ace_markers_fnc_initInsertMarker"] select _loading,{}];
-if (_handler isNotEqualTo {}) exitWith {_args call _handler};
-[_event,_args,"RscDisplayInsertMarker","GUI"] call (uiNamespace getVariable "BIS_fnc_initDisplay");
+// Never mix ACE initialization with vanilla submission if one ACE hook disappears.
+private _load = missionNamespace getVariable ["ace_markers_fnc_initInsertMarker",{}];
+private _place = missionNamespace getVariable ["ace_markers_fnc_placeMarker",{}];
+if ([_load,_place] findIf {!(_x isEqualType {}) || {_x isEqualTo {}}} == -1) exitWith {
+    _args call ([_place,_load] select _loading)
+};
+[_event,_args,"RscDisplayInsertMarker","GUI"] call (uiNamespace getVariable ["BIS_fnc_initDisplay",{}]);

@@ -8,7 +8,7 @@ Player-facing text lives in the `stringtable.xml` of each addon. To translate, a
 
 ## Marker icons
 
-Edit the SVG masters in [artwork/icons](artwork/icons), then run `python tools/build_icons.py`. It renders all icons with Edge or Chrome and writes the `_ca.paa` textures. It needs Python with Pillow and HEMTT.
+Edit the SVG masters in [artwork/icons](artwork/icons), then run `python tools/build_icons.py`. It renders all icons with Edge or Chrome and writes the `_ca.paa` textures. It needs Python with Pillow and HEMTT. To choose another browser, pass the path to its executable, for example `python tools/build_icons.py "C:\Tools\chrome-headless-shell.exe"`. Run `./tests/assets.ps1` to check icon references, SVG masters, texture names and PBO prefixes.
 
 ## PBO prefixes
 
@@ -16,7 +16,7 @@ Keep the short prefixes. The CBA convention (`z\markersplus\addons\...`) would a
 
 ## In-game tests
 
-Use a disposable multiplayer session. Run each script in [tests](tests) with Execute Local. The label, contact and plan tests need no open map. For the rotation test, open the map and marker panel and release the mouse. For the slider test, open the panel with no marker selected. Check the RPT for empty failure lists. Verify shared edits with a second player.
+Use a disposable multiplayer session. Run the SQF scripts in [tests](tests) with Execute Local. Start the map interaction and contact action tests with the map open and both panels closed. The interaction test creates temporary markers. Run the appearance test with panels closed. The label, contact and plan tests need no open map. For the rotation test, open the map and marker panel and release the mouse. For the slider test, open the panel with no marker selected. Check the RPT for empty failure lists. Verify shared edits with a second player.
 
 GitHub Actions checks all addons and compiles the test scripts separately after the build. It does not launch Arma or sign files.
 

@@ -26,7 +26,7 @@ Change preferences under **Addon Options → MarkersPlus** and shortcuts under *
 
 Under **Appearance**, choose Amber (default), Olive, Steel, Violet, Mono or Custom. Custom uses your background, accent and text colors. Background transparency starts at 0% and leaves controls and text solid. Reopen the panel to apply changes. These preferences affect only your interface. Marker colors and shared reports stay the same.
 
-For full shared contact reports in multiplayer, install MarkersPlus on the server and clients. On a dedicated server, the report relay itself needs only `MarkersPlus_Sync.pbo` and CBA_A3.
+For full shared contact reports in multiplayer, install MarkersPlus on the server and clients. On a dedicated server, the report relay itself needs only `markersplus_MarkersPlus_Sync.pbo` and CBA_A3.
 
 Found a problem or have a suggestion? [Open an issue](https://github.com/Pekururu/Markersplus/issues).
 

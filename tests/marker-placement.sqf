@@ -29,6 +29,20 @@ _marker setMarkerTextLocal _marker;
     if (_included != _expected) then {_failures pushBack format ["Capture alpha %1, all %2: %3",_alpha,_all,_error]};
 } forEach [[1,true,true],[0,true,false],[0,false,true]];
 deleteMarkerLocal _marker;
+// Simulate a teammate and a mission icon without broadcasting either one.
+{
+    _x params ["_name","_visible"];
+    private _other = createMarkerLocal [_name,getPosATL player];
+    if (_other == "") exitWith {_failures pushBack "Could not create scope test marker"};
+    _other setMarkerTypeLocal "mil_dot";
+    _other setMarkerTextLocal _name;
+    {
+        private _entries = ([_x] call mplus_fnc_capturePlan) select 1;
+        private _included = _entries findIf {(_x select 9) == _name} >= 0;
+        if (_included != (_visible && _x)) then {_failures pushBack ["scope",_name,_x]};
+    } forEach [false,true];
+    deleteMarkerLocal _other;
+} forEach [["_USER_DEFINED #987654321/9000123/1",true],["mplus_test_mission_icon",false]];
 hint format ["Placement failures: %1",_failures];
 diag_log format ["MarkersPlus placement failures: %1",_failures];
 _failures

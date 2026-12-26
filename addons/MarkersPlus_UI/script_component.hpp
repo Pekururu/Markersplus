@@ -1,6 +1,6 @@
 // Interface width: the full screen up to 16:9, then capped so panels stay compact.
-// safeZoneW / safeZoneH is 4/3 on a 16:9 screen because UI units are 4:3.
-#define MP_UI_W (safeZoneW min (safeZoneH * 4 / 3))
+// Safe zone units can have different pixel scales on the two axes.
+#define MP_UI_W (safeZoneW min (safeZoneH * pixelW / pixelH * 16 / 9))
 #define MP_QUOTE(VALUE) #VALUE
 // Config expressions: a width, and a horizontal position kept around the screen centre.
 #define MP_W(FACTOR) MP_QUOTE(FACTOR * MP_UI_W)

@@ -73,6 +73,7 @@ class CfgFunctions
             class openPlans {};
             class refreshPlans {};
             class planAction {};
+            class planDetails {};
             class capturePlan {};
             class loadPlan {};
             class undoPlan {};

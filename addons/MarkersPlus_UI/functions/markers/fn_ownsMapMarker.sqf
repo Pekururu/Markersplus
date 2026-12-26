@@ -1,6 +1,6 @@
 // Ownership only: applies to icons, areas and native drawn polylines.
 params ["_marker"];
-if !(_marker in allMapMarkers) exitWith {false};
+// Callers check existence before asking about ownership.
 private _owners = [str clientOwner];
 private _playerID = getPlayerID player;
 if (_playerID != "-1") then {_owners pushBackUnique _playerID};

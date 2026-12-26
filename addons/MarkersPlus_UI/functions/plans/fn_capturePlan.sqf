@@ -12,7 +12,7 @@ private _contactRecords = missionNamespace getVariable ["mplus_contactRecords",c
     } else {_own};
     if (_include && {markerShape _x in ["ICON","RECTANGLE","ELLIPSE","POLYLINE"]}) then {
         private _contact = [];
-        if ([_x] call mplus_fnc_isContact) then {
+        if (markerShape _x == "ICON" && {[_x] call mplus_fnc_isContactName}) then {
             _contact = +(_contactRecords getOrDefault [_x,[]]);
             if !([_contact] call mplus_fnc_validateContact) then {
                 // A teammate's report may be outside our sharing scope.

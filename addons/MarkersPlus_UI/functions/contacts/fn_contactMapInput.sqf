@@ -26,7 +26,7 @@ if (_mode == "double") exitWith {
 if (_mode == "down") exitWith {_display setVariable ["mplus_contactDown",[_x,_y]]; _picking};
 private _down = _display getVariable ["mplus_contactDown",[]];
 _display setVariable ["mplus_contactDown",[]];
-if (_down isEqualTo [] || {_down distance2D [_x,_y] >= .008 * safeZoneW}) exitWith {false};
+if (_down isEqualTo [] || {_down distance2D [_x,_y] >= .008 * MP_UI_W}) exitWith {false};
 if (_picking) exitWith {[_display,"position",_map ctrlMapScreenToWorld [_x,_y]] call mplus_fnc_contactAction; true};
 private _marker = [_map,[_x,_y]] call mplus_fnc_markerAtCursor;
 if (_marker == "") exitWith {false};

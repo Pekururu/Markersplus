@@ -81,10 +81,11 @@ if (_rotation isNotEqualTo []) exitWith {
     };
     true
 };
-if ((_down select [0,2]) distance2D [_x,_y] >= 0.008 * safeZoneW) exitWith {_placing};
+if ((_down select [0,2]) distance2D [_x,_y] >= 0.008 * MP_UI_W) exitWith {_placing};
 // A long press is not a click: leave the closed panel closed.
 if (isNull _panel && {diag_tickTime - (_down select 2) >= (missionNamespace getVariable ["mplus_rotationDelay",0.5])}) exitWith {false};
 private _marker = [_map,[_x,_y]] call mplus_fnc_markerAtCursor;
+if (isNull _panel && {_marker != (_down select 4)}) exitWith {false};
 if (_marker != "") exitWith {
     if ([_marker] call mplus_fnc_isContact) then {[_marker] call mplus_fnc_openContacts} else {
         [true] call mplus_fnc_togglePanel; [_display,_marker] call mplus_fnc_selectMarker;
