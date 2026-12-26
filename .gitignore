@@ -2,6 +2,7 @@
 /docs/
 /tools/*
 !/tools/release.ps1
+!/tools/build_icons.py
 /artwork/branding/
 /screenshots/
 *.xcf

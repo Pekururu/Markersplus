@@ -10,7 +10,7 @@ class CfgPatches
     };
 };
 
-class cfgMods
+class CfgMods
 {
     class Mod_Base;
     class MarkerPlus: Mod_Base
@@ -24,7 +24,7 @@ class cfgMods
         logoSmall="\markersplus\data\logo.paa";
         tooltip="MarkersPlus";
         tooltipOwned="MarkersPlus";
-        actionName="Github";
+        actionName="GitHub";
         action="https://github.com/Pekururu/Markersplus";
         overview="Tactical map symbols, contact reports and saved plans for Arma 3. Requires CBA_A3 and ACE3.";
         dlcColor[]={1,0.7294,0.1490,1};
@@ -33,7 +33,7 @@ class cfgMods
     };
 };
 
-class cfgAddons
+class CfgAddons
 {
     class PreloadAddons
     {

@@ -24,6 +24,7 @@ jobs:
           }
           Expand-Archive $zip "$env:RUNNER_TEMP/hemtt"
           "$env:RUNNER_TEMP/hemtt" >> $env:GITHUB_PATH
+      - run: ./tests/assets.ps1
       - run: hemtt check --no-color
       - run: hemtt build --no-color
       - name: Compile marker test scripts without shipping them
