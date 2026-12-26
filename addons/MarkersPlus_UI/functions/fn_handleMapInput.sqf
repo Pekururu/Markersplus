@@ -52,9 +52,9 @@ if (_mode == "double") exitWith {
 };
 if (_mode == "down") exitWith {
     private _marker = [_map,[_x,_y]] call mplus_fnc_markerAtCursor;
-    private _rotateExisting = _marker != "" && {[_marker] call mplus_fnc_canEditMarker};
+    // With the panel closed this press may start a map drag; wait for a clean click.
+    private _rotateExisting = !isNull _panel && {_marker != ""} && {[_marker] call mplus_fnc_canEditMarker};
     if (_rotateExisting) then {
-        [true] call mplus_fnc_togglePanel;
         [_display,_marker] call mplus_fnc_selectMarker;
     };
     _display setVariable ["mplus_mouseDown",[_x,_y,diag_tickTime,
@@ -80,6 +80,8 @@ if (_rotation isNotEqualTo []) exitWith {
     true
 };
 if ((_down select [0,2]) distance2D [_x,_y] >= 0.008 * safeZoneW) exitWith {_placing};
+// A long press is not a click: leave the closed panel closed.
+if (isNull _panel && {diag_tickTime - (_down select 2) >= (missionNamespace getVariable ["mplus_rotationDelay",0.5])}) exitWith {false};
 private _marker = [_map,[_x,_y]] call mplus_fnc_markerAtCursor;
 if (_marker != "") exitWith {
     if ([_marker] call mplus_fnc_isContact) then {[_marker] call mplus_fnc_openContacts} else {
