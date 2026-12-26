@@ -14,7 +14,7 @@ private _panel = _display displayCtrl MP_CONTACT_PANEL;
 private _createdPanel = isNull _panel;
 if (_createdPanel) then {
     _panel = _display ctrlCreate ["mplus_ContactPanel",MP_CONTACT_PANEL];
-    _panel ctrlSetPosition [safeZoneX + .71 * safeZoneW,safeZoneY + .18 * safeZoneH,.24 * safeZoneW,.64 * safeZoneH];
+    _panel ctrlSetPosition [safeZoneX + safeZoneW - .29 * MP_UI_W,safeZoneY + .18 * safeZoneH,.24 * MP_UI_W,.64 * safeZoneH];
     _panel ctrlCommit 0;
 };
 _display setVariable ["mplus_contactInitializing",true];

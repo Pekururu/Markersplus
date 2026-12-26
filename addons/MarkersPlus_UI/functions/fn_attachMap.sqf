@@ -7,7 +7,7 @@ if (!isNull (_display displayCtrl MP_BUTTON)) exitWith {};
 private _height = .040 * safeZoneH;
 private _width = _height * pixelW / pixelH;
 private _gap = .006 * safeZoneH;
-private _right = safeZoneX + safeZoneW - _width - .012 * safeZoneW;
+private _right = safeZoneX + safeZoneW - _width - .012 * MP_UI_W;
 private _top = safeZoneY + (safeZoneH - 2 * _height - _gap) / 2;
 private _button = _display ctrlCreate ["mplus_MapTool",MP_BUTTON];
 _button ctrlSetPosition [_right,_top,_width,_height];

@@ -30,8 +30,8 @@ private _tiles = [];
     private _favorite = _class in (profileNamespace getVariable ["mplus_favorites",[]]);
     _tile ctrlSetTooltip format ["%1%2 | Right-click to %3 favorite",if (_favorite) then {"* "} else {""},_name,if (_favorite) then {"remove"} else {"add"}];
     if (_favorite) then {_tile ctrlSetTextColor [1,0.85,0.35,1]};
-    _tile ctrlSetPosition [(_forEachIndex % 5) * 0.042 * safeZoneW,
-        floor (_forEachIndex / 5) * 0.050 * safeZoneH,0.038 * safeZoneW,0.046 * safeZoneH];
+    _tile ctrlSetPosition [(_forEachIndex % 5) * 0.042 * MP_UI_W,
+        floor (_forEachIndex / 5) * 0.050 * safeZoneH,0.038 * MP_UI_W,0.046 * safeZoneH];
     _tile ctrlCommit 0;
     if (_class == _selected) then {_tile ctrlSetBackgroundColor [0.40,0.32,0.10,1]};
     _tile ctrlAddEventHandler ["MouseButtonDown",{
