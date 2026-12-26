@@ -59,7 +59,7 @@ if (_display getVariable ["mplus_contactPicking",false]) then {
     if (!_overList && {_mouse select 0 >= _mx} && {_mouse select 0 <= _mx+_mw} && {_mouse select 1 >= _my} && {_mouse select 1 <= _my+_mh} && {
         !(_mouse select 0 >= _px && {_mouse select 0 <= _px+_pw} && {_mouse select 1 >= _py} && {_mouse select 1 <= _py+_ph})
     }) then {
-        _map drawIcon [getText (configFile >> "CfgMarkers" >> "mil_unknown" >> "icon"),[1,0.85,0.15,.7],
+        _map drawIcon [getText (configFile >> "CfgMarkers" >> "mil_unknown" >> "icon"),[MP_RGB_HIGHLIGHT,.7],
             _map ctrlMapScreenToWorld _mouse,28,28,0,"Choose contact position",0,.025,"RobotoCondensed","right"];
     };
 };

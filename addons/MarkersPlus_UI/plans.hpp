@@ -1,4 +1,3 @@
-class RscListbox;
 class mplus_Plans
 {
     idd=MP_PLANS_DISPLAY;
@@ -8,11 +7,10 @@ class mplus_Plans
     onUnload="uiNamespace setVariable ['mplus_plansDisplay',displayNull]; [{call mplus_fnc_updateMapGestures}] call CBA_fnc_execNextFrame";
     class controls
     {
-        class Background: RscText
+        class Background: mplus_Background
         {
-            idc=-1; x=MP_CENTER_X(0.29); y="safeZoneY + 0.22 * safeZoneH";
+            x=MP_CENTER_X(0.29); y="safeZoneY + 0.22 * safeZoneH";
             w=MP_W(0.42); h="0.56 * safeZoneH";
-            colorBackground[]={0.07,0.08,0.09,0.99};
         };
         class Title: mplus_Text
         {
@@ -21,10 +19,9 @@ class mplus_Plans
             x=MP_CENTER_X(0.30); y="safeZoneY + 0.23 * safeZoneH";
             w=MP_W(0.30); h="0.03 * safeZoneH";
         };
-        class ControlsHint: mplus_Text
+        class ControlsHint: mplus_ControlsHint
         {
-            idc=MP_PLAN_CONTROLS; text="Controls"; sizeEx="0.013 * safeZoneH";
-            colorText[]={0.63,0.65,0.62,1};
+            idc=MP_PLAN_CONTROLS;
             x=MP_CENTER_X(0.62); y="safeZoneY + 0.23 * safeZoneH";
             w=MP_W(0.041); h="0.03 * safeZoneH";
             onMouseEnter="[_this select 0,'plans'] call mplus_fnc_controlsHint";
