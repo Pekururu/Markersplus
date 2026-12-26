@@ -9,7 +9,7 @@ patch = 0
 git_hash = 0
 
 [files]
-include = ["mod.cpp", "README.md", ".github/assets/markersplus-logo.png"]
+include = ["mod.cpp", "README.md", "LICENSE.txt", ".github/assets/markersplus-logo.png"]
 
 [hemtt.build]
 pdrive = "disallow"
