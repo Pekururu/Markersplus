@@ -11,7 +11,7 @@ private _key = _display displayAddEventHandler ["KeyDown",{
     if (_display getVariable ["mplus_contactPicking",false]) then {
         _display setVariable ["mplus_contactPicking",false];
         _display setVariable ["mplus_contactDown",[]];
-        (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText "Picking cancelled. Click the location button to resume.";
+        (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText localize "STR_mplus_ui_PickingCancelledClickTheLocation";
     } else {[_display] call mplus_fnc_closeContacts};
     true
 }];

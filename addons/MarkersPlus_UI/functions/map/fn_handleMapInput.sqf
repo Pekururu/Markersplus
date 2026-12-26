@@ -31,7 +31,7 @@ if (!isNull _panel && {_mode == "double"} && {_alt} && {!_shift && {!_ctrl}}) ex
         ((ctrlMapMouseOver _map) param [0,""]) == "marker"
     };
     if (_overMarker) exitWith {
-        (_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Alt-double-click an empty map position to add the next number.";
+        (_panel controlsGroupCtrl MP_STATUS) ctrlSetText localize "STR_mplus_ui_AltDoubleClickAnEmpty";
         true
     };
     [_display,_map ctrlMapScreenToWorld [_x,_y]] call mplus_fnc_placeNumbered;

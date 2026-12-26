@@ -8,7 +8,7 @@ if (_marker == "") then {
     private _name = [_channel,true] call mplus_fnc_newMarkerName;
     _marker = if (_channel == -2) then {createMarkerLocal [_name,_position]} else {createMarker [_name,_position,_channel,player]};
 };
-if (_marker == "") exitWith {(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText "Could not create marker. Try again."};
+if (_marker == "") exitWith {(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText localize "STR_mplus_ui_CouldNotCreateMarkerTry"};
 ([_record] call mplus_fnc_contactAppearance) params ["_markerType","_markerColor"];
 _marker setMarkerShapeLocal "ICON";
 _marker setMarkerTypeLocal _markerType;
@@ -26,4 +26,4 @@ call mplus_fnc_queueContactList;
 ace_markers_userPlacedMarkers pushBackUnique _marker;
 _display setVariable ["mplus_lastPlaced",diag_tickTime];
 [_marker] call mplus_fnc_openContacts;
-(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText (["Contact updated.","Contact created. New starts another report."] select (_selected == ""));
+(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText ([localize "STR_mplus_ui_ContactUpdated",localize "STR_mplus_ui_ContactCreatedNewStartsAnother"] select (_selected == ""));

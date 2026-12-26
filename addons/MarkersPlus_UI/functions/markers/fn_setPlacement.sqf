@@ -9,19 +9,19 @@ if (_active && {(_display getVariable ["mplus_selectedMarker",""]) != ""}) then 
 };
 if (_active) then {
     private _options = [_display] call mplus_fnc_readOptions;
-    if (_options isEqualTo []) exitWith {_active = false; _status ctrlSetText "Choose a marker and size between 0.25 and 4."};
-    if !([_options select 5] call mplus_fnc_channelAvailable) exitWith {_active = false; _status ctrlSetText "That sharing channel is unavailable."};
-    _status ctrlSetText "Click places; hold + drag rotates. Esc cancels.";
-} else {_status ctrlSetText "Placement stopped. Esc closes the panel."};
+    if (_options isEqualTo []) exitWith {_active = false; _status ctrlSetText localize "STR_mplus_ui_ChooseAMarkerAndSize"};
+    if !([_options select 5] call mplus_fnc_channelAvailable) exitWith {_active = false; _status ctrlSetText localize "STR_mplus_ui_ThatSharingChannelIsUnavailable"};
+    _status ctrlSetText localize "STR_mplus_ui_ClickPlacesHoldDragRotates";
+} else {_status ctrlSetText localize "STR_mplus_ui_PlacementStoppedEscClosesThe"};
 if (!_active) then {
     _display setVariable ["mplus_duplicateStyle",[]];
-    (_panel controlsGroupCtrl MP_TITLE) ctrlSetText (["Markers","Edit marker"] select ((_display getVariable ["mplus_selectedMarker",""]) != ""));
+    (_panel controlsGroupCtrl MP_TITLE) ctrlSetText ([localize "STR_mplus_ui_Markers",localize "STR_mplus_ui_EditMarker"] select ((_display getVariable ["mplus_selectedMarker",""]) != ""));
 };
 _display setVariable ["mplus_placing",_active];
 _display setVariable ["mplus_mouseDown",[]];
 private _caption = if (_active) then {
-    "Cancel placement"
+    localize "STR_mplus_ui_CancelPlacement"
 } else {
-    if ((_display getVariable ["mplus_selectedMarker",""]) != "") then {"Place new marker"} else {"Place marker"}
+    if ((_display getVariable ["mplus_selectedMarker",""]) != "") then {localize "STR_mplus_ui_PlaceNewMarker"} else {localize "STR_mplus_ui_PlaceMarker"}
 };
 (_panel controlsGroupCtrl MP_PLACE) ctrlSetText _caption;

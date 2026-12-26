@@ -59,7 +59,7 @@ class mplus_Background: RscText
 };
 class mplus_ControlsHint: mplus_Text
 {
-    text="Controls";
+    text="$STR_mplus_ui_Controls";
     sizeEx="0.013 * safeZoneH";
     colorText[]={MP_RGB_MUTED,1};
 };

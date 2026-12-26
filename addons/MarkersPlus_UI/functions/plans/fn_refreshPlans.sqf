@@ -15,7 +15,7 @@ if (_rebuildTerrains) then {
     {
         private _label = getText (configFile >> "CfgWorlds" >> _x >> "description");
         if (_label == "") then {_label = _x};
-        if (_x == worldName) then {_label = _label + " (current)"};
+        if (_x == worldName) then {_label = format [localize "STR_mplus_ui_Current",_label]};
         private _row = _terrainControl lbAdd _label;
         _terrainControl lbSetData [_row,_x];
         if (_x == _terrain) then {_terrainControl lbSetCurSel _row};
@@ -41,11 +41,11 @@ _rows sort true;
 if (lbCurSel _list < 0 && {lbSize _list > 0}) then {_list lbSetCurSel 0};
 private _empty = _display displayCtrl MP_PLAN_EMPTY;
 _empty ctrlShow (lbSize _list == 0);
-_empty ctrlSetText (["No saved plans on this terrain.","Place your markers, enter a name below, then Save map.","You can also import a plan from the clipboard."] joinString toString [10]);
+_empty ctrlSetText ([localize "STR_mplus_ui_NoSavedPlansOnThis",localize "STR_mplus_ui_PlaceYourMarkersEnterA",localize "STR_mplus_ui_YouCanAlsoImportA"] joinString toString [10]);
 private _scope = _display displayCtrl MP_PLAN_SCOPE;
 if (lbSize _scope == 0) then {
     private _selected = missionNamespace getVariable ["mplus_planScope",0];
-    {_scope lbAdd _x} forEach ["My markers","All visible"];
+    {_scope lbAdd _x} forEach [localize "STR_mplus_ui_MyMarkers",localize "STR_mplus_ui_AllVisible"];
     _scope lbSetCurSel _selected;
 };
 private _channels = _display displayCtrl MP_PLAN_CHANNEL;
@@ -56,7 +56,7 @@ if (lbSize _channels == 0) then {
             private _row = _channels lbAdd _label;
             _channels lbSetValue [_row,_channel];
         };
-    } forEach [["Local only (you)",-2],["Side",1],["Group",3],["Command",2],["Vehicle",4],["Global (everyone)",0]];
+    } forEach [[localize "STR_mplus_ui_LocalOnlyYou",-2],[localize "STR_mplus_ui_Side",1],[localize "STR_mplus_ui_Group",3],[localize "STR_mplus_ui_Command",2],[localize "STR_mplus_ui_Vehicle",4],[localize "STR_mplus_ui_GlobalEveryone",0]];
     _channels lbSetCurSel 0;
 };
 (_display displayCtrl 81111) ctrlEnable (_terrain == worldName && {lbSize _list > 0});

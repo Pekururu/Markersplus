@@ -98,6 +98,7 @@ class CfgFunctions
             class readContact {};
             class formatContact {};
             class contactAppearance {};
+            class contactValueName {};
             class refreshContact {};
             class refreshContactTypes {};
             class refreshContactPreview {};

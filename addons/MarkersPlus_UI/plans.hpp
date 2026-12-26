@@ -14,7 +14,7 @@ class mplus_Plans
         };
         class Title: mplus_Text
         {
-            idc=-1; text="Saved plans";
+            idc=-1; text="$STR_mplus_ui_SavedPlans";
             font="RobotoCondensedBold";
             x=MP_CENTER_X(0.30); y="safeZoneY + 0.23 * safeZoneH";
             w=MP_W(0.30); h="0.03 * safeZoneH";
@@ -35,14 +35,14 @@ class mplus_Plans
         };
         class Terrain: mplus_Combo
         {
-            idc=MP_PLAN_TERRAIN; tooltip="Plans are grouped by terrain. Load on the original terrain.";
+            idc=MP_PLAN_TERRAIN; tooltip="$STR_mplus_ui_PlansAreGroupedByTerrain";
             x=MP_CENTER_X(0.30); y="safeZoneY + 0.27 * safeZoneH";
             w=MP_W(0.40); h="0.03 * safeZoneH";
             onLBSelChanged="private _d=ctrlParent (_this select 0); if !(_d getVariable ['mplus_plansInit',true]) then {[_d,false] call mplus_fnc_refreshPlans}";
         };
         class Plans: RscListbox
         {
-            idc=MP_PLAN_LIST; tooltip="Select a plan; double-click loads it using Load as below"; sizeEx="0.018 * safeZoneH";
+            idc=MP_PLAN_LIST; tooltip="$STR_mplus_ui_SelectAPlanDoubleClick"; sizeEx="0.018 * safeZoneH";
             x=MP_CENTER_X(0.30); y="safeZoneY + 0.31 * safeZoneH";
             w=MP_W(0.40); h="0.215 * safeZoneH";
             onLBDblClick="[ctrlParent (_this select 0),'load'] call mplus_fnc_planAction";
@@ -56,85 +56,85 @@ class mplus_Plans
         };
         class Details: mplus_Text
         {
-            idc=MP_PLAN_DETAILS; text="No saved plans yet.";
+            idc=MP_PLAN_DETAILS; text="$STR_mplus_ui_NoSavedPlansYet";
             sizeEx="0.015 * safeZoneH";
             x=MP_CENTER_X(0.30); y="safeZoneY + 0.530 * safeZoneH";
             w=MP_W(0.40); h="0.025 * safeZoneH";
         };
         class NameTitle: mplus_Text
         {
-            idc=-1; text="Name";
+            idc=-1; text="$STR_mplus_ui_Name";
             x=MP_CENTER_X(0.30); y="safeZoneY + 0.564 * safeZoneH";
             w=MP_W(0.045); h="0.03 * safeZoneH";
         };
         class ChannelTitle: NameTitle
         {
-            text="Load as"; y="safeZoneY + 0.604 * safeZoneH";
+            text="$STR_mplus_ui_LoadAs"; y="safeZoneY + 0.604 * safeZoneH";
             w=MP_W(0.055);
         };
         class Name: mplus_Edit
         {
-            idc=MP_PLAN_NAME; text=""; maxChars=80; tooltip="Name for saving the current markers. Existing names require a second click to replace.";
+            idc=MP_PLAN_NAME; text=""; maxChars=80; tooltip="$STR_mplus_ui_NameForSavingTheCurrent";
             x=MP_CENTER_X(0.347); y="safeZoneY + 0.564 * safeZoneH";
             w=MP_W(0.130); h="0.03 * safeZoneH";
         };
         class Scope: mplus_Combo
         {
-            idc=MP_PLAN_SCOPE; tooltip="My markers: only markers you placed. All visible: also includes markers shared by other players. Mission markers are never saved.";
+            idc=MP_PLAN_SCOPE; tooltip="$STR_mplus_ui_MyMarkersOnlyMarkersYou";
             x=MP_CENTER_X(0.482); y="safeZoneY + 0.564 * safeZoneH";
             w=MP_W(0.113); h="0.03 * safeZoneH";
             onLBSelChanged="missionNamespace setVariable ['mplus_planScope',_this select 1]";
         };
         class Save: mplus_Button
         {
-            idc=81110; text="Save map";
-            tooltip="Save icons, lines and areas on this terrain under this name";
+            idc=81110; text="$STR_mplus_ui_SaveMap";
+            tooltip="$STR_mplus_ui_SaveIconsLinesAndAreas";
             x=MP_CENTER_X(0.60); y="safeZoneY + 0.564 * safeZoneH";
             w=MP_W(0.10); h="0.03 * safeZoneH";
             onButtonClick="[ctrlParent (_this select 0),'save'] call mplus_fnc_planAction";
         };
         class Channel: mplus_Combo
         {
-            idc=MP_PLAN_CHANNEL; tooltip="Sharing when loading. Local only keeps the plan private.";
+            idc=MP_PLAN_CHANNEL; tooltip="$STR_mplus_ui_SharingWhenLoadingLocalOnly";
             x=MP_CENTER_X(0.357); y="safeZoneY + 0.604 * safeZoneH";
             w=MP_W(0.133); h="0.03 * safeZoneH";
         };
         class Load: Save
         {
-            idc=81111; text="Load plan"; tooltip="Add the selected plan to this map using the chosen sharing channel";
+            idc=81111; text="$STR_mplus_ui_LoadPlan"; tooltip="$STR_mplus_ui_AddTheSelectedPlanTo";
             x=MP_CENTER_X(0.50); y="safeZoneY + 0.604 * safeZoneH";
             w=MP_W(0.095);
             onButtonClick="[ctrlParent (_this select 0),'load'] call mplus_fnc_planAction";
         };
         class Undo: Load
         {
-            idc=81112; text="Undo load"; tooltip="Remove only the markers created by the last load";
+            idc=81112; text="$STR_mplus_ui_UndoLoad"; tooltip="$STR_mplus_ui_RemoveOnlyTheMarkersCreated";
             x=MP_CENTER_X(0.605);
             onButtonClick="[ctrlParent (_this select 0),'undo'] call mplus_fnc_planAction";
         };
         class Import: Save
         {
-            idc=81113; text="Import"; tooltip="Import a plan from clipboard text";
+            idc=81113; text="$STR_mplus_ui_Import"; tooltip="$STR_mplus_ui_ImportAPlanFromClipboard";
             x=MP_CENTER_X(0.30); y="safeZoneY + 0.644 * safeZoneH";
             w=MP_W(0.125);
             onButtonClick="[ctrlParent (_this select 0),'import'] call mplus_fnc_planAction";
         };
         class Export: Import
         {
-            idc=81114; text="Export"; tooltip="Copy the selected plan to the clipboard";
+            idc=81114; text="$STR_mplus_ui_Export"; tooltip="$STR_mplus_ui_CopyTheSelectedPlanTo";
             x=MP_CENTER_X(0.4375);
             onButtonClick="[ctrlParent (_this select 0),'export'] call mplus_fnc_planAction";
         };
         class Delete: Import
         {
-            idc=81115; text="Delete plan"; tooltip="Remove the saved plan; placed markers remain";
+            idc=81115; text="$STR_mplus_ui_DeletePlan"; tooltip="$STR_mplus_ui_RemoveTheSavedPlanPlaced";
             x=MP_CENTER_X(0.575);
             onButtonClick="[ctrlParent (_this select 0),'delete'] call mplus_fnc_planAction";
         };
         class Status: mplus_Text
         {
             idc=MP_PLAN_STATUS; style=16; sizeEx="0.016 * safeZoneH";
-            text="Select a plan, then Load plan. Double-click also loads. Local only keeps it private.";
+            text="$STR_mplus_ui_SelectAPlanThenLoad";
             x=MP_CENTER_X(0.30); y="safeZoneY + 0.685 * safeZoneH";
             w=MP_W(0.40); h="0.075 * safeZoneH";
         };

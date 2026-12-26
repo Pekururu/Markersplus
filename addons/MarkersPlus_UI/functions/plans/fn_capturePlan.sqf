@@ -15,7 +15,7 @@ private _contactRecords = missionNamespace getVariable ["mplus_contactRecords",c
             if !([_contact] call mplus_fnc_validateContact) then {
                 // A teammate's report may be outside our sharing scope.
                 if (!_own) exitWith {_include = false; _skipped = _skipped + 1};
-                _captureError = "A contact report has missing details. Reopen its report before saving this plan.";
+                _captureError = localize "STR_mplus_ui_AContactReportHasMissing";
             };
         };
         if (!_include) exitWith {};
@@ -26,6 +26,6 @@ private _contactRecords = missionNamespace getVariable ["mplus_contactRecords",c
     if (_captureError != "") exitWith {};
 } forEach allMapMarkers;
 if (_captureError == "" && {_entries isEqualTo []}) then {
-    _captureError = ["You have no markers to save. Place markers first, or choose All visible to include your team's.","No player markers are visible to save."] select _saveAll;
+    _captureError = [localize "STR_mplus_ui_YouHaveNoMarkersTo",localize "STR_mplus_ui_NoPlayerMarkersAreVisible"] select _saveAll;
 };
 [_captureError,_entries,_skipped]

@@ -1,6 +1,6 @@
 disableSerialization;
 params ["_control",["_tool","markers"]];
-private _lines = ["Controls"];
+private _lines = [localize "STR_mplus_ui_Controls"];
 {
     _x params ["_action","_label"];
     private _entry = ["MarkersPlus",_action] call CBA_fnc_getKeybind;
@@ -18,13 +18,13 @@ private _lines = ["Controls"];
             };
         } forEach (_entry select 8);
     };
-    _lines pushBack format ["%1: %2",_label,if (_keys isEqualTo []) then {"Unbound"} else {_keys joinString ", "}];
-} forEach [["togglePanel","Toggle marker panel"],["contactReport","Open contact report"],["contactList","Toggle contact list"],["savedPlans","Open saved plans"],["focusSearch","Focus marker search"]];
+    _lines pushBack format ["%1: %2",_label,if (_keys isEqualTo []) then {localize "STR_mplus_ui_Unbound"} else {_keys joinString ", "}];
+} forEach [["togglePanel",localize "STR_mplus_ui_ToggleMarkerPanel"],["contactReport",localize "STR_mplus_ui_OpenContactReport"],["contactList",localize "STR_mplus_ui_ToggleContactList"],["savedPlans",localize "STR_mplus_ui_OpenSavedPlans"],["focusSearch",localize "STR_mplus_ui_FocusMarkerSearch"]];
 _lines pushBack "";
 if (_tool == "markers") then {
-    _lines append ["Click: place marker (tick Keep placing for several)",format ["Hold %1 s and aim: rotate",missionNamespace getVariable ["mplus_rotationDelay",0.5]],"Hold an existing marker and aim: rotate while this panel is open; release saves","Alt + double-click: next numbered marker","Right-click an icon: toggle favorite","Delete: delete selected marker"];
+    _lines append [localize "STR_mplus_ui_ClickPlaceMarkerTickKeep",format [localize "STR_mplus_ui_HoldSAndAimRotate",missionNamespace getVariable ["mplus_rotationDelay",0.5]],localize "STR_mplus_ui_HoldAnExistingMarkerAnd",localize "STR_mplus_ui_AltDoubleClickNextNumbered",localize "STR_mplus_ui_RightClickAnIconToggle",localize "STR_mplus_ui_DeleteDeleteSelectedMarker"];
 };
-if (_tool == "contacts") then {_lines append ["Click map: choose report location","Click a report marker: open details","List: browse received reports","Update report: submit changes"]};
-if (_tool != "plans") then {_lines append ["Alt + drag: ACE marker movement","Esc: cancel placement/picking, then close"]};
-_lines pushBack "Configure shortcuts in Controls > Configure Addons > MarkersPlus.";
+if (_tool == "contacts") then {_lines append [localize "STR_mplus_ui_ClickMapChooseReportLocation",localize "STR_mplus_ui_ClickAReportMarkerOpen",localize "STR_mplus_ui_ListBrowseReceivedReports",localize "STR_mplus_ui_UpdateReportSubmitChanges"]};
+if (_tool != "plans") then {_lines append [localize "STR_mplus_ui_AltDragACEMarkerMovement",localize "STR_mplus_ui_EscCancelPlacementPickingThen"]};
+_lines pushBack localize "STR_mplus_ui_ConfigureShortcutsInControlsConfigure";
 _control ctrlSetTooltip (_lines joinString toString [10]);

@@ -10,27 +10,27 @@ class mplus_ContactListPanel: RscControlsGroupNoScrollbars
         };
         class Title: mplus_Text
         {
-            idc=-1; text="Contact reports"; font="RobotoCondensedBold";
+            idc=-1; text="$STR_mplus_ui_ContactReports"; font="RobotoCondensedBold";
             x=MP_W(0.009); y="0.009 * safeZoneH";
             w=MP_W(0.38); h="0.032 * safeZoneH";
         };
         class Close: mplus_Button
         {
-            idc=-1; text="X"; tooltip="Collapse the report list";
+            idc=-1; text="X"; tooltip="$STR_mplus_ui_CollapseTheReportList";
             x=MP_W(0.406); y="0.009 * safeZoneH";
             w=MP_W(0.025); h="0.032 * safeZoneH";
             onButtonClick="[] call mplus_fnc_openContactList";
         };
         class IdTitle: mplus_Text
         {
-            idc=-1; text="IDENTIFICATION"; sizeEx="0.014 * safeZoneH"; font="RobotoCondensedBold";
+            idc=-1; text="$STR_mplus_ui_IdentificationHeading"; sizeEx="0.014 * safeZoneH"; font="RobotoCondensedBold";
             x=MP_W(0.012); y="0.051 * safeZoneH";
             w=MP_W(0.083); h="0.022 * safeZoneH";
         };
-        class TypeTitle: IdTitle { text="TYPE / COUNT"; x=MP_W(0.096); };
-        class ActivityTitle: IdTitle { text="ACTIVITY"; x=MP_W(0.18); w=MP_W(0.112); };
-        class GridTitle: IdTitle { text="GRID"; x=MP_W(0.298); w=MP_W(0.06); };
-        class TimeTitle: IdTitle { text="OBSERVED"; x=MP_W(0.361); w=MP_W(0.07); };
+        class TypeTitle: IdTitle { text="$STR_mplus_ui_TypeCountHeading"; x=MP_W(0.096); };
+        class ActivityTitle: IdTitle { text="$STR_mplus_ui_ActivityHeading"; x=MP_W(0.18); w=MP_W(0.112); };
+        class GridTitle: IdTitle { text="$STR_mplus_ui_GridHeading"; x=MP_W(0.298); w=MP_W(0.06); };
+        class TimeTitle: IdTitle { text="$STR_mplus_ui_ObservedHeading"; x=MP_W(0.361); w=MP_W(0.07); };
         class Reports: RscListNBox
         {
             idc=MP_CONTACT_LIST;
@@ -43,7 +43,7 @@ class mplus_ContactListPanel: RscControlsGroupNoScrollbars
             colorSelectBackground[]={MP_RGB_ACTIVE,1};
             colorSelectBackground2[]={MP_RGB_ACTIVE,1};
             drawSideArrows=0; idcLeft=-1; idcRight=-1;
-            tooltip="Click a report to center the map and open its details";
+            tooltip="$STR_mplus_ui_ClickAReportToCenter";
             onLBSelChanged="_this call mplus_fnc_selectContactList";
         };
         class Status: mplus_Text

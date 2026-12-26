@@ -1,23 +1,23 @@
 #include "\markersplus_ui\script_component.hpp"
-["MarkersPlus", "togglePanel", ["Toggle marker panel", "Open or close the marker panel while the map is open."], {
+["MarkersPlus", "togglePanel", [localize "STR_mplus_ui_ToggleMarkerPanel", localize "STR_mplus_ui_OpenOrCloseTheMarker"], {
     if (isNull (call mplus_fnc_mapDisplay)) exitWith {false};
     [] call mplus_fnc_togglePanel;
     true
 }, {}, [50,[true,true,false]]] call CBA_fnc_addKeybind;
 
-["MarkersPlus","contactReport",["Contact report","Open the contact report tool and choose a position on the map."],{
+["MarkersPlus","contactReport",[localize "STR_mplus_ui_ContactReport",localize "STR_mplus_ui_OpenTheContactReportTool"],{
     [] call mplus_fnc_openContacts; true
 },{},[-1,[false,false,false]]] call CBA_fnc_addKeybind;
 
-["MarkersPlus","contactList",["Toggle contact list","Open the map and expand or collapse the contact list."],{
+["MarkersPlus","contactList",[localize "STR_mplus_ui_ToggleContactList",localize "STR_mplus_ui_OpenTheMapAndExpand"],{
     if (isNull player || {dialog}) exitWith {false};
     [] call mplus_fnc_openContactList; true
 },{},[-1,[false,false,false]]] call CBA_fnc_addKeybind;
-["MarkersPlus","savedPlans",["Open saved plans","Save or load your map plans."],{
+["MarkersPlus","savedPlans",[localize "STR_mplus_ui_OpenSavedPlans",localize "STR_mplus_ui_SaveOrLoadYourMap"],{
     if (isNull player || {dialog}) exitWith {false};
     [] call mplus_fnc_openPlans; true
 },{},[-1,[false,false,false]]] call CBA_fnc_addKeybind;
-["MarkersPlus","focusSearch",["Focus marker search","Focus the search field while the marker panel is open."],{
+["MarkersPlus","focusSearch",[localize "STR_mplus_ui_FocusMarkerSearch",localize "STR_mplus_ui_FocusTheSearchFieldWhile"],{
     private _display = call mplus_fnc_mapDisplay;
     if (isNull _display || {dialog}) exitWith {false};
     private _panel = _display displayCtrl MP_PANEL;
