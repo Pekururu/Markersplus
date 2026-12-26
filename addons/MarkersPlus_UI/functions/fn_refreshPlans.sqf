@@ -39,7 +39,7 @@ _rows sort true;
     if ((_plan select 2) == _selectedName) then {_list lbSetCurSel _row};
 } forEach _rows;
 if (lbCurSel _list < 0 && {lbSize _list > 0}) then {_list lbSetCurSel 0};
-private _empty = _display displayCtrl 81117;
+private _empty = _display displayCtrl MP_PLAN_EMPTY;
 _empty ctrlShow (lbSize _list == 0);
 _empty ctrlSetText (["No saved plans on this terrain.","Place your markers, enter a name below, then Save map.","You can also import a plan from the clipboard."] joinString toString [10]);
 private _channels = _display displayCtrl MP_PLAN_CHANNEL;
