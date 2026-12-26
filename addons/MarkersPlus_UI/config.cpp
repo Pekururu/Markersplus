@@ -51,7 +51,8 @@ class CfgFunctions
             class syncAceMarker {};
             class liveEdit {};
             class syncEdits {};
-            class readNumber {};
+            class untrackMarker {};
+            class markerChannel {};
             class toggleFavorite {};
             class ownsMapMarker {};
             class newMarkerName {};

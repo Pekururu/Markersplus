@@ -62,7 +62,7 @@ private _addPlansAction = {
     private _category = ["mplus_menu","M+","\markersplus\data\logo.paa",{},
         {[_player,_target,[]] call ace_common_fnc_canInteractWith}] call ace_interact_menu_fnc_createAction;
     private _path = [_class,1,["ACE_SelfActions"],_category] call ace_interact_menu_fnc_addActionToClass;
-    private _action = ["mplus_plans","Saved plans","",{
+    private _action = ["mplus_plans","Saved plans","\a3\ui_f\data\IGUI\Cfg\simpleTasks\types\map_ca.paa",{
         [] call mplus_fnc_openPlans;
     },{[_player,_target,[]] call ace_common_fnc_canInteractWith}] call ace_interact_menu_fnc_createAction;
     [_class,1,_path,_action] call ace_interact_menu_fnc_addActionToClass;
@@ -70,7 +70,7 @@ private _addPlansAction = {
         [] call mplus_fnc_openContacts;
     },{[_player,_target,[]] call ace_common_fnc_canInteractWith}] call ace_interact_menu_fnc_createAction;
     [_class,1,_path,_contactAction] call ace_interact_menu_fnc_addActionToClass;
-    private _contactList = ["mplus_contactList","Contact list","",{
+    private _contactList = ["mplus_contactList","Contact list","\a3\ui_f\data\IGUI\Cfg\simpleTasks\types\documents_ca.paa",{
         [] call mplus_fnc_openContactList;
     },{[_player,_target,[]] call ace_common_fnc_canInteractWith}] call ace_interact_menu_fnc_createAction;
     [_class,1,_path,_contactList] call ace_interact_menu_fnc_addActionToClass;

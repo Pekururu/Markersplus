@@ -37,7 +37,7 @@ if (_colorRow < 0) then {
     _colors lbSetData [_colorRow,markerColor _marker];
 };
 _colors lbSetCurSel _colorRow;
-private _channel = if ([_marker] call mplus_fnc_isLocalMarker) then {-2} else {parseNumber ((_marker splitString "/") select 2)};
+private _channel = [_marker] call mplus_fnc_markerChannel;
 private _channels = _panel controlsGroupCtrl MP_CHANNEL;
 private _channelRow = -1;
 for "_i" from 0 to (lbSize _channels - 1) do {
