@@ -53,17 +53,25 @@ private _result = switch (_action) do {
         private _entries = [];
         private _hasContacts = false;
         private _captureError = "";
+        private _skipped = 0;
+        private _saveAll = lbCurSel (_display displayCtrl MP_PLAN_SCOPE) == 1;
         private _contactRecords = missionNamespace getVariable ["mplus_contactRecords",createHashMap];
         {
-            if ([_x] call mplus_fnc_ownsMapMarker && {markerShape _x in ["ICON","RECTANGLE","ELLIPSE","POLYLINE"]}) then {
+            private _own = [_x] call mplus_fnc_ownsMapMarker;
+            // Player markers use native names; anything else belongs to the mission.
+            private _include = _own || {_saveAll && {(_x find "_USER_DEFINED #") == 0} && {markerAlpha _x > 0}};
+            if (_include && {markerShape _x in ["ICON","RECTANGLE","ELLIPSE","POLYLINE"]}) then {
                 private _contact = [];
                 if ([_x] call mplus_fnc_isContact) then {
                     _contact = +(_contactRecords getOrDefault [_x,[]]);
                     if !([_contact] call mplus_fnc_validateContact) then {
+                        // A teammate's report may be outside our sharing scope.
+                        if (!_own) exitWith {_include = false; _skipped = _skipped + 1};
                         _captureError = "A contact report has missing details. Reopen its report before saving this plan.";
                     };
-                    _hasContacts = true;
+                    if (_include) then {_hasContacts = true};
                 };
+                if (!_include) exitWith {};
                 _entries pushBack [markerAlpha _x,markerBrush _x,markerColor _x,markerDir _x,
                     markerPolyline _x,markerPos [_x,true],markerShadow _x,markerShape _x,
                     markerSize _x,markerText _x,markerType _x,_contact];
@@ -71,6 +79,9 @@ private _result = switch (_action) do {
             if (_captureError != "") exitWith {};
         } forEach allMapMarkers;
         if (_captureError != "") exitWith {_captureError};
+        if (_entries isEqualTo []) exitWith {
+            ["You have no markers to save. Place markers first, or choose All visible to include your team's.","No player markers are visible to save."] select _saveAll
+        };
         // Ordinary plans still export in v1 format for older builds.
         if (!_hasContacts) then {_entries = _entries apply {_x select [0,11]}};
         private _saved = [[1,2] select _hasContacts,worldName,_name,_entries];
@@ -80,7 +91,9 @@ private _result = switch (_action) do {
         if (_existing >= 0 && {!([format ["save:%1:%2",worldName,toLower _name]] call _confirm)}) exitWith {format ["Replace '%1'? Click Save map again within 5 seconds.",_name]};
         if (_existing < 0) then {_plans pushBack _saved} else {_plans set [_existing,_saved]};
         [_saved] call _store;
-        format ["Saved '%1': %2 markers, lines and areas in your Arma profile.",_name,count _entries]
+        private _saved = format ["Saved '%1': %2 markers, lines and areas in your Arma profile.",_name,count _entries];
+        if (_skipped > 0) then {_saved = _saved + format [" Skipped %1 reports without details.",_skipped]};
+        _saved
     };
     case "load": {
         if (_plan isEqualTo []) exitWith {"Select a plan first."};

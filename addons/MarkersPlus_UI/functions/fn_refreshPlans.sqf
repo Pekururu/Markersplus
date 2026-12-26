@@ -42,6 +42,12 @@ if (lbCurSel _list < 0 && {lbSize _list > 0}) then {_list lbSetCurSel 0};
 private _empty = _display displayCtrl MP_PLAN_EMPTY;
 _empty ctrlShow (lbSize _list == 0);
 _empty ctrlSetText (["No saved plans on this terrain.","Place your markers, enter a name below, then Save map.","You can also import a plan from the clipboard."] joinString toString [10]);
+private _scope = _display displayCtrl MP_PLAN_SCOPE;
+if (lbSize _scope == 0) then {
+    private _selected = missionNamespace getVariable ["mplus_planScope",0];
+    {_scope lbAdd _x} forEach ["My markers","All visible"];
+    _scope lbSetCurSel _selected;
+};
 private _channels = _display displayCtrl MP_PLAN_CHANNEL;
 if (lbSize _channels == 0) then {
     {
