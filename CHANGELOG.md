@@ -10,3 +10,4 @@
 - Keep the marker panel closed while dragging the map or holding a marker. A short click still opens it.
 - Cap panel widths at 16:9 so ultrawide monitors keep a compact layout.
 - Refresh the contact list, unit type icons and ACE gesture pause only when something changes.
+- Send one update after a pause when editing a shared marker, instead of one per slider step or keystroke.

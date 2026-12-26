@@ -50,6 +50,7 @@ class CfgFunctions
             class isLocalMarker {};
             class syncAceMarker {};
             class liveEdit {};
+            class syncEdits {};
             class readNumber {};
             class toggleFavorite {};
             class ownsMapMarker {};

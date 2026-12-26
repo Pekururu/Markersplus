@@ -5,6 +5,7 @@ if (isNull _display) exitWith {};
 private _panel = _display displayCtrl MP_PANEL;
 if (isNull _panel) exitWith {};
 [_display] call mplus_fnc_liveEdit;
+[_display] call mplus_fnc_syncEdits;
 private _options = [_display] call mplus_fnc_readOptions;
 if (_options isNotEqualTo []) then {missionNamespace setVariable ["mplus_lastOptions",_options]};
 _display setVariable ["mplus_placing",false];
