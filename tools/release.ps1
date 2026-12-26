@@ -15,11 +15,11 @@ hemtt release --no-color
 if ($LASTEXITCODE) { throw 'HEMTT release failed' }
 
 $release = Get-Item .hemttout/release
-foreach ($name in 'MarkersPlus', 'MarkersPlus_UI') {
+foreach ($name in 'MarkersPlus', 'MarkersPlus_Sync', 'MarkersPlus_UI') {
     Rename-Item -LiteralPath ".hemttout/release/addons/markersplus_$name.pbo" -NewName "$name.pbo"
 }
 $pbos = @(Get-ChildItem .hemttout/release/addons/*.pbo)
-if ($pbos.Count -ne 2) { throw 'Unexpected PBO count' }
+if ($pbos.Count -ne 3) { throw 'Unexpected PBO count' }
 New-Item -ItemType Directory -Force .hemttout/release/keys | Out-Null
 Copy-Item -LiteralPath $public.FullName -Destination .hemttout/release/keys/
 foreach ($pbo in $pbos) {

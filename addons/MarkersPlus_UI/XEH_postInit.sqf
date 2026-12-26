@@ -1,6 +1,6 @@
 #include "\markersplus_ui\script_component.hpp"
-call mplus_fnc_initContacts;
 if (!hasInterface) exitWith {};
+call mplus_fnc_initContacts;
 
 // ACE's mover asks this event before broadcasting the final position. Personal
 // markers use its drag gesture but commit locally after ACE finishes cleanup.

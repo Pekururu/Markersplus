@@ -2,7 +2,7 @@
 
 ## 1.0.0 (unreleased)
 
-- Build both addons with HEMTT and retain the existing Workshop signing key, PBO names and prefixes.
+- Build all addons with HEMTT and retain the existing Workshop signing key, PBO names and prefixes.
 - Show the Saved plans controls hint and empty-list message in their correct places.
 - Keep contact report creators' access on dedicated servers after they leave the vehicle or hand off squad lead.
 - Update the in-game mod description, color and GitHub link.
@@ -19,3 +19,4 @@
 - Add a Keep placing option for several markers in a row, and remember the last sharing channel during a mission.
 - License MarkersPlus under APL-SA.
 - Redraw all 50 marker icons from vector masters with consistent line weights and clean edges.
+- Move the contact report relay to a small MarkersPlus_Sync addon, so dedicated servers can skip the interface addon and ACE3.

@@ -5,7 +5,7 @@ class CfgPatches
         name="MarkersPlus - Placement UI";
         author="Pek";
         requiredVersion=2.14;
-        requiredAddons[]={"mplus_markers","A3_UI_F","cba_xeh","cba_keybinding","cba_settings","ace_markers","ace_interact_menu"};
+        requiredAddons[]={"mplus_markers","mplus_sync","A3_UI_F","cba_xeh","cba_keybinding","cba_settings","ace_markers","ace_interact_menu"};
         units[]={};
         weapons[]={};
     };
@@ -72,16 +72,12 @@ class CfgFunctions
             class contactMapInput {};
             class drawContact {};
             class isContact {};
-            class isContactName {};
             class initContacts {};
-            class contactAudience {};
             class canEditContact {};
             class publishContact {};
             class receiveContact {};
             class requestContacts {};
-            class validateContact {};
             class contactAppearance {};
-            class contactTypes {};
             class savedPlans {};
             class forgetContact {};
             class openContactList {};
