@@ -46,6 +46,10 @@ private _scope = _display displayCtrl MP_PLAN_SCOPE;
 if (lbSize _scope == 0) then {
     private _selected = missionNamespace getVariable ["mplus_planScope",0];
     {_scope lbAdd _x} forEach [localize "STR_mplus_ui_MyMarkers",localize "STR_mplus_ui_AllVisible"];
+    {
+        private _row = _scope lbAdd format [localize "STR_mplus_ov_LayerPlan",_x];
+        _scope lbSetData [_row,mplus_layerKeys select _forEachIndex];
+    } forEach mplus_layerNames;
     _scope lbSetCurSel _selected;
 };
 private _channels = _display displayCtrl MP_PLAN_CHANNEL;

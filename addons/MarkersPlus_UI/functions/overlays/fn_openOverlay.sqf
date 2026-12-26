@@ -12,6 +12,11 @@ private _label = if (_phaseLine) then {ctrlText (_library controlsGroupCtrl MP_L
 private _panel = _display ctrlCreate ["mplus_OverlayPanel",MP_OVERLAY];
 _panel ctrlSetPosition [safeZoneX + safeZoneW - .325 * MP_UI_W,safeZoneY + .14 * safeZoneH,.275 * MP_UI_W,.72 * safeZoneH];
 _panel ctrlCommit 0;
+private _details = _display ctrlCreate ["mplus_OverlayDetails",MP_OV_DETAILS];
+_details ctrlSetPosition [safeZoneX + safeZoneW - .58 * MP_UI_W,safeZoneY + .14 * safeZoneH,.245 * MP_UI_W,.72 * safeZoneH];
+_details ctrlCommit 0;
+_details ctrlShow false;
+[_display,"init"] call mplus_fnc_overlayOptions;
 private _fill = {
     params ["_id","_labels"];
     private _ctrl = _display displayCtrl _id;
@@ -19,7 +24,7 @@ private _fill = {
     _ctrl lbSetCurSel 0;
 };
 [MP_OV_STATUS,[localize "STR_mplus_ov_Present",localize "STR_mplus_ov_Planned"]] call _fill;
-[MP_OV_SIDE,[localize "STR_mplus_ov_Friendly",localize "STR_mplus_ov_Hostile",localize "STR_mplus_ov_Independent"]] call _fill;
+[MP_OV_SIDE,[localize "STR_mplus_ov_Friendly",localize "STR_mplus_ov_Hostile",localize "STR_mplus_ov_Neutral",localize "STR_mplus_ov_Unknown"]] call _fill;
 [MP_OV_LEVEL,[localize "STR_mplus_ov_None",localize "STR_mplus_ov_Team",localize "STR_mplus_ov_Squad",localize "STR_mplus_ov_Section",localize "STR_mplus_ov_Platoon",localize "STR_mplus_ov_Company",localize "STR_mplus_ov_Battalion",localize "STR_mplus_ov_Regiment",localize "STR_mplus_ov_Brigade"]] call _fill;
 private _role = _display displayCtrl MP_OV_ROLE;
 private _seen = [];

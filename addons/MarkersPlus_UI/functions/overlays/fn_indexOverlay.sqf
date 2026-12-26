@@ -3,7 +3,7 @@
 params ["_marker",["_deleted",false],["_batch",false]];
 private _known = _marker in mplus_overlays;
 private _graphic = [];
-if (!_deleted && {_marker find "_USER_DEFINED #" == 0} && {markerAlpha _marker == 0} && {markerText _marker find "M+1|" == 0}) then {
+if (!_deleted && {_marker find "_USER_DEFINED #" == 0} && {markerAlpha _marker == 0} && {(markerText _marker select [0,4]) in ["M+1|","M+2|"]}) then {
     private _points = [];
     if (markerShape _marker == "POLYLINE") then {
         private _line = markerPolyline _marker;
@@ -14,6 +14,18 @@ if (!_deleted && {_marker find "_USER_DEFINED #" == 0} && {markerAlpha _marker =
         if (markerShape _marker == "ICON") then {_points pushBack markerPos _marker};
     };
     _graphic = [markerType _marker,markerColor _marker,markerText _marker,_points] call mplus_fnc_readOverlay;
+};
+if (_graphic isNotEqualTo []) then {
+    private _xs = (_graphic select 1) apply {_x select 0};
+    private _ys = (_graphic select 1) apply {_x select 1};
+    _graphic pushBack [selectMin _xs,selectMin _ys,selectMax _xs,selectMax _ys];
+    private _key = _graphic select 8;
+    if !(_key in mplus_layerKeys) then {
+        if (count mplus_layerKeys >= 64) then {_graphic = []} else {
+            mplus_layerKeys pushBack _key;
+            mplus_layerNames pushBack (_key select [1]);
+        };
+    };
 };
 if (!_known && {_graphic isEqualTo []}) exitWith {};
 if (_graphic isEqualTo []) then {mplus_overlays deleteAt _marker} else {mplus_overlays set [_marker,_graphic]};

@@ -1,14 +1,16 @@
 // Copy placed markers into plan entries. Returns [error, entries, skipped reports].
-params ["_saveAll"];
+params ["_saveAll",["_layer",""]];
 private _entries = [];
 private _captureError = "";
 private _skipped = 0;
 private _contactRecords = missionNamespace getVariable ["mplus_contactRecords",createHashMap];
 {
+    private _graphic = mplus_overlays getOrDefault [_x,[]];
+    if (_layer != "" && {_graphic isEqualTo [] || {(_graphic select 8) != _layer}}) then {continue};
     private _own = [_x] call mplus_fnc_ownsMapMarker;
     // Player markers use native names; anything else belongs to the mission.
     private _include = if (_saveAll) then {
-        (markerAlpha _x > 0 || {_x in mplus_overlays && {mplus_layers select ((mplus_overlays get _x) select 7)}}) && {_own || {(_x find "_USER_DEFINED #") == 0}}
+        (markerAlpha _x > 0 || {_graphic isNotEqualTo [] && {mplus_layers select (_graphic select 7)} && {(mplus_layerPrefs getOrDefault [_graphic select 8,[true]]) select 0}}) && {_own || {(_x find "_USER_DEFINED #") == 0}}
     } else {_own};
     if (_include && {markerShape _x in ["ICON","RECTANGLE","ELLIPSE","POLYLINE"]}) then {
         private _contact = [];

@@ -16,7 +16,7 @@ Keep the short prefixes. The CBA convention (`z\markersplus\addons\...`) would a
 
 ## In-game tests
 
-Use a disposable multiplayer session. Run the SQF scripts in [tests](tests) with Execute Local. Start the map interaction and contact action tests with the map open and both panels closed. The interaction test creates temporary markers. Run the appearance test with panels closed. The label, contact and plan tests need no open map. For the rotation test, open the map and marker panel and release the mouse. For the slider test, open the panel with no marker selected. Check the RPT for empty failure lists. Verify shared edits with a second player.
+Use a disposable multiplayer session. Run the SQF scripts in [tests](tests) with Execute Local. Start the map interaction and contact action tests with the map open and both panels closed. The interaction test creates temporary markers. Run the appearance test with panels closed. The label, contact and plan tests need no open map. For the rotation test, open the map and marker panel and release the mouse. Run the slider and UI control tests with the marker panel open, no selection and an empty search. Run the overlay test in a fresh mission with the map open, all panels closed and no overlays. It exercises vertex gestures, unit details, layer filters, locks and plan round trips. Check the RPT for empty failure lists. Verify shared edits with a second player.
 
 GitHub Actions checks all addons and compiles the test scripts separately after the build. It does not launch Arma or sign files.
 

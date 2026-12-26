@@ -3,8 +3,10 @@
 ## 1.0.0 (unreleased)
 
 - Draw phase lines, boundaries, axes of advance, objectives and areas of operations. Add unit symbols and timed notes, switch layers and reuse overlays in Saved Plans.
+- Edit or duplicate overlays, reshape lines and areas, snap points and undo or redo draft changes.
+- Choose unit affiliation frames, higher formation, strength, movement direction and headquarters or task force indicators.
+- Manage named layers with local visibility, opacity and edit locks. Save a single layer, inspect its legend and adjust label density, symbol size, line width and fill.
 - Silence MarkersPlus control sounds to prevent repeated clicks. Reuse marker tiles during searches and cache preview colors.
-
 - Choose a color palette and background transparency under Addon Options → MarkersPlus → Appearance.
 - Build all addons with HEMTT and retain the existing Workshop signing key, PBO names and prefixes.
 - Show the Saved plans controls hint and empty-list message in their correct places.

@@ -22,12 +22,19 @@ class CfgFunctions
             class closeOverlay {};
             class overlayAction {};
             class overlayInput {};
+            class overlayDrag {};
             class overlaySpec {};
             class readOverlay {};
             class indexOverlay {};
             class refreshOverlays {};
             class drawOverlays {};
             class drawGraphic {};
+            class overlayOptions {};
+            class editOverlay {};
+            class overlayHistory {};
+            class overlayTriangles {};
+            class drawUnit {};
+            class overlayLabel {};
         };
         class Map
         {

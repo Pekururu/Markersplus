@@ -1,5 +1,24 @@
 // Create a validated plan's markers on one channel. Returns an error, or "" when done.
 params ["_plan","_channel"];
+private _newLayers = [];
+private _error = "";
+{
+    if ((_x select 0) == 0 && {((_x select 9) select [0,4]) in ["M+1|","M+2|"]}) then {
+        private _points = [];
+        if ((_x select 7) == "ICON") then {_points = [_x select 5]};
+        if ((_x select 7) == "POLYLINE" && {count (_x select 4) <= 128}) then {
+            for "_i" from 0 to (count (_x select 4) - 2) step 2 do {_points pushBack ((_x select 4) select [_i,2])};
+        };
+        private _graphic = [_x select 10,_x select 2,_x select 9,_points] call mplus_fnc_readOverlay;
+        if (_graphic isEqualTo []) exitWith {_error = localize "STR_mplus_ov_Malformed"};
+        private _key = _graphic select 8;
+        if ((mplus_layerPrefs getOrDefault [_key,[true,false]]) select 1) exitWith {_error = localize "STR_mplus_ov_LayerLoad"};
+        if !(_key in mplus_layerKeys) then {_newLayers pushBackUnique _key};
+    };
+    if (_error != "") exitWith {};
+} forEach (_plan select 3);
+if (_error != "") exitWith {_error};
+if (count mplus_layerKeys + count _newLayers > 64) exitWith {localize "STR_mplus_ov_LayerFull"};
 private _loaded = [];
 private _contactLoads = [];
 private _failed = false;
@@ -27,7 +46,7 @@ private _failed = false;
     _marker setMarkerSizeLocal _size;
     if (_shape == "POLYLINE") then {_marker setMarkerPolylineLocal _line};
     if (_channel == -2) then {_marker setMarkerTextLocal _text} else {_marker setMarkerText _text};
-    if (_alpha == 0 && {_text find "M+1|" == 0}) then {[_marker] call mplus_fnc_indexOverlay};
+    if (_alpha == 0 && {(_text select [0,4]) in ["M+1|","M+2|"]}) then {[_marker] call mplus_fnc_indexOverlay};
     if (_marker in mplus_overlays) then {continue};
     ace_markers_userPlacedMarkers pushBackUnique _marker;
     if (_channel == -2 && {_shape == "ICON"} && {_contact isEqualTo []}) then {

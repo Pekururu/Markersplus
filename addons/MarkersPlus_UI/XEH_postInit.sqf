@@ -3,6 +3,19 @@ if (!hasInterface) exitWith {};
 mplus_colors = call mplus_fnc_colors;
 call mplus_fnc_initContacts;
 mplus_layers = [true,true,true];
+mplus_layerKeys = ["FR","EN","INT","MAN","FS","LOG","MED","ANN"];
+mplus_layerNames = [localize "STR_mplus_ov_Friendly",localize "STR_mplus_ov_Hostile",localize "STR_mplus_ov_Intel",localize "STR_mplus_ov_Manoeuvre",localize "STR_mplus_ov_Fires",localize "STR_mplus_ov_Logistics",localize "STR_mplus_ov_Medical",localize "STR_mplus_ov_Notes"];
+// Per-viewer settings. Never take local locks or visibility from the network.
+mplus_layerPrefs = createHashMap;
+mplus_overlayScale = 1;
+mplus_overlayLabels = 0;
+mplus_overlayMono = false;
+mplus_overlaySnap = false;
+mplus_unitRoles = createHashMap;
+{
+    private _suffix = toLower (_x select 3);
+    if !(_suffix in mplus_unitRoles) then {mplus_unitRoles set [_suffix,_x select 2]};
+} forEach (call mplus_fnc_contactTypes);
 mplus_overlays = createHashMap;
 {[_x,false,true] call mplus_fnc_indexOverlay} forEach allMapMarkers;
 {

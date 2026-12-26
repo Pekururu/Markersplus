@@ -31,7 +31,23 @@ For full shared contact reports in multiplayer, install MarkersPlus on the serve
 
 ### Map overlays
 
-Open **Overlays** from the map toolbar or marker panel. Choose a type, enter a designation and select a channel. Placement starts local. Click two or more points for phase lines, boundaries and axes of advance. Click three or more for objectives and areas of operations. The preview closes the outline for you. Use **Undo point** to correct a mistake. Select **Place** to finish.
+Open **Overlays** from the map toolbar or marker panel. Choose a type, enter a designation and select a channel. Placement starts local. Click two or more points for phase lines, boundaries and axes of advance. Click three or more for objectives and areas of operations. The preview closes the outline for you. Use **Undo** to correct a mistake. Select **Place** to finish.
+
+Click once for a note or unit. Choose affiliation, role and echelon. Planned units use dashed frames. Open **Options** to set a higher formation, headquarters or task force indicator, strength modifier and movement bearing. Bearings run clockwise from north. Time accepts HH:MM or a date-time group such as `041430ZJUL35`. **Now** uses local mission time.
+
+**Editing.** Select your overlay in the list and choose **Edit**. Drag a point to move it. Shift+drag moves the whole graphic. Shift+click inserts a point beside the nearest segment and Ctrl+click removes one. **Undo** and **Redo** affect draft geometry. **Apply** updates the original on its channel. **Cancel** discards the draft. **Duplicate** starts a separate local copy.
+
+**Layers.** Choose the destination under **Layer**. Automatic assigns units by affiliation, graphics to Manoeuvre and notes to Notes. In **Options**, choose a layer to change its visibility, opacity or edit lock. Add a custom layer by typing a name and choosing **Add layer**. These settings affect your map for this mission. Locks prevent your own edits and placements. Other players retain control of their markers.
+
+**Readability.** Graphics, Units and Notes are quick filters across all layers. **Legend** counts visible overlay types by layer. Options includes automatic label decluttering, symbol size, monochrome mode and snapping to visible overlay vertices. Line width and area fill travel with the graphic. Custom widths require Arma 3 2.18 or newer.
+
+**Sharing.** In Saved Plans, choose a layer as the save scope to capture your overlays on it, including hidden ones. Load the plan on a shared channel to place a copy for other players. All visible respects both quick filters and layer visibility. Older plans remain readable. Everyone viewing new overlays needs the updated mod on the briefing or main map.
+
+For full shared contact reports in multiplayer, install MarkersPlus on the server and clients. On a dedicated server, the report relay itself needs only `markersplus_MarkersPlus_Sync.pbo` and CBA_A3.
+
+### Map overlays
+
+Open **Overlays** from the map toolbar or marker panel. Choose a type, enter a designation and select a channel. Placement starts local. Click two or more points for phase lines, boundaries and axes of advance. Click three or more for objectives and areas of operations. The preview closes the outline for you. Use **Undo** to correct a mistake. Select **Place** to finish.
 
 Click once for a note or unit. For units, choose affiliation, role and echelon. Set present or planned status and optionally enter a time in HH:MM format. **Now** uses mission time.
 

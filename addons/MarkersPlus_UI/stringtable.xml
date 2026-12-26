@@ -7,23 +7,50 @@
         <Key ID="STR_mplus_ov_AXIS">
             <English>Axis of advance</English>
         </Key>
+        <Key ID="STR_mplus_ov_AddLayer">
+            <English>Add layer</English>
+        </Key>
+        <Key ID="STR_mplus_ov_AllLabels">
+            <English>Always show</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Apply">
+            <English>Apply</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Auto">
+            <English>Automatic</English>
+        </Key>
         <Key ID="STR_mplus_ov_BND">
             <English>Boundary</English>
         </Key>
+        <Key ID="STR_mplus_ov_BadLayer">
+            <English>Enter a unique layer name without | or control characters.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_BadShape">
+            <English>Use a simple outline with no crossing edges for area fill.</English>
+        </Key>
         <Key ID="STR_mplus_ov_BadTime">
-            <English>Enter a valid 24-hour time or leave it blank.</English>
+            <English>Enter HH:MM or a date-time group like 041430ZJUL35.</English>
         </Key>
         <Key ID="STR_mplus_ov_Battalion">
             <English>Battalion</English>
         </Key>
+        <Key ID="STR_mplus_ov_Both">
+            <English>Both</English>
+        </Key>
         <Key ID="STR_mplus_ov_Brigade">
             <English>Brigade</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Cancel">
+            <English>Cancel</English>
         </Key>
         <Key ID="STR_mplus_ov_CannotDelete">
             <English>Only the creator can delete this graphic.</English>
         </Key>
         <Key ID="STR_mplus_ov_Center">
             <English>Locate</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Changed">
+            <English>Original changed or removed. Cancel and select it again.</English>
         </Key>
         <Key ID="STR_mplus_ov_Channel">
             <English>Sharing</English>
@@ -40,29 +67,104 @@
         <Key ID="STR_mplus_ov_Confirm">
             <English>Click Delete again within 5 seconds.</English>
         </Key>
+        <Key ID="STR_mplus_ov_Copied">
+            <English>Copy ready. Shift+drag to move it, then Place.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Copy">
+            <English>Duplicate</English>
+        </Key>
         <Key ID="STR_mplus_ov_Count">
             <English>%1 points</English>
+        </Key>
+        <Key ID="STR_mplus_ov_DTG">
+            <English>HH:MM or DDHHMMZMONYY, e.g. 041430ZJUL35. Now uses local mission time.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Degrees">
+            <English>Enter 0â€“359 degrees clockwise from north or leave blank</English>
         </Key>
         <Key ID="STR_mplus_ov_Delete">
             <English>Delete</English>
         </Key>
+        <Key ID="STR_mplus_ov_Details">
+            <English>Options</English>
+        </Key>
         <Key ID="STR_mplus_ov_Distinct">
             <English>Choose a different point.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Edit">
+            <English>Edit</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Editing">
+            <English>Editing %1. Drag points or use Options for more controls.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Empty">
+            <English>Select an overlay first.</English>
         </Key>
         <Key ID="STR_mplus_ov_Error">
             <English>Could not create the overlay.</English>
         </Key>
+        <Key ID="STR_mplus_ov_Fill">
+            <English>Area fill</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Fires">
+            <English>Fire support</English>
+        </Key>
         <Key ID="STR_mplus_ov_Friendly">
             <English>Friendly</English>
+        </Key>
+        <Key ID="STR_mplus_ov_HQ">
+            <English>Headquarters</English>
+        </Key>
+        <Key ID="STR_mplus_ov_HQTF">
+            <English>Task force HQ</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Heading">
+            <English>Movement (Â°)</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Help">
+            <English>Drag a point to move it. Shift+drag moves all. Shift+click inserts a point. Ctrl+click removes one.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Hide">
+            <English>Off</English>
         </Key>
         <Key ID="STR_mplus_ov_Hostile">
             <English>Hostile</English>
         </Key>
-        <Key ID="STR_mplus_ov_Independent">
-            <English>Independent</English>
+        <Key ID="STR_mplus_ov_Intel">
+            <English>Intelligence</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Invalid">
+            <English>Check the name, formation and bearing (0â€“359).</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Items">
+            <English>Overlays</English>
         </Key>
         <Key ID="STR_mplus_ov_Kind">
             <English>Graphic</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Labels">
+            <English>Labels</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Layer">
+            <English>Layer</English>
+        </Key>
+        <Key ID="STR_mplus_ov_LayerFull">
+            <English>Too many custom layers.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_LayerHidden">
+            <English>Layer hidden. Enable it in Options to view.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_LayerLoad">
+            <English>Unlock the destination layer before loading this plan.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_LayerPlan">
+            <English>Layer Â· %1</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Layers">
+            <English>Manage layers (local view)</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Legend">
+            <English>Legend</English>
         </Key>
         <Key ID="STR_mplus_ov_Level">
             <English>Echelon</English>
@@ -73,8 +175,35 @@
         <Key ID="STR_mplus_ov_Lines">
             <English>Graphics</English>
         </Key>
+        <Key ID="STR_mplus_ov_Lock">
+            <English>Lock edits</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Locked">
+            <English>Layer locked. Unlock it in Options.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Logistics">
+            <English>Logistics</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Malformed">
+            <English>Invalid overlay in plan.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Manoeuvre">
+            <English>Manoeuvre</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Medical">
+            <English>Medical</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Minus">
+            <English>Depleted</English>
+        </Key>
         <Key ID="STR_mplus_ov_Missing">
             <English>Enter a designation or note without the | character.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Modifier">
+            <English>Modifier</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Mono">
+            <English>Monochrome</English>
         </Key>
         <Key ID="STR_mplus_ov_NOTE">
             <English>Annotation</English>
@@ -91,8 +220,20 @@
         <Key ID="STR_mplus_ov_NeedPoint">
             <English>Click the map to set the position, then Place.</English>
         </Key>
+        <Key ID="STR_mplus_ov_Neutral">
+            <English>Neutral</English>
+        </Key>
+        <Key ID="STR_mplus_ov_NewLayer">
+            <English>New layer name, up to 20 characters</English>
+        </Key>
+        <Key ID="STR_mplus_ov_NoEdit">
+            <English>Select an overlay you own to edit.</English>
+        </Key>
         <Key ID="STR_mplus_ov_None">
             <English>None</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Normal">
+            <English>Normal</English>
         </Key>
         <Key ID="STR_mplus_ov_Notes">
             <English>Notes</English>
@@ -103,11 +244,20 @@
         <Key ID="STR_mplus_ov_OBJ">
             <English>Objective</English>
         </Key>
+        <Key ID="STR_mplus_ov_OnMap">
+            <English>Visible overlays by layer and symbol</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Opacity">
+            <English>Opacity</English>
+        </Key>
         <Key ID="STR_mplus_ov_Overlays">
             <English>Overlays</English>
         </Key>
         <Key ID="STR_mplus_ov_PL">
             <English>Phase line</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Parent">
+            <English>Higher formation</English>
         </Key>
         <Key ID="STR_mplus_ov_Placed">
             <English>Placed %1</English>
@@ -118,8 +268,14 @@
         <Key ID="STR_mplus_ov_Platoon">
             <English>Platoon</English>
         </Key>
+        <Key ID="STR_mplus_ov_Plus">
+            <English>Reinforced</English>
+        </Key>
         <Key ID="STR_mplus_ov_Present">
             <English>Present</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Redo">
+            <English>Redo</English>
         </Key>
         <Key ID="STR_mplus_ov_Regiment">
             <English>Regiment</English>
@@ -142,17 +298,38 @@
         <Key ID="STR_mplus_ov_Side">
             <English>Affiliation</English>
         </Key>
+        <Key ID="STR_mplus_ov_Size">
+            <English>Symbol size</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Smart">
+            <English>Auto Â· declutter</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Snap">
+            <English>Snap points</English>
+        </Key>
         <Key ID="STR_mplus_ov_Squad">
             <English>Squad</English>
         </Key>
         <Key ID="STR_mplus_ov_Status">
             <English>Status</English>
         </Key>
+        <Key ID="STR_mplus_ov_Strength">
+            <English>Strength</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Style">
+            <English>Graphic and display</English>
+        </Key>
+        <Key ID="STR_mplus_ov_TF">
+            <English>Task force</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Target">
+            <English>Destination for the next placement or edit</English>
+        </Key>
         <Key ID="STR_mplus_ov_Team">
             <English>Team</English>
         </Key>
         <Key ID="STR_mplus_ov_Time">
-            <English>Time (HH:MM)</English>
+            <English>Time or DTG</English>
         </Key>
         <Key ID="STR_mplus_ov_Title">
             <English>Map overlays</English>
@@ -163,14 +340,26 @@
         <Key ID="STR_mplus_ov_Unavailable">
             <English>This channel or symbol is unavailable.</English>
         </Key>
-        <Key ID="STR_mplus_ov_Undo">
-            <English>Undo point</English>
+        <Key ID="STR_mplus_ov_UndoEdit">
+            <English>Undo</English>
+        </Key>
+        <Key ID="STR_mplus_ov_UnitOptions">
+            <English>Unit details</English>
         </Key>
         <Key ID="STR_mplus_ov_Units">
             <English>Units</English>
         </Key>
+        <Key ID="STR_mplus_ov_Unknown">
+            <English>Unknown</English>
+        </Key>
         <Key ID="STR_mplus_ov_Visibility">
             <English>Show layers</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Visible">
+            <English>Visible</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Width">
+            <English>Line width</English>
         </Key>
         <Key ID="STR_mplus_ui_AContactReportHasMissing">
             <English>A contact report has missing details. Reopen its report before saving this plan.</English>
@@ -695,7 +884,7 @@
             <English>My markers</English>
         </Key>
         <Key ID="STR_mplus_ui_MyMarkersOnlyMarkersYou">
-            <English>My markers: only markers you placed. All visible: also includes markers shared by other players. Mission markers are never saved.</English>
+            <English>My markers saves your placements. All visible includes shared markers. Choose a layer to save only your overlays in that layer, including hidden ones.</English>
         </Key>
         <Key ID="STR_mplus_ui_Name">
             <English>Name</English>

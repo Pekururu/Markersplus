@@ -39,7 +39,8 @@ private _result = switch (_action) do {
         while {count _chars > 0 && {(_chars select (count _chars - 1)) in [9,10,13,32]}} do {_chars deleteAt (count _chars - 1)};
         private _name = toString _chars;
         if (_name == "") exitWith {localize "STR_mplus_ui_EnterAPlanNameFirst"};
-        ([lbCurSel (_display displayCtrl MP_PLAN_SCOPE) == 1] call mplus_fnc_capturePlan) params ["_captureError","_entries","_skipped"];
+        private _scope = _display displayCtrl MP_PLAN_SCOPE;
+        ([lbCurSel _scope == 1,_scope lbData (lbCurSel _scope)] call mplus_fnc_capturePlan) params ["_captureError","_entries","_skipped"];
         if (_captureError != "") exitWith {_captureError};
         // Ordinary plans still export in v1 format for older builds.
         private _hasContacts = _entries findIf {(_x select 11) isNotEqualTo []} >= 0;

@@ -12,7 +12,7 @@ class mplus_OverlayPanel: RscControlsGroupNoScrollbars
         class Title: mplus_Title
         {
             idc=-1; text="$STR_mplus_ov_Title";
-            x=MP_W(0.01); y="0.01 * safeZoneH"; w=MP_W(0.16); h="0.031 * safeZoneH"; font="RobotoCondensedBold";
+            x=MP_W(0.01); y="0.01 * safeZoneH"; w=MP_W(0.093); h="0.031 * safeZoneH"; font="RobotoCondensedBold";
         };
         class Plans: mplus_Button
         {
@@ -48,22 +48,22 @@ class mplus_OverlayPanel: RscControlsGroupNoScrollbars
         class NameTitle: mplus_Text
         {
             idc=-1; text="$STR_mplus_ov_Name";
-            x=MP_W(0.01); y="0.112 * safeZoneH"; w=MP_W(0.145); h="0.021 * safeZoneH";
+            x=MP_W(0.01); y="0.112 * safeZoneH"; w=MP_W(0.112); h="0.021 * safeZoneH";
         };
         class Name: mplus_Edit
         {
             idc=MP_OV_NAME;
-            x=MP_W(0.01); y="0.135 * safeZoneH"; w=MP_W(0.145); h="0.031 * safeZoneH"; maxChars=52;
+            x=MP_W(0.01); y="0.135 * safeZoneH"; w=MP_W(0.112); h="0.031 * safeZoneH"; maxChars=52;
         };
         class TimeTitle: mplus_Text
         {
             idc=-1; text="$STR_mplus_ov_Time";
-            x=MP_W(0.16); y="0.112 * safeZoneH"; w=MP_W(0.105); h="0.021 * safeZoneH";
+            x=MP_W(0.127); y="0.112 * safeZoneH"; w=MP_W(0.138); h="0.021 * safeZoneH";
         };
         class Time: mplus_Edit
         {
             idc=MP_OV_TIME;
-            x=MP_W(0.16); y="0.135 * safeZoneH"; w=MP_W(0.059); h="0.031 * safeZoneH"; maxChars=5;
+            x=MP_W(0.127); y="0.135 * safeZoneH"; w=MP_W(0.092); h="0.031 * safeZoneH"; maxChars=12; tooltip="$STR_mplus_ov_DTG";
         };
         class SideTitle: mplus_Text
         {
@@ -129,12 +129,12 @@ class mplus_OverlayPanel: RscControlsGroupNoScrollbars
         class Count: mplus_Text
         {
             idc=MP_OV_COUNT;
-            x=MP_W(0.01); y="0.344 * safeZoneH"; w=MP_W(0.066); h="0.032 * safeZoneH"; sizeEx="0.015 * safeZoneH";
+            x=MP_W(0.01); y="0.344 * safeZoneH"; w=MP_W(0.05); h="0.032 * safeZoneH"; sizeEx="0.015 * safeZoneH";
         };
         class Undo: mplus_Button
         {
-            idc=MP_OV_UNDO; text="$STR_mplus_ov_Undo";
-            x=MP_W(0.077); y="0.344 * safeZoneH"; w=MP_W(0.074); h="0.032 * safeZoneH";
+            idc=MP_OV_UNDO; text="$STR_mplus_ov_UndoEdit";
+            x=MP_W(0.061); y="0.344 * safeZoneH"; w=MP_W(0.044); h="0.032 * safeZoneH";
             onButtonClick="[ctrlParent (_this select 0),'undo'] call mplus_fnc_overlayAction";
         };
         class Reset: mplus_Button
@@ -152,19 +152,25 @@ class mplus_OverlayPanel: RscControlsGroupNoScrollbars
         class Center: mplus_Button
         {
             idc=MP_OV_CENTER; text="$STR_mplus_ov_Center";
-            x=MP_W(0.01); y="0.673 * safeZoneH"; w=MP_W(0.123); h="0.032 * safeZoneH";
+            x=MP_W(0.01); y="0.673 * safeZoneH"; w=MP_W(0.057); h="0.032 * safeZoneH";
             onButtonClick="[ctrlParent (_this select 0),'center'] call mplus_fnc_overlayAction";
         };
         class Delete: mplus_Button
         {
             idc=MP_OV_DELETE; text="$STR_mplus_ov_Delete";
-            x=MP_W(0.139); y="0.673 * safeZoneH"; w=MP_W(0.126); h="0.032 * safeZoneH";
+            x=MP_W(0.208); y="0.673 * safeZoneH"; w=MP_W(0.057); h="0.032 * safeZoneH";
             onButtonClick="[ctrlParent (_this select 0),'delete'] call mplus_fnc_overlayAction";
         };
         class Visibility: mplus_Title
         {
             idc=-1; text="$STR_mplus_ov_Visibility";
-            x=MP_W(0.01); y="0.39 * safeZoneH"; w=MP_W(0.255); h="0.022 * safeZoneH";
+            x=MP_W(0.01); y="0.39 * safeZoneH"; w=MP_W(0.18); h="0.022 * safeZoneH";
+        };
+        class Legend: mplus_Button
+        {
+            idc=MP_OV_LEGEND; text="$STR_mplus_ov_Legend"; tooltip="$STR_mplus_ov_OnMap";
+            x=MP_W(0.194); y="0.383 * safeZoneH"; w=MP_W(0.071); h="0.029 * safeZoneH";
+            onButtonClick="[ctrlParent (_this select 0),'legend'] call mplus_fnc_overlayAction";
         };
         class Lines: mplus_Checkbox
         {
@@ -199,11 +205,220 @@ class mplus_OverlayPanel: RscControlsGroupNoScrollbars
             idc=-1; text="$STR_mplus_ov_Notes";
             x=MP_W(0.204); y="0.419 * safeZoneH"; w=MP_W(0.061); h="0.026 * safeZoneH";
         };
+        class TOGGLE: mplus_Button
+        {
+            idc=MP_OV_TOGGLE; text="$STR_mplus_ov_Details"; onButtonClick="[ctrlParent (_this select 0),'toggle'] call mplus_fnc_overlayOptions";
+            x=MP_W(0.105); y="0.01 * safeZoneH"; w=MP_W(0.06); h="0.032 * safeZoneH";
+        };
+        class EDIT: mplus_Button
+        {
+            idc=MP_OV_EDIT; text="$STR_mplus_ov_Edit"; onButtonClick="[ctrlParent (_this select 0),'edit'] call mplus_fnc_overlayAction";
+            x=MP_W(0.072); y="0.673 * safeZoneH"; w=MP_W(0.062); h="0.032 * safeZoneH";
+        };
+        class COPY: mplus_Button
+        {
+            idc=MP_OV_COPY; text="$STR_mplus_ov_Copy"; onButtonClick="[ctrlParent (_this select 0),'copy'] call mplus_fnc_overlayAction";
+            x=MP_W(0.14); y="0.673 * safeZoneH"; w=MP_W(0.062); h="0.032 * safeZoneH";
+        };
+        class REDO: mplus_Button
+        {
+            idc=MP_OV_REDO; text="$STR_mplus_ov_Redo"; onButtonClick="[ctrlParent (_this select 0),'redo'] call mplus_fnc_overlayAction";
+            x=MP_W(0.109); y="0.344 * safeZoneH"; w=MP_W(0.043); h="0.032 * safeZoneH";
+        };
+        class LayerText: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Layer";
+            x=MP_W(0.01); y="0.454 * safeZoneH"; w=MP_W(0.06); h="0.032 * safeZoneH";
+        };
+        class LAYER: mplus_Combo
+        {
+            idc=MP_OV_LAYER; tooltip="$STR_mplus_ov_Target";
+            x=MP_W(0.07); y="0.454 * safeZoneH"; w=MP_W(0.195); h="0.032 * safeZoneH";
+        };
         class List: mplus_List
         {
             idc=MP_OV_LIST;
-            x=MP_W(0.01); y="0.455 * safeZoneH"; w=MP_W(0.255); h="0.206 * safeZoneH";
+            x=MP_W(0.01); y="0.500 * safeZoneH"; w=MP_W(0.255); h="0.161 * safeZoneH";
             onLBDblClick="[ctrlParent (_this select 0),'center'] call mplus_fnc_overlayAction"; sizeEx="0.017 * safeZoneH";
+        };
+    };
+};
+
+class mplus_OverlayDetails: RscControlsGroupNoScrollbars
+{
+    idc=MP_OV_DETAILS;
+    x=0; y=0; w=MP_W(0.245); h="0.72 * safeZoneH";
+    class controls
+    {
+        class Background: mplus_Background
+        {
+            idc=-1;
+            x=0; y=0; w=MP_W(0.245); h="0.72 * safeZoneH";
+        };
+        class LayersText: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Layers"; font="RobotoCondensedBold";
+            x=MP_W(0.01); y="0.01 * safeZoneH"; w=MP_W(0.225); h="0.032 * safeZoneH";
+        };
+        class MANAGER: mplus_Combo
+        {
+            idc=MP_OV_MANAGER;  onLBSelChanged="[ctrlParent (_this select 0),'select'] call mplus_fnc_overlayOptions";
+            x=MP_W(0.01); y="0.05 * safeZoneH"; w=MP_W(0.225); h="0.032 * safeZoneH";
+        };
+        class VISIBLE: mplus_Checkbox
+        {
+            idc=MP_OV_VISIBLE;  onCheckedChanged="[ctrlParent (_this select 0),'prefs'] call mplus_fnc_overlayOptions"; tooltip="$STR_mplus_ov_Visible";
+            x=MP_W(0.01); y="0.089 * safeZoneH"; w=MP_W(0.017); h="0.032 * safeZoneH";
+        };
+        class VisibleText: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Visible";
+            x=MP_W(0.03); y="0.089 * safeZoneH"; w=MP_W(0.08); h="0.032 * safeZoneH";
+        };
+        class LOCK: mplus_Checkbox
+        {
+            idc=MP_OV_LOCK;  onCheckedChanged="[ctrlParent (_this select 0),'prefs'] call mplus_fnc_overlayOptions"; tooltip="$STR_mplus_ov_Lock";
+            x=MP_W(0.12); y="0.089 * safeZoneH"; w=MP_W(0.017); h="0.032 * safeZoneH";
+        };
+        class LockText: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Lock";
+            x=MP_W(0.14); y="0.089 * safeZoneH"; w=MP_W(0.095); h="0.032 * safeZoneH";
+        };
+        class OpacityTitle: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Opacity";
+            x=MP_W(0.01); y="0.129 * safeZoneH"; w=MP_W(0.103); h="0.032 * safeZoneH";
+        };
+        class OPACITY: mplus_Combo
+        {
+            idc=MP_OV_OPACITY;  onLBSelChanged="[ctrlParent (_this select 0),'prefs'] call mplus_fnc_overlayOptions";
+            x=MP_W(0.115); y="0.129 * safeZoneH"; w=MP_W(0.12); h="0.032 * safeZoneH";
+        };
+        class NEWLAYER: mplus_Edit
+        {
+            idc=MP_OV_NEWLAYER; maxChars=20; tooltip="$STR_mplus_ov_NewLayer";
+            x=MP_W(0.01); y="0.169 * safeZoneH"; w=MP_W(0.145); h="0.032 * safeZoneH";
+        };
+        class AddLayer: mplus_Button
+        {
+            idc=-1; text="$STR_mplus_ov_AddLayer"; onButtonClick="[ctrlParent (_this select 0),'add'] call mplus_fnc_overlayOptions";
+            x=MP_W(0.16); y="0.169 * safeZoneH"; w=MP_W(0.075); h="0.032 * safeZoneH";
+        };
+        class UnitOptionsText: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_UnitOptions"; font="RobotoCondensedBold";
+            x=MP_W(0.01); y="0.212 * safeZoneH"; w=MP_W(0.225); h="0.032 * safeZoneH";
+        };
+        class ParentTitle: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Parent";
+            x=MP_W(0.01); y="0.25 * safeZoneH"; w=MP_W(0.103); h="0.032 * safeZoneH";
+        };
+        class PARENT: mplus_Edit
+        {
+            idc=MP_OV_PARENT; maxChars=14;
+            x=MP_W(0.115); y="0.25 * safeZoneH"; w=MP_W(0.12); h="0.032 * safeZoneH";
+        };
+        class ModifierTitle: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Modifier";
+            x=MP_W(0.01); y="0.29 * safeZoneH"; w=MP_W(0.103); h="0.032 * safeZoneH";
+        };
+        class MOD: mplus_Combo
+        {
+            idc=MP_OV_MOD;
+            x=MP_W(0.115); y="0.29 * safeZoneH"; w=MP_W(0.12); h="0.032 * safeZoneH";
+        };
+        class StrengthTitle: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Strength";
+            x=MP_W(0.01); y="0.33 * safeZoneH"; w=MP_W(0.103); h="0.032 * safeZoneH";
+        };
+        class STRENGTH: mplus_Combo
+        {
+            idc=MP_OV_STRENGTH;
+            x=MP_W(0.115); y="0.33 * safeZoneH"; w=MP_W(0.12); h="0.032 * safeZoneH";
+        };
+        class HeadingTitle: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Heading";
+            x=MP_W(0.01); y="0.37 * safeZoneH"; w=MP_W(0.103); h="0.032 * safeZoneH";
+        };
+        class BEARING: mplus_Edit
+        {
+            idc=MP_OV_BEARING; maxChars=3; tooltip="$STR_mplus_ov_Degrees";
+            x=MP_W(0.115); y="0.37 * safeZoneH"; w=MP_W(0.12); h="0.032 * safeZoneH";
+        };
+        class StyleText: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Style"; font="RobotoCondensedBold";
+            x=MP_W(0.01); y="0.411 * safeZoneH"; w=MP_W(0.225); h="0.032 * safeZoneH";
+        };
+        class WidthTitle: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Width";
+            x=MP_W(0.01); y="0.449 * safeZoneH"; w=MP_W(0.103); h="0.032 * safeZoneH";
+        };
+        class WIDTH: mplus_Combo
+        {
+            idc=MP_OV_WIDTH;
+            x=MP_W(0.115); y="0.449 * safeZoneH"; w=MP_W(0.12); h="0.032 * safeZoneH";
+        };
+        class FillTitle: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Fill";
+            x=MP_W(0.01); y="0.489 * safeZoneH"; w=MP_W(0.103); h="0.032 * safeZoneH";
+        };
+        class FILL: mplus_Combo
+        {
+            idc=MP_OV_FILL;
+            x=MP_W(0.115); y="0.489 * safeZoneH"; w=MP_W(0.12); h="0.032 * safeZoneH";
+        };
+        class SizeTitle: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Size";
+            x=MP_W(0.01); y="0.529 * safeZoneH"; w=MP_W(0.103); h="0.032 * safeZoneH";
+        };
+        class SIZE: mplus_Combo
+        {
+            idc=MP_OV_SIZE;  onLBSelChanged="[ctrlParent (_this select 0),'display'] call mplus_fnc_overlayOptions";
+            x=MP_W(0.115); y="0.529 * safeZoneH"; w=MP_W(0.12); h="0.032 * safeZoneH";
+        };
+        class LabelsTitle: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Labels";
+            x=MP_W(0.01); y="0.569 * safeZoneH"; w=MP_W(0.103); h="0.032 * safeZoneH";
+        };
+        class LABELS: mplus_Combo
+        {
+            idc=MP_OV_LABELS;  onLBSelChanged="[ctrlParent (_this select 0),'display'] call mplus_fnc_overlayOptions";
+            x=MP_W(0.115); y="0.569 * safeZoneH"; w=MP_W(0.12); h="0.032 * safeZoneH";
+        };
+        class MONO: mplus_Checkbox
+        {
+            idc=MP_OV_MONO;  onCheckedChanged="[ctrlParent (_this select 0),'display'] call mplus_fnc_overlayOptions"; tooltip="$STR_mplus_ov_Mono";
+            x=MP_W(0.01); y="0.61 * safeZoneH"; w=MP_W(0.017); h="0.032 * safeZoneH";
+        };
+        class MonoText: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Mono";
+            x=MP_W(0.03); y="0.61 * safeZoneH"; w=MP_W(0.094); h="0.032 * safeZoneH";
+        };
+        class SNAP: mplus_Checkbox
+        {
+            idc=MP_OV_SNAP;  onCheckedChanged="[ctrlParent (_this select 0),'display'] call mplus_fnc_overlayOptions"; tooltip="$STR_mplus_ov_Snap";
+            x=MP_W(0.13); y="0.61 * safeZoneH"; w=MP_W(0.017); h="0.032 * safeZoneH";
+        };
+        class SnapText: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Snap";
+            x=MP_W(0.15); y="0.61 * safeZoneH"; w=MP_W(0.086); h="0.032 * safeZoneH";
+        };
+        class Help: mplus_Text
+        {
+            idc=-1; text="$STR_mplus_ov_Help"; style=16; sizeEx="0.015 * safeZoneH";
+            x=MP_W(0.01); y="0.65 * safeZoneH"; w=MP_W(0.225); h="0.063 * safeZoneH";
         };
     };
 };
