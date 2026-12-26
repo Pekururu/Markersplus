@@ -9,7 +9,7 @@ if !([_marker] call mplus_fnc_canEditMarker) exitWith {
     (_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Marker no longer available. Select another.";
 };
 private _local = [_marker] call mplus_fnc_isLocalMarker;
-private _channel = if (_local) then {-2} else {parseNumber ((_marker splitString "/") select 2)};
+private _channel = [_marker] call mplus_fnc_markerChannel;
 if !([_channel] call mplus_fnc_channelAvailable) exitWith {
     [_display,false] call mplus_fnc_setPlacement;
     (_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Original sharing channel is unavailable.";
@@ -47,6 +47,7 @@ switch _action do {
     };
     case "delete": {
         if (_local) then {deleteMarkerLocal _marker} else {deleteMarker _marker};
+        [_marker] call mplus_fnc_untrackMarker;
         [_display,""] call mplus_fnc_selectMarker;
         (_panel controlsGroupCtrl MP_STATUS) ctrlSetText "Marker deleted.";
     };
