@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M 246 100 H 226 M 134 100 C 84 100 108 164 58 164 H 50" fill="none" stroke="white" stroke-width="20"/>
+  <path d="M 4 164 L 54 136 L 54 192 Z" fill="white"/>
+  <text x="181" y="120.8" fill="white" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="58">EX</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <path d="M 4 64 H 176" fill="none" stroke="white" stroke-width="20"/>
+  <path d="M 224 64 L 174 92 L 174 36 Z" fill="white"/>
+  <path d="M 4 128 H 64" fill="none" stroke="white" stroke-width="20"/>
+  <path d="M 130 128 H 176" fill="none" stroke="white" stroke-width="20"/>
+  <path d="M 224 128 L 174 156 L 174 100 Z" fill="white"/>
+  <path d="M 4 192 H 176" fill="none" stroke="white" stroke-width="20"/>
+  <path d="M 224 192 L 174 220 L 174 164 Z" fill="white"/>
+  <path d="M 238 28 V 228" fill="none" stroke="white" stroke-width="20"/>
+  <text x="97" y="150.2" fill="white" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="62">C</text>
+</svg>
