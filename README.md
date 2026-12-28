@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/ai-assisted-badge.svg" alt="AI-assisted" title="AI-assisted dev. Cope accordingly." height="20">
+  <img src=".github/assets/ai-assisted-badge.svg" alt="AI-assisted dev. Cope accordingly." height="20">
 </p>
 
 - **Markers:** 50 symbols, a searchable icon grid, favorites and quick editing.
