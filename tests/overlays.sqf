@@ -24,6 +24,10 @@ private _click = {
     if (_shown isNotEqualTo _x) then {_failures pushBack ["Fields",_forEachIndex,_shown]};
 } forEach [[false,false,true,true,false],[false,true,true,true,false],[false,false,true,true,false],[false,false,true,true,true],
     [false,false,true,true,true],[true,true,false,false,false],[false,false,true,false,false]];
+// Opening More options must not bring back fields the note type hides.
+[_d,"toggle"] call mplus_fnc_overlayOptions;
+if ([81430,81462,81434,81466,81435,81467,81431,81463] findIf {ctrlShown (_d displayCtrl _x)} >= 0) then {_failures pushBack "More options fields"};
+[_d,"toggle"] call mplus_fnc_overlayOptions;
 // Unnamed notes are refused. Other unnamed graphics get a number.
 [0.20,0.35] call _click;
 [_d,"save"] call mplus_fnc_overlayAction;
@@ -33,7 +37,7 @@ if (count mplus_overlays != 0) then {_failures pushBack "Empty note"};
 [0.20,0.35] call _click;
 [0.32,0.45] call _click;
 [_d,"save"] call mplus_fnc_overlayAction;
-if (((values mplus_overlays) apply {_x select 2}) isNotEqualTo ["PL 1"] || {ctrlText (_d displayCtrl 81403) != ""}) then {_failures pushBack "Automatic name"};
+if (((values mplus_overlays) apply {_x select 2}) isNotEqualTo [["Line 1","PL 1"] select mplus_terms] || {ctrlText (_d displayCtrl 81403) != ""}) then {_failures pushBack "Automatic name"};
 {
     deleteMarkerLocal _x;
     [_x,true] call mplus_fnc_indexOverlay;

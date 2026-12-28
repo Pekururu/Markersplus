@@ -121,7 +121,7 @@ class mplus_OverlayPanel: RscControlsGroupNoScrollbars
         };
         class Role: mplus_Combo
         {
-            idc=MP_OV_ROLE;
+            idc=MP_OV_ROLE; sizeEx="0.015 * safeZoneH";
             x=MP_W(0.098); y="0.262 * safeZoneH"; w=MP_W(0.094); h="0.031 * safeZoneH";
         };
         class LevelTitle: mplus_Text

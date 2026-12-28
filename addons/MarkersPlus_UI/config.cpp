@@ -21,6 +21,7 @@ class CfgFunctions
             class openOverlay {};
             class closeOverlay {};
             class overlayAction {};
+            class overlayFields {};
             class overlayInput {};
             class overlayDrag {};
             class overlaySpec {};

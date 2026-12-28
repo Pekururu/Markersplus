@@ -1,3 +1,4 @@
+#include "\markersplus_ui\script_component.hpp"
 // Frame coordinates in pixels, independent of terrain and map zoom.
 params ["_map","_anchor","_unit","_rgba","_planned","_level","_draft","_boxes"];
 _unit params ["_side","_role","_name","_parent","_mod","_strength","_bearing","_time"];
@@ -59,9 +60,9 @@ if (_role in ["armor","mech_inf"]) then {
     private _oval = [[-6,-5],[6,-5],[10,0],[6,5],[-6,5],[-10,0],[-6,-5]];
     for "_i" from 0 to 5 do {[_oval select _i,_oval select (_i+1)] call _line};
 };
-private _font = 0.029 * mplus_overlayScale;
+private _font = 0.042 * mplus_overlayScale;
 if (_glyph != "") then {
-    _map drawIcon ["",_ink,_anchor,0,0,0,_glyph,0,(_font min ((0.072 * mplus_overlayScale) / count _glyph)),"RobotoCondensedBold","center"];
+    _map drawIcon [MP_OV_BLANK,_ink,_anchor,0,0,0,_glyph,0,((0.029 * mplus_overlayScale) min ((0.072 * mplus_overlayScale) / count _glyph)),"RobotoCondensedBold","center"];
 };
 if (_mod in [1,3] || {_role == "hq"}) then {
     private _base = _frame select ([3,3,3,12] select _side);
@@ -72,7 +73,7 @@ if (_mod in [2,3]) then {
     [[-13,-34],[13,-34]] call _line;
     [[13,-34],[13,-17]] call _line;
 };
-if (_level > 0) then {_map drawIcon ["",_ink,[0,-25] call _at,0,0,0,["","Ø","•","••","•••","I","II","III","X"] select _level,2,_font,"RobotoCondensedBold","center"]};
+if (_level > 0) then {_map drawIcon [MP_OV_BLANK,_ink,[0,-25] call _at,0,0,0,["","Ø","•","••","•••","I","II","III","X"] select _level,0,_font,"RobotoCondensedBold","center"]};
 if (_bearing != "") then {
     private _angle = parseNumber _bearing;
     private _tip = [53 * sin _angle,-53 * cos _angle] call _at;

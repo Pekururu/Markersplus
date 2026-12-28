@@ -9,3 +9,5 @@ disableSerialization;
     private _display = findDisplay _x;
     if (!isNull _display) then {_display setVariable ["mplus_toolbarColors",[]]};
 } forEach ([12] + MP_BRIEFING_IDDS);
+// Drawing names on the map follow the wording too. Startup indexes them after this.
+if (!isNil "mplus_overlays") then {{[_x] call mplus_fnc_indexOverlay} forEach keys mplus_overlays};

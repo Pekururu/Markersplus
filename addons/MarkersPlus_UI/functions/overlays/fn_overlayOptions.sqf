@@ -13,6 +13,8 @@ private _hint = _display displayCtrl MP_OV_HINT;
 if (_action == "toggle") exitWith {
     private _show = !(ctrlShown _details);
     _details ctrlShow _show;
+    // Showing a controls group also shows every control inside it.
+    if (_show) then {[_display] call mplus_fnc_overlayFields};
     (_display displayCtrl MP_OV_TOGGLE) ctrlSetText ([localize "STR_mplus_ov_Details",localize "STR_mplus_ov_DetailsHide"] select _show);
 };
 if (_action == "display") exitWith {

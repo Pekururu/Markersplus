@@ -110,18 +110,7 @@ if (_action == "save") exitWith {
     _hint ctrlSetText (if (_prefs select 0) then {format [localize "STR_mplus_ov_Placed",_name]} else {localize "STR_mplus_ov_LayerHidden"});
 };
 if (_action == "kind") then {
-    // Show only the fields this type uses.
-    {
-        _x params ["_show","_ids"];
-        {(_display displayCtrl _x) ctrlShow _show} forEach _ids;
-    } forEach [
-        [_unit,[MP_OV_SIDE,MP_OV_SIDE_TITLE,MP_OV_ROLE,MP_OV_ROLE_TITLE,MP_OV_PARENT,MP_OV_PARENT_TITLE,MP_OV_MOD,MP_OV_MOD_TITLE,
-            MP_OV_STRENGTH,MP_OV_STRENGTH_TITLE,MP_OV_BEARING,MP_OV_BEARING_TITLE]],
-        [_unit || {_kind == "BND"},[MP_OV_LEVEL,MP_OV_LEVEL_TITLE]],
-        [!_unit,[MP_OV_COLOR,MP_OV_COLOR_TITLE]],
-        [!_single,[MP_OV_WIDTH,MP_OV_WIDTH_TITLE]],
-        [_area,[MP_OV_FILL,MP_OV_FILL_TITLE]]
-    ];
+    [_display] call mplus_fnc_overlayFields;
     (_display displayCtrl MP_OV_NAME_TITLE) ctrlSetText (if (_kind == "NOTE") then {localize "STR_mplus_ov_NoteText"} else {(["STR_mplus_ov_Name"] call mplus_fnc_text)});
     if (_single) then {_points = [_panel,"reset"] call mplus_fnc_overlayHistory};
     _panel setVariable ["mplus_down",[]];

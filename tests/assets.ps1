@@ -17,3 +17,6 @@ foreach ($files in @($masters, $textures.Name)) {
     if ($difference) { throw "Marker source or texture mismatch: $($difference.InputObject)" }
 }
 if (!(Test-Path tools/build_icons.py -PathType Leaf)) { throw 'Missing SVG build script' }
+# Arma draws no map text when the drawIcon texture is empty.
+$emptyIcons = Get-ChildItem addons -Recurse -Filter *.sqf | Select-String -SimpleMatch 'drawIcon [""'
+if ($emptyIcons) { throw "Empty drawIcon texture hides map text: $emptyIcons" }

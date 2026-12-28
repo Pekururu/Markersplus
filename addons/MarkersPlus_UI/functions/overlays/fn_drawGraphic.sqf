@@ -1,3 +1,4 @@
+#include "\markersplus_ui\script_component.hpp"
 // Points stay in world space. Label offsets and dashes stay in screen pixels.
 params ["_map","_graphic","_opacity","_draft","_boxes"];
 _graphic params ["_kind","_points","_label","_rgba","_planned","_level","_icon","_layer","","_unit","_width","_alpha","_triangles"];
@@ -56,14 +57,14 @@ if (_layer == 0) then {
     };
     if (!_area) then {
         _anchor = [_first,12] call _offset;
-        if (_count > 1) then {[_map,[_last,12] call _offset,_label,_rgba,_draft,_boxes] call mplus_fnc_overlayLabel};
+        if (_count > 1) then {[_map,[_last,12] call _offset,_label,_rgba,_draft,_boxes,"center",0.045 * mplus_overlayScale] call mplus_fnc_overlayLabel};
     };
 };
 if (_layer == 2) then {_map drawIcon [_icon,_rgba,_anchor,24 * mplus_overlayScale,24 * mplus_overlayScale,0]; _anchor = [_anchor,14] call _offset};
-[_map,_anchor,_label,_rgba,_draft,_boxes,"center",0.033 * mplus_overlayScale] call mplus_fnc_overlayLabel;
+[_map,_anchor,_label,_rgba,_draft,_boxes,"center",0.045 * mplus_overlayScale] call mplus_fnc_overlayLabel;
 if (_level > 0) then {
     private _a = _points select floor ((count _points - 1) / 2);
     private _b = _points select floor (count _points / 2);
     private _pos = [(_a vectorAdd _b) vectorMultiply 0.5,10] call _offset;
-    _map drawIcon ["",_rgba,_pos,0,0,0,["","Ø","•","••","•••","I","II","III","X"] select _level,2,0.033,"RobotoCondensedBold","center"];
+    _map drawIcon [MP_OV_BLANK,_rgba,_pos,0,0,0,["","Ø","•","••","•••","I","II","III","X"] select _level,0,0.045,"RobotoCondensedBold","center"];
 };

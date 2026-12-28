@@ -152,5 +152,7 @@
 #define MP_OV_BEARING_TITLE 81465
 #define MP_OV_WIDTH_TITLE 81466
 #define MP_OV_FILL_TITLE 81467
+// Map drawIcon skips the text when its texture is empty.
+#define MP_OV_BLANK "#(argb,8,8,3)color(0,0,0,0)"
 #define MP_OV_CLOCK "^([01][0-9]|2[0-3]):[0-5][0-9]$"
 #define MP_OV_DTG "^(0[1-9]|[12][0-9]|3[01])([01][0-9]|2[0-3])[0-5][0-9][A-Z](JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[0-9]{2}$"

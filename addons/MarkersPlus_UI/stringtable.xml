@@ -488,6 +488,9 @@
             <English>Activity</English>
         </Key>
         <Key ID="STR_mplus_ui_ActivityHeading">
+            <English>DOING</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ActivityHeading_ms">
             <English>ACTIVITY</English>
         </Key>
         <Key ID="STR_mplus_ui_ActivityUnknown">
@@ -503,7 +506,7 @@
             <English>Add the selected plan to this map using the chosen sharing channel</English>
         </Key>
         <Key ID="STR_mplus_ui_AircraftUnspecifiedUseWhenThe">
-            <English>Aircraft (unspecified): use when the aircraft type cannot be identified.</English>
+            <English>Use when the aircraft type cannot be identified.</English>
         </Key>
         <Key ID="STR_mplus_ui_AllMarkers">
             <English>All markers</English>
@@ -745,6 +748,9 @@
         <Key ID="STR_mplus_ui_ContactReports">
             <English>Sightings</English>
         </Key>
+        <Key ID="STR_mplus_ui_ContactReports_ms">
+            <English>Contact reports</English>
+        </Key>
         <Key ID="STR_mplus_ui_ContactUpdated">
             <English>Report updated.</English>
         </Key>
@@ -983,6 +989,9 @@
             <English>Friend or enemy?</English>
         </Key>
         <Key ID="STR_mplus_ui_IdentificationHeading">
+            <English>WHO</English>
+        </Key>
+        <Key ID="STR_mplus_ui_IdentificationHeading_ms">
             <English>IDENTIFICATION</English>
         </Key>
         <Key ID="STR_mplus_ui_Identification_ms">
@@ -1190,7 +1199,7 @@
             <English>Number observed. Blank means unknown.</English>
         </Key>
         <Key ID="STR_mplus_ui_Observed">
-            <English>Observed</English>
+            <English>Seen</English>
         </Key>
         <Key ID="STR_mplus_ui_ObservedHHMM">
             <English>Time seen (HH:MM)</English>
@@ -1199,10 +1208,16 @@
             <English>Observed (HH:MM)</English>
         </Key>
         <Key ID="STR_mplus_ui_ObservedHeading">
+            <English>SEEN</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ObservedHeading_ms">
             <English>OBSERVED</English>
         </Key>
         <Key ID="STR_mplus_ui_ObservedMissionTime">
             <English>Observed %1 (mission time), %2-%3-%4.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Observed_ms">
+            <English>Observed</English>
         </Key>
         <Key ID="STR_mplus_ui_Olive">
             <English>Olive</English>
@@ -1505,6 +1520,9 @@
             <English>Type</English>
         </Key>
         <Key ID="STR_mplus_ui_TypeCountHeading">
+            <English>WHAT</English>
+        </Key>
+        <Key ID="STR_mplus_ui_TypeCountHeading_ms">
             <English>TYPE / COUNT</English>
         </Key>
         <Key ID="STR_mplus_ui_Unbound">
@@ -1526,7 +1544,7 @@
             <English>My vehicle</English>
         </Key>
         <Key ID="STR_mplus_ui_VehicleUnspecifiedUseWhenThe">
-            <English>Vehicle (unspecified): use when the vehicle's role cannot be identified. This does not imply motorized infantry.</English>
+            <English>Use when the vehicle's role cannot be identified. This does not imply motorized infantry.</English>
         </Key>
         <Key ID="STR_mplus_ui_Vehicle_ms">
             <English>Vehicle</English>

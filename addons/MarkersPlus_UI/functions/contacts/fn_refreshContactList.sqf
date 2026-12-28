@@ -8,13 +8,14 @@ private _records = missionNamespace getVariable ["mplus_contactRecords",createHa
 private _rows = [];
 private _visible = allMapMarkers;
 private _types = call mplus_fnc_contactTypes;
+private _milsim = mplus_terms == 1;
 {
     private _marker = _x;
     private _record = _records get _marker;
     if (_marker in _visible && {[_marker] call mplus_fnc_isContactName} && {markerShape _marker == "ICON"} && {missionNamespace getVariable ["mplus_showDisabledReports",true] || {!(_record param [12,false])}}) then {
         private _index = _types findIf {(_x select 0) == (_record select 1)};
-        private _type = (_types select (_index max 0)) select 2;
-        if (_record select 1 == "Infantry" && {_record select 4 == "Civilians"}) then {_type = "PERS"};
+        private _type = (_types select (_index max 0)) select ([1,2] select _milsim);
+        if (_record select 1 == "Infantry" && {_record select 4 == "Civilians"}) then {_type = [localize "STR_mplus_ui_People","PERS"] select _milsim};
         private _count = _record select 2;
         if (_count != "" && {_record param [13,false]}) then {_count = "~" + _count};
         if (_count != "") then {_type = format ["%1 %2",_count,_type]};

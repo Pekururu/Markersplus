@@ -23,7 +23,13 @@ if ([_aff,_mod,_strength,_width,_fill] findIf {!(_x in ["0","1","2","3"])} >= 0 
     {!(_target in mplus_layerKeys) && {!(_target regexMatch "^@[^|\x00-\x1F]{1,20}$")}} ||
     {_formation find "~" != 0 || {count _formation > 15}} ||
     {!(_direction regexMatch "^~([0-9]{1,3})?$") || {parseNumber (_direction select [1]) >= 360}}) exitWith {[]};
-private _label = if (_layer == 0) then {_kind + " " + _name} else {_name};
+private _label = _name;
+// Beginner wording drops the abbreviation. A bare number still needs its type.
+if (_layer == 0) then {
+    if (mplus_terms == 1) then {_label = _kind + " " + _name} else {
+        if (_name regexMatch "^[0-9]+$") then {_label = localize ("STR_mplus_ov_" + _kind) + " " + _name};
+    };
+};
 if (_time != "-") then {_label = _label + "  " + _time};
 if (_planned == "1") then {_label = _label + "  (" + localize "STR_mplus_ov_Planned" + ")"};
 private _icon = if (_layer == 2) then {getText (configFile >> "CfgMarkers" >> "mil_dot" >> "icon")} else {""};

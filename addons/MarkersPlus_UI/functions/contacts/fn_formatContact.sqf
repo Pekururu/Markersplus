@@ -59,7 +59,7 @@ _previewParts append [_referenceHint,lineBreak];
 [localize "STR_mplus_ui_Type",if (_civilianPeople) then {localize "STR_mplus_ui_People"} else {_definition select 1}] call _addPreviewLine;
 [localize "STR_mplus_ui_Activity",if (_activity == "Unknown") then {["Unknown"] call mplus_fnc_contactValueName} else {_activityText}] call _addPreviewLine;
 [localize "STR_mplus_ui_Count",if (_count == "") then {["Unknown"] call mplus_fnc_contactValueName} else {_labelCount}] call _addPreviewLine;
-[localize "STR_mplus_ui_Observed",_time] call _addPreviewLine;
+[["STR_mplus_ui_Observed"] call mplus_fnc_text,_time] call _addPreviewLine;
 _previewParts pushBack lineBreak;
 [localize "STR_mplus_ui_Notes",if (_hasNote) then {_note} else {localize "STR_mplus_ui_None"}] call _addPreviewLine;
 [toUpper _label,_lines joinString toString [10],composeText _previewParts]

@@ -2,10 +2,10 @@
 <Project name="MarkersPlus">
     <Package name="MarkersPlus_Sync">
         <Key ID="STR_mplus_type_Air">
-            <English>Aircraft (not sure)</English>
+            <English>Other aircraft</English>
         </Key>
         <Key ID="STR_mplus_type_Air_ms">
-            <English>Aircraft (unspecified)</English>
+            <English>Aircraft (unspec.)</English>
         </Key>
         <Key ID="STR_mplus_type_AntiAir">
             <English>Air defense</English>
@@ -50,10 +50,10 @@
             <English>Repair</English>
         </Key>
         <Key ID="STR_mplus_type_Maintenance_ms">
-            <English>Maintenance / repair</English>
+            <English>Maintenance</English>
         </Key>
         <Key ID="STR_mplus_type_MechanizedInfantry">
-            <English>Infantry + armor (APC)</English>
+            <English>Soldiers + APC</English>
         </Key>
         <Key ID="STR_mplus_type_MechanizedInfantry_ms">
             <English>Mechanized infantry</English>
@@ -65,7 +65,7 @@
             <English>Mortars</English>
         </Key>
         <Key ID="STR_mplus_type_MotorizedInfantry">
-            <English>Infantry + trucks</English>
+            <English>Soldiers + trucks</English>
         </Key>
         <Key ID="STR_mplus_type_MotorizedInfantry_ms">
             <English>Motorized infantry</English>
@@ -74,7 +74,7 @@
             <English>Naval / boats</English>
         </Key>
         <Key ID="STR_mplus_type_Ordnance">
-            <English>Bomb disposal (EOD)</English>
+            <English>Bomb disposal</English>
         </Key>
         <Key ID="STR_mplus_type_Ordnance_ms">
             <English>Ordnance / EOD</English>
@@ -86,10 +86,10 @@
             <English>Reconnaissance</English>
         </Key>
         <Key ID="STR_mplus_type_Service">
-            <English>Supplies / logistics</English>
+            <English>Supplies</English>
         </Key>
         <Key ID="STR_mplus_type_Service_ms">
-            <English>Service / logistics</English>
+            <English>Logistics</English>
         </Key>
         <Key ID="STR_mplus_type_Support">
             <English>Support</English>
@@ -98,16 +98,16 @@
             <English>Drone (UAV)</English>
         </Key>
         <Key ID="STR_mplus_type_UAV_ms">
-            <English>Unmanned aircraft (UAV)</English>
+            <English>UAV</English>
         </Key>
         <Key ID="STR_mplus_type_Unknown">
             <English>Unknown</English>
         </Key>
         <Key ID="STR_mplus_type_Vehicle">
-            <English>Vehicle (not sure)</English>
+            <English>Other vehicle</English>
         </Key>
         <Key ID="STR_mplus_type_Vehicle_ms">
-            <English>Vehicle (unspecified)</English>
+            <English>Vehicle (unspec.)</English>
         </Key>
     </Package>
 </Project>
