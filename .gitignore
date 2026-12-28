@@ -1,12 +1,14 @@
 # Local documentation and presentation sources
+/.workspace/
 /docs/
 /tools/*
 !/tools/release.ps1
-/artwork/branding/
 /screenshots/
 *.xcf
 *.psd
 *.kra
+*.figcraft
+*.vectorcraft
 
 # Builds and Workshop distribution files
 /.build/
@@ -26,6 +28,7 @@
 
 # Dependencies, logs and editor state
 node_modules/
+__pycache__/
 *.log
 *.rpt
 *.tmp
