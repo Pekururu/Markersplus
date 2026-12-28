@@ -161,153 +161,303 @@
             <English>Waypoint</English>
         </Key>
         <Key ID="STR_mplus_purpose_aapoint">
+            <English>A plain dot for any place you want to point out.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_aapoint_ms">
             <English>Mark a reference location.</English>
         </Key>
         <Key ID="STR_mplus_purpose_ambush">
+            <English>Hide here and surprise the enemy as they pass.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_ambush_ms">
             <English>Mark a planned surprise attack location.</English>
         </Key>
         <Key ID="STR_mplus_purpose_ammopoint">
+            <English>Get ammo and supplies here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_ammopoint_ms">
             <English>Mark an ammunition supply location.</English>
         </Key>
         <Key ID="STR_mplus_purpose_attackbyfire">
+            <English>Shoot at the enemy from here. Do not move in.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_attackbyfire_ms">
             <English>Engage from range without assaulting the objective.</English>
         </Key>
         <Key ID="STR_mplus_purpose_block">
+            <English>Stop the enemy from getting past here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_block_ms">
             <English>Prevent enemy movement along a route.</English>
         </Key>
         <Key ID="STR_mplus_purpose_breach">
+            <English>Make a way through a wall, wire or minefield here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_breach_ms">
             <English>Open a passage through an obstacle.</English>
         </Key>
         <Key ID="STR_mplus_purpose_bypass">
+            <English>Go around this. Do not stop to fight.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_bypass_ms">
             <English>Move around an obstacle or enemy position.</English>
         </Key>
         <Key ID="STR_mplus_purpose_canalize">
+            <English>Push the enemy into a narrow path you choose.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_canalize_ms">
             <English>Channel enemy movement into a chosen area.</English>
         </Key>
         <Key ID="STR_mplus_purpose_ccppoint">
+            <English>Bring wounded players here for a medic.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_ccppoint_ms">
             <English>Mark where casualties gather for evacuation.</English>
         </Key>
         <Key ID="STR_mplus_purpose_checkpoint">
+            <English>Stop or report in when you reach this place.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_checkpoint_ms">
             <English>Mark a movement control or reporting point.</English>
         </Key>
         <Key ID="STR_mplus_purpose_civpoint">
+            <English>Bring civilians here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_civpoint_ms">
             <English>Mark a civilian collection location.</English>
         </Key>
         <Key ID="STR_mplus_purpose_clear">
+            <English>Search this area and remove all enemies.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_clear_ms">
             <English>Remove enemy forces from an area.</English>
         </Key>
         <Key ID="STR_mplus_purpose_contain">
+            <English>Keep the enemy inside this area.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_contain_ms">
             <English>Keep enemy forces within an area.</English>
         </Key>
         <Key ID="STR_mplus_purpose_cordonknock">
+            <English>Surround a building, then knock and ask to search it.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_cordonknock_ms">
             <English>Isolate an area for controlled contact with occupants.</English>
         </Key>
         <Key ID="STR_mplus_purpose_cordonsearch">
+            <English>Surround this area, then search it.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_cordonsearch_ms">
             <English>Isolate an area for a search.</English>
         </Key>
         <Key ID="STR_mplus_purpose_cover">
+            <English>Protect the main group from well out in front.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_cover_ms">
             <English>Protect the main force with an independent security force.</English>
         </Key>
         <Key ID="STR_mplus_purpose_departurepoint">
+            <English>The attack starts from here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_departurepoint_ms">
             <English>Mark where a force begins its advance.</English>
         </Key>
         <Key ID="STR_mplus_purpose_destroy">
+            <English>Destroy the enemy or target here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_destroy_ms">
             <English>Render an enemy force combat-ineffective.</English>
         </Key>
         <Key ID="STR_mplus_purpose_detaineepoint">
+            <English>Bring prisoners here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_detaineepoint_ms">
             <English>Mark a detainee collection location.</English>
         </Key>
         <Key ID="STR_mplus_purpose_disengage">
+            <English>Stop fighting and pull back.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_disengage_ms">
             <English>Break contact with the enemy.</English>
         </Key>
         <Key ID="STR_mplus_purpose_disrupt">
+            <English>Upset the enemy plan and break up their group.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_disrupt_ms">
             <English>Break up enemy coordination and formations.</English>
         </Key>
         <Key ID="STR_mplus_purpose_exfiltrate">
+            <English>Leave the area quietly. The way out.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_exfiltrate_ms">
             <English>Withdraw from an enemy-controlled area.</English>
         </Key>
         <Key ID="STR_mplus_purpose_feintattack">
+            <English>A fake attack to draw the enemy away.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_feintattack_ms">
             <English>Show a diversionary attack direction.</English>
         </Key>
         <Key ID="STR_mplus_purpose_fix">
+            <English>Keep the enemy busy so they cannot leave.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_fix_ms">
             <English>Prevent an enemy force from moving away.</English>
         </Key>
         <Key ID="STR_mplus_purpose_followassume">
+            <English>Follow the lead group and take over if they cannot go on.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_followassume_ms">
             <English>Follow the lead force and take over if needed.</English>
         </Key>
         <Key ID="STR_mplus_purpose_followsupport">
+            <English>Follow the lead group and help them.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_followsupport_ms">
             <English>Support the lead force and handle bypassed threats.</English>
         </Key>
         <Key ID="STR_mplus_purpose_guard">
+            <English>Protect the main group. Fight to buy time.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_guard_ms">
             <English>Protect the main force by fighting for time.</English>
         </Key>
         <Key ID="STR_mplus_purpose_interdict">
+            <English>Stop the enemy from using this road or area.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_interdict_ms">
             <English>Prevent enemy use of a route or area.</English>
         </Key>
         <Key ID="STR_mplus_purpose_iprp">
+            <English>Lost or cut off? Go here to be picked up.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_iprp_ms">
             <English>Mark a recovery location for isolated personnel.</English>
         </Key>
         <Key ID="STR_mplus_purpose_isolate">
+            <English>Cut the enemy off from help and escape.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_isolate_ms">
             <English>Cut off enemy support and escape routes.</English>
         </Key>
         <Key ID="STR_mplus_purpose_linkuppoint">
+            <English>Meet another friendly group here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_linkuppoint_ms">
             <English>Mark where friendly forces meet.</English>
         </Key>
         <Key ID="STR_mplus_purpose_mainattack">
+            <English>The main attack goes this way.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_mainattack_ms">
             <English>Show the main attack direction.</English>
         </Key>
         <Key ID="STR_mplus_purpose_medevac">
+            <English>Wounded players are picked up here, often by helicopter.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_medevac_ms">
             <English>Mark a medical evacuation pickup location.</English>
         </Key>
         <Key ID="STR_mplus_purpose_neutralize">
+            <English>Knock the enemy out of the fight for a while.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_neutralize_ms">
             <English>Temporarily render enemy forces ineffective.</English>
         </Key>
         <Key ID="STR_mplus_purpose_occupy">
+            <English>Move in and stay here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_occupy_ms">
             <English>Move into and establish control of a location.</English>
         </Key>
         <Key ID="STR_mplus_purpose_passagepoint">
+            <English>Pass safely through friendly positions here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_passagepoint_ms">
             <English>Mark a passage through friendly lines.</English>
         </Key>
         <Key ID="STR_mplus_purpose_phaseline">
+            <English>Report when you reach this line. Use Draw for a full line.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_phaseline_ms">
             <English>Place a reference point, or choose Overlays to draw a named phase line.</English>
         </Key>
         <Key ID="STR_mplus_purpose_r3p">
+            <English>Get ammo, fuel and supplies here, for vehicles too.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_r3p_ms">
             <English>Mark a rearm, refuel, and resupply location.</English>
         </Key>
         <Key ID="STR_mplus_purpose_rallypoint">
+            <English>Meet here if the group splits up or has to retreat.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_rallypoint_ms">
             <English>Mark where a unit regroups.</English>
         </Key>
         <Key ID="STR_mplus_purpose_releasepoint">
+            <English>Groups split up here and go their own way.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_releasepoint_ms">
             <English>Mark where elements leave a shared route.</English>
         </Key>
         <Key ID="STR_mplus_purpose_retain">
+            <English>Hold this place. Do not let the enemy take it.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_retain_ms">
             <English>Keep control of a location.</English>
         </Key>
         <Key ID="STR_mplus_purpose_sarpoint">
+            <English>Search and rescue teams meet here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_sarpoint_ms">
             <English>Mark a search and rescue coordination location.</English>
         </Key>
         <Key ID="STR_mplus_purpose_screen">
+            <English>Watch for the enemy and warn others.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_screen_ms">
             <English>Provide observation and early warning.</English>
         </Key>
         <Key ID="STR_mplus_purpose_secure">
+            <English>Take this place and keep it safe.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_secure_ms">
             <English>Protect a location from enemy interference.</English>
         </Key>
         <Key ID="STR_mplus_purpose_seize">
+            <English>Attack and capture this place.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_seize_ms">
             <English>Capture an objective using force.</English>
         </Key>
         <Key ID="STR_mplus_purpose_startpoint">
+            <English>Start moving from here.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_startpoint_ms">
             <English>Mark where controlled movement begins.</English>
         </Key>
         <Key ID="STR_mplus_purpose_supportbyfire">
+            <English>Shoot from here to protect a friendly group as it moves.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_supportbyfire_ms">
             <English>Cover another force with direct fire.</English>
         </Key>
         <Key ID="STR_mplus_purpose_suppress">
+            <English>Keep shooting so the enemy stays in cover.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_suppress_ms">
             <English>Reduce enemy fire and observation temporarily.</English>
         </Key>
         <Key ID="STR_mplus_purpose_turn">
+            <English>Force the enemy to go another way.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_turn_ms">
             <English>Force enemy movement in another direction.</English>
         </Key>
         <Key ID="STR_mplus_purpose_waypoint">
+            <English>Go here next. A stop along your route.</English>
+        </Key>
+        <Key ID="STR_mplus_purpose_waypoint_ms">
             <English>Mark a navigation point along a route.</English>
         </Key>
     </Package>

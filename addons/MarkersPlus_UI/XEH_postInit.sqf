@@ -4,7 +4,8 @@ mplus_colors = call mplus_fnc_colors;
 call mplus_fnc_initContacts;
 mplus_layers = [true,true,true];
 mplus_layerKeys = ["FR","EN","INT","MAN","FS","LOG","MED","ANN"];
-mplus_layerNames = [localize "STR_mplus_ov_Friendly",localize "STR_mplus_ov_Hostile",localize "STR_mplus_ov_Intel",localize "STR_mplus_ov_Manoeuvre",localize "STR_mplus_ov_Fires",localize "STR_mplus_ov_Logistics",localize "STR_mplus_ov_Medical",localize "STR_mplus_ov_Notes"];
+mplus_layerNames = [];
+call mplus_fnc_updateTerms;
 // Per-viewer settings. Never take local locks or visibility from the network.
 mplus_layerPrefs = createHashMap;
 mplus_overlayScale = 1;
@@ -57,7 +58,8 @@ if ((getText (configFile >> "RscDisplayInsertMarker" >> "onLoad")) find "mplus_f
 private _markers = [];
 {
     private _name = getText (_x >> "name");
-    _markers pushBack [toLower _name, configName _x, _name, getText (_x >> "icon"), getText (_x >> "markerClass")];
+    // Search both wordings of the description, so everyday words such as "medic" find the right symbol.
+    _markers pushBack [toLower ([_name,getText (_x >> "mplus_purpose"),localize ((getTextRaw (_x >> "mplus_purpose") select [1]) + "_ms")] joinString " "), configName _x, _name, getText (_x >> "icon"), getText (_x >> "markerClass")];
 } forEach ("getNumber (_x >> 'scope') == 2 && {(configName _x select [0,6]) == 'mplus_'}" configClasses (configFile >> "CfgMarkers"));
 _markers sort true;
 missionNamespace setVariable ["mplus_markerLibrary", _markers];
@@ -65,10 +67,17 @@ missionNamespace setVariable ["mplus_markerSerial", 0];
 
 addMissionEventHandler ["Map", {
     params ["_opened"];
-    if (!_opened) exitWith {[findDisplay 12] call mplus_fnc_closePanel; [findDisplay 12] call mplus_fnc_closeContacts; [findDisplay 12] call mplus_fnc_closeOverlay};
+    if (!_opened) exitWith {["close"] call mplus_fnc_guide; [findDisplay 12] call mplus_fnc_closePanel; [findDisplay 12] call mplus_fnc_closeContacts; [findDisplay 12] call mplus_fnc_closeOverlay};
     [] call mplus_fnc_requestContacts;
     [{!isNull findDisplay 12 || {!visibleMap}}, {
-        if (visibleMap) then {[findDisplay 12] call mplus_fnc_attachMap};
+        if (!visibleMap) exitWith {};
+        [findDisplay 12] call mplus_fnc_attachMap;
+        // Introduce the tools once per player profile. The ? button reopens the guide.
+        if (missionNamespace getVariable ["mplus_showToolbar",true] && {!(profileNamespace getVariable ["mplus_guideSeen",false])}) then {
+            profileNamespace setVariable ["mplus_guideSeen",true];
+            saveProfileNamespace;
+            [] call mplus_fnc_guide;
+        };
     }, [], 2] call CBA_fnc_waitUntilAndExecute;
 }];
 if (!isNull (call mplus_fnc_mapDisplay)) then {[call mplus_fnc_mapDisplay] call mplus_fnc_attachMap};

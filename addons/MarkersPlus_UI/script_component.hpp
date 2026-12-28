@@ -83,6 +83,11 @@
 #define MP_CONTACT_LIST 81301
 #define MP_CONTACT_LIST_STATUS 81304
 
+#define MP_GUIDE_BUTTON 81500
+#define MP_GUIDE 81501
+// Symbols most players need first.
+#define MP_COMMON ["mplus_aapoint","mplus_waypoint","mplus_rallypoint","mplus_linkuppoint","mplus_checkpoint","mplus_ammopoint","mplus_r3p","mplus_ccppoint","mplus_medevac","mplus_mainattack","mplus_clear","mplus_secure","mplus_ambush","mplus_supportbyfire","mplus_exfiltrate"]
+
 #define MP_OV_KINDS ["PL","BND","AXIS","OBJ","AO","UNIT","NOTE"]
 #define MP_OVERLAY_BUTTON 81400
 #define MP_OVERLAY 81401
@@ -128,5 +133,24 @@
 #define MP_OV_EDIT 81441
 #define MP_OV_COPY 81442
 #define MP_OV_LEGEND 81443
+// Type buttons follow the MP_OV_KINDS order.
+#define MP_OV_TYPE_PL 81450
+#define MP_OV_TYPE_BND 81451
+#define MP_OV_TYPE_AXIS 81452
+#define MP_OV_TYPE_OBJ 81453
+#define MP_OV_TYPE_AO 81454
+#define MP_OV_TYPE_UNIT 81455
+#define MP_OV_TYPE_NOTE 81456
+#define MP_OV_NAME_TITLE 81457
+#define MP_OV_SIDE_TITLE 81458
+#define MP_OV_ROLE_TITLE 81459
+#define MP_OV_LEVEL_TITLE 81460
+#define MP_OV_COLOR_TITLE 81461
+#define MP_OV_PARENT_TITLE 81462
+#define MP_OV_MOD_TITLE 81463
+#define MP_OV_STRENGTH_TITLE 81464
+#define MP_OV_BEARING_TITLE 81465
+#define MP_OV_WIDTH_TITLE 81466
+#define MP_OV_FILL_TITLE 81467
 #define MP_OV_CLOCK "^([01][0-9]|2[0-3]):[0-5][0-9]$"
 #define MP_OV_DTG "^(0[1-9]|[12][0-9]|3[01])([01][0-9]|2[0-3])[0-5][0-9][A-Z](JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[0-9]{2}$"

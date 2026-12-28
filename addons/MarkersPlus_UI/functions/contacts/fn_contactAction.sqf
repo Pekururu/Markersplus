@@ -13,7 +13,7 @@ if (_action == "details") exitWith {
 if (_action == "pick") exitWith {
     if (!_editable) exitWith {};
     _display setVariable ["mplus_contactPicking",true];
-    (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText localize "STR_mplus_ui_ClickTheObservedPositionMap";
+    (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText (["STR_mplus_ui_ClickTheObservedPositionMap"] call mplus_fnc_text);
 };
 private _setObserver = {
     private _d = date;
@@ -60,7 +60,7 @@ if (_action == "delete") exitWith {
     [_selected,_channel] call mplus_fnc_forgetContact;
     [_selected] call mplus_fnc_untrackMarker;
     [] call mplus_fnc_openContacts;
-    (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText localize "STR_mplus_ui_ContactRemovedReadyForA";
+    (_display displayCtrl MP_CONTACT_STATUS) ctrlSetText (["STR_mplus_ui_ContactRemovedReadyForA"] call mplus_fnc_text);
 };
 if (_action != "submit" || {_position isEqualTo []} || {_record isEqualTo []}) exitWith {};
 [_display,_selected,_channel,_record,_position] call mplus_fnc_submitContact;

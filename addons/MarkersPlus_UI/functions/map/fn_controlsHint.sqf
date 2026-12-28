@@ -19,10 +19,10 @@ private _lines = [localize "STR_mplus_ui_Controls"];
         } forEach (_entry select 8);
     };
     _lines pushBack format ["%1: %2",_label,if (_keys isEqualTo []) then {localize "STR_mplus_ui_Unbound"} else {_keys joinString ", "}];
-} forEach [["togglePanel",localize "STR_mplus_ui_ToggleMarkerPanel"],["overlays",localize "STR_mplus_ov_Overlays"],["contactReport",localize "STR_mplus_ui_OpenContactReport"],["contactList",localize "STR_mplus_ui_ToggleContactList"],["savedPlans",localize "STR_mplus_ui_OpenSavedPlans"],["focusSearch",localize "STR_mplus_ui_FocusMarkerSearch"]];
+} forEach [["togglePanel",localize "STR_mplus_ui_ToggleMarkerPanel"],["overlays",(["STR_mplus_ov_Overlays"] call mplus_fnc_text)],["contactReport",(["STR_mplus_ui_OpenContactReport"] call mplus_fnc_text)],["contactList",(["STR_mplus_ui_ToggleContactList"] call mplus_fnc_text)],["savedPlans",localize "STR_mplus_ui_OpenSavedPlans"],["focusSearch",localize "STR_mplus_ui_FocusMarkerSearch"]];
 _lines pushBack "";
 if (_tool == "markers") then {
-    _lines append [localize "STR_mplus_ui_ClickPlaceMarkerTickKeep",format [localize "STR_mplus_ui_HoldSAndAimRotate",missionNamespace getVariable ["mplus_rotationDelay",0.5]],localize "STR_mplus_ui_HoldAnExistingMarkerAnd",localize "STR_mplus_ui_AltDoubleClickNextNumbered",localize "STR_mplus_ui_RightClickAnIconToggle",localize "STR_mplus_ui_DeleteDeleteSelectedMarker"];
+    _lines append [(["STR_mplus_ui_ClickPlaceMarkerTickKeep"] call mplus_fnc_text),format [localize "STR_mplus_ui_HoldSAndAimRotate",missionNamespace getVariable ["mplus_rotationDelay",0.5]],localize "STR_mplus_ui_HoldAnExistingMarkerAnd",localize "STR_mplus_ui_AltDoubleClickNextNumbered",localize "STR_mplus_ui_RightClickAnIconToggle",localize "STR_mplus_ui_DeleteDeleteSelectedMarker"];
 };
 if (_tool == "contacts") then {_lines append [localize "STR_mplus_ui_ClickMapChooseReportLocation",localize "STR_mplus_ui_ClickAReportMarkerOpen",localize "STR_mplus_ui_ListBrowseReceivedReports",localize "STR_mplus_ui_UpdateReportSubmitChanges"]};
 if (_tool != "plans") then {_lines append [localize "STR_mplus_ui_AltDragACEMarkerMovement",localize "STR_mplus_ui_EscCancelPlacementPickingThen"]};

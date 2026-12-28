@@ -6,6 +6,7 @@ private _display = ctrlParent _map;
 if (!isNull (_display displayCtrl MP_OVERLAY)) exitWith {[_mode,_event] call mplus_fnc_overlayInput};
 if (!isNull (_display displayCtrl MP_CONTACT_PANEL)) exitWith {[_mode,_event] call mplus_fnc_contactMapInput};
 private _panel = _display displayCtrl MP_PANEL;
+if (isNull _panel) then {_panel = _display displayCtrl MP_GUIDE};
 // Ignore panel clicks; numbered placement shares ACE's Alt-double-click gesture.
 private _overPanel = false;
 if (!isNull _panel) then {
@@ -16,6 +17,7 @@ if (_overPanel) exitWith {
     _display setVariable ["mplus_mouseDown",[]];
     true
 };
+_panel = _display displayCtrl MP_PANEL;
 (ctrlPosition _map) params ["_mx","_my","_mw","_mh"];
 if (_x < _mx || {_x > _mx + _mw} || {_y < _my} || {_y > _my + _mh} || {
     _button != 0

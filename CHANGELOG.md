@@ -2,6 +2,10 @@
 
 ## 1.0.0 (unreleased)
 
+- Start with a guide that asks what you want to do and opens the right tool. It appears once and stays available under the ? map button.
+- Choose Beginner friendly or Milsim wording under Addon Options → MarkersPlus → Interface.
+- Open markers on 15 common symbols and find others with everyday words. Describe every symbol, report field and sharing choice in plain language. Contact reports are now called sightings.
+- Draw on the map in four guided steps with plain names, only the fields each type needs and optional names. Advanced settings are under More options.
 - Draw phase lines, boundaries, axes of advance, objectives and areas of operations. Add unit symbols and timed notes, switch layers and reuse overlays in Saved Plans.
 - Edit or duplicate overlays, reshape lines and areas, snap points and undo or redo draft changes.
 - Choose unit affiliation frames, higher formation, strength, movement direction and headquarters or task force indicators.

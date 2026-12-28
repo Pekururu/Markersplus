@@ -13,7 +13,7 @@ private _favorites = profileNamespace getVariable ["mplus_favorites",[]];
 private _pool = _grid getVariable ["mplus_tiles",[]];
 private _markers = (missionNamespace getVariable ["mplus_markerLibrary",[]]) select {
     _x params ["_sortName","_class","_name","_icon","_markerCategory"];
-    (_category == "" || {_category == _markerCategory} || {_category == "favorites" && {_class in _favorites}}) && {
+    (_category == "" || {_category == "common" && {_search != "" || {_class in MP_COMMON}}} || {_category == _markerCategory} || {_category == "favorites" && {_class in _favorites}}) && {
         _search == "" || {(_sortName find _search) >= 0} || {(toLower _class find _search) >= 0}
     }
 };

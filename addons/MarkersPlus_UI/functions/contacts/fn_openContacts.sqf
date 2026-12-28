@@ -15,6 +15,7 @@ private _createdPanel = isNull _panel;
 if (_createdPanel) then {
     [_display] call mplus_fnc_attachMap;
     _panel = _display ctrlCreate ["mplus_ContactPanel",MP_CONTACT_PANEL];
+    [_panel,configFile >> "mplus_ContactPanel"] call mplus_fnc_applyTerms;
     _panel ctrlSetPosition [safeZoneX + safeZoneW - .29 * MP_UI_W,safeZoneY + .18 * safeZoneH,.24 * MP_UI_W,.64 * safeZoneH];
     _panel ctrlCommit 0;
 };
@@ -54,8 +55,8 @@ _display setVariable ["mplus_contactPosition",if (_marker == "") then {[]} else 
     MP_CONTACT_ACCURACY,MP_CONTACT_TIME,MP_CONTACT_NOTE,MP_CONTACT_NOW,MP_CONTACT_LOCATION];
 (_display displayCtrl MP_CONTACT_DELETE) ctrlShow (_marker != "" && {_editable});
 (_display displayCtrl MP_CONTACT_CREATE) ctrlSetText (if (_marker == "") then {localize "STR_mplus_ui_CreateReport"} else {if (_editable) then {localize "STR_mplus_ui_UpdateReport"} else {localize "STR_mplus_ui_ReadOnly"}});
-(_display displayCtrl MP_CONTACT_TITLE) ctrlSetText (if (_marker == "") then {localize "STR_mplus_ui_ContactReport"} else {localize "STR_mplus_ui_ContactDetails"});
-(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText (if (_missing) then {localize "STR_mplus_ui_DetailsUnavailableRequestingFromServer"} else {if (_marker == "") then {localize "STR_mplus_ui_ClickTheObservedLocationOn"} else {if (_editable) then {localize "STR_mplus_ui_ChangeFieldsThenUpdateReport"} else {localize "STR_mplus_ui_OutsideThisReportsSharingScope"}}});
+(_display displayCtrl MP_CONTACT_TITLE) ctrlSetText (if (_marker == "") then {(["STR_mplus_ui_ContactReport"] call mplus_fnc_text)} else {(["STR_mplus_ui_ContactDetails"] call mplus_fnc_text)});
+(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText (if (_missing) then {localize "STR_mplus_ui_DetailsUnavailableRequestingFromServer"} else {if (_marker == "") then {(["STR_mplus_ui_ClickTheObservedLocationOn"] call mplus_fnc_text)} else {if (_editable) then {localize "STR_mplus_ui_ChangeFieldsThenUpdateReport"} else {localize "STR_mplus_ui_OutsideThisReportsSharingScope"}}});
 _display setVariable ["mplus_contactInitializing",false];
 [_display] call mplus_fnc_refreshContact;
 if (_createdPanel) then {[_display] call mplus_fnc_addContactHandlers};

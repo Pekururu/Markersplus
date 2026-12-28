@@ -32,6 +32,9 @@ private _names = _colors apply {_x select 1};
 ["mplus_defaultSize", "SLIDER", [localize "STR_mplus_ui_DefaultSize", localize "STR_mplus_ui_MultiplierAppliedToTheSymbols"], ["MarkersPlus",localize "STR_mplus_ui_Markers"],
     [0.25,4,1,2], 2] call CBA_fnc_addSetting;
 
+["mplus_terms", "LIST", [localize "STR_mplus_ui_Terms", localize "STR_mplus_ui_TermsHint"], ["MarkersPlus",localize "STR_mplus_ui_Interface"],
+    [[0,1],[localize "STR_mplus_ui_TermsPlain",localize "STR_mplus_ui_TermsMilsim"],0], 2, {if (!isNil "mplus_layerNames") then {call mplus_fnc_updateTerms}}] call CBA_fnc_addSetting;
+if (isNil "mplus_terms") then {mplus_terms = 0};
 ["mplus_showToolbar", "CHECKBOX", [localize "STR_mplus_ui_ShowMapToolbar", localize "STR_mplus_ui_ShowTheMarkerAndContact"], ["MarkersPlus",localize "STR_mplus_ui_Interface"],
     true, 2, {if (hasInterface) then {call mplus_fnc_updateInterface}}] call CBA_fnc_addSetting;
 ["mplus_pauseGestures", "CHECKBOX", [localize "STR_mplus_ui_PauseACEMapGestures", localize "STR_mplus_ui_PausePointingGesturesWhileThe"], ["MarkersPlus",localize "STR_mplus_ui_Interface"],

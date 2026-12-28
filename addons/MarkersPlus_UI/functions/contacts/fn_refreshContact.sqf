@@ -14,7 +14,7 @@ private _editable = _display getVariable ["mplus_contactEditable",false];
 private _disable = _display displayCtrl MP_CONTACT_DISABLE;
 _disable ctrlShow ((_display getVariable ["mplus_contactSelected",""]) != "" && {_editable});
 _disable ctrlEnable (!_missing && {_editable});
-_disable ctrlSetText ([localize "STR_mplus_ui_MarkAsDisabled",localize "STR_mplus_ui_Reactivate"] select (_display getVariable ["mplus_contactDisabled",false]));
+_disable ctrlSetText ([(["STR_mplus_ui_MarkAsDisabled"] call mplus_fnc_text),(["STR_mplus_ui_Reactivate"] call mplus_fnc_text)] select (_display getVariable ["mplus_contactDisabled",false]));
 _disable ctrlSetTooltip localize "STR_mplus_ui_ChangeTheSavedContactsStatus";
 private _valid = _position isNotEqualTo [] && {_record isNotEqualTo []} && {!_missing};
 (_display displayCtrl MP_CONTACT_CREATE) ctrlEnable (_valid && {_editable});
@@ -22,5 +22,5 @@ private _valid = _position isNotEqualTo [] && {_record isNotEqualTo []} && {!_mi
 private _activity = _display displayCtrl MP_CONTACT_ACTIVITY;
 (_display displayCtrl MP_CONTACT_MOVEMENT) ctrlSetTooltip localize "STR_mplus_ui_DirectionTheContactIsMoving";
 (_display displayCtrl MP_CONTACT_MOVEMENT) ctrlEnable (_editable && {(_activity lbData (lbCurSel _activity)) == "Moving"});
-(_display displayCtrl MP_CONTACT_LOCATION) ctrlSetText (if (_position isEqualTo []) then {localize "STR_mplus_ui_ClickMapToSetLocation"} else {format [if (_editable) then {localize "STR_mplus_ui_GridChange"} else {localize "STR_mplus_ui_Grid"},mapGridPosition _position]});
+(_display displayCtrl MP_CONTACT_LOCATION) ctrlSetText (if (_position isEqualTo []) then {(["STR_mplus_ui_ClickMapToSetLocation"] call mplus_fnc_text)} else {format [if (_editable) then {localize "STR_mplus_ui_GridChange"} else {localize "STR_mplus_ui_Grid"},mapGridPosition _position]});
 [_display,_record,_position,_missing] call mplus_fnc_refreshContactPreview;

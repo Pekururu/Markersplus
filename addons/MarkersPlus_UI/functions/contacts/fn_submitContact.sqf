@@ -26,4 +26,4 @@ call mplus_fnc_queueContactList;
 ace_markers_userPlacedMarkers pushBackUnique _marker;
 _display setVariable ["mplus_lastPlaced",diag_tickTime];
 [_marker] call mplus_fnc_openContacts;
-(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText ([localize "STR_mplus_ui_ContactUpdated",localize "STR_mplus_ui_ContactCreatedNewStartsAnother"] select (_selected == ""));
+(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText ([(["STR_mplus_ui_ContactUpdated"] call mplus_fnc_text),(["STR_mplus_ui_ContactCreatedNewStartsAnother"] call mplus_fnc_text)] select (_selected == ""));

@@ -5,15 +5,15 @@
     true
 }, {}, [50,[true,true,false]]] call CBA_fnc_addKeybind;
 
-["MarkersPlus","overlays",[localize "STR_mplus_ov_Title",localize "STR_mplus_ov_Title"],{
+["MarkersPlus","overlays",[(["STR_mplus_ov_Title"] call mplus_fnc_text),(["STR_mplus_ov_Title"] call mplus_fnc_text)],{
     if (isNull (call mplus_fnc_mapDisplay)) exitWith {false};
     [] call mplus_fnc_openOverlay; true
 },{},[-1,[false,false,false]]] call CBA_fnc_addKeybind;
-["MarkersPlus","contactReport",[localize "STR_mplus_ui_ContactReport",localize "STR_mplus_ui_OpenTheContactReportTool"],{
+["MarkersPlus","contactReport",[(["STR_mplus_ui_ContactReport"] call mplus_fnc_text),localize "STR_mplus_ui_OpenTheContactReportTool"],{
     [] call mplus_fnc_openContacts; true
 },{},[-1,[false,false,false]]] call CBA_fnc_addKeybind;
 
-["MarkersPlus","contactList",[localize "STR_mplus_ui_ToggleContactList",localize "STR_mplus_ui_OpenTheMapAndExpand"],{
+["MarkersPlus","contactList",[(["STR_mplus_ui_ToggleContactList"] call mplus_fnc_text),localize "STR_mplus_ui_OpenTheMapAndExpand"],{
     if (isNull player || {dialog}) exitWith {false};
     [] call mplus_fnc_openContactList; true
 },{},[-1,[false,false,false]]] call CBA_fnc_addKeybind;

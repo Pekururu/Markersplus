@@ -2,10 +2,16 @@
 <Project name="MarkersPlus">
     <Package name="MarkersPlus_UI">
         <Key ID="STR_mplus_ov_AO">
-            <English>Area of operations</English>
+            <English>Area</English>
+        </Key>
+        <Key ID="STR_mplus_ov_AO_ms">
+            <English>AO</English>
         </Key>
         <Key ID="STR_mplus_ov_AXIS">
-            <English>Axis of advance</English>
+            <English>Arrow</English>
+        </Key>
+        <Key ID="STR_mplus_ov_AXIS_ms">
+            <English>Axis</English>
         </Key>
         <Key ID="STR_mplus_ov_AddLayer">
             <English>Add layer</English>
@@ -25,8 +31,11 @@
         <Key ID="STR_mplus_ov_BadLayer">
             <English>Enter a unique layer name without | or control characters.</English>
         </Key>
+        <Key ID="STR_mplus_ov_BadName">
+            <English>Names cannot contain the | character.</English>
+        </Key>
         <Key ID="STR_mplus_ov_BadShape">
-            <English>Use a simple outline with no crossing edges for area fill.</English>
+            <English>Area fill needs an outline that does not cross itself.</English>
         </Key>
         <Key ID="STR_mplus_ov_BadTime">
             <English>Enter HH:MM or a date-time group like 041430ZJUL35.</English>
@@ -35,7 +44,7 @@
             <English>Battalion</English>
         </Key>
         <Key ID="STR_mplus_ov_Both">
-            <English>Both</English>
+            <English>Reinforced and reduced</English>
         </Key>
         <Key ID="STR_mplus_ov_Brigade">
             <English>Brigade</English>
@@ -44,19 +53,25 @@
             <English>Cancel</English>
         </Key>
         <Key ID="STR_mplus_ov_CannotDelete">
-            <English>Only the creator can delete this graphic.</English>
+            <English>You can only delete your own drawings.</English>
         </Key>
         <Key ID="STR_mplus_ov_Center">
+            <English>Go to</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Center_ms">
             <English>Locate</English>
         </Key>
         <Key ID="STR_mplus_ov_Changed">
             <English>Original changed or removed. Cancel and select it again.</English>
         </Key>
         <Key ID="STR_mplus_ov_Channel">
-            <English>Sharing</English>
+            <English>3. Who can see it?</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Channel_ms">
+            <English>3. Sharing</English>
         </Key>
         <Key ID="STR_mplus_ov_Close">
-            <English>Close overlays</English>
+            <English>Close drawing panel</English>
         </Key>
         <Key ID="STR_mplus_ov_Color">
             <English>Color</English>
@@ -68,7 +83,7 @@
             <English>Click Delete again within 5 seconds.</English>
         </Key>
         <Key ID="STR_mplus_ov_Copied">
-            <English>Copy ready. Shift+drag to move it, then Place.</English>
+            <English>Copy ready. Shift+drag to move it, then press Place.</English>
         </Key>
         <Key ID="STR_mplus_ov_Copy">
             <English>Duplicate</English>
@@ -80,13 +95,16 @@
             <English>HH:MM or DDHHMMZMONYY, e.g. 041430ZJUL35. Now uses local mission time.</English>
         </Key>
         <Key ID="STR_mplus_ov_Degrees">
-            <English>Enter 0â€“359 degrees clockwise from north or leave blank</English>
+            <English>Enter 0–359 degrees clockwise from north or leave blank</English>
         </Key>
         <Key ID="STR_mplus_ov_Delete">
             <English>Delete</English>
         </Key>
         <Key ID="STR_mplus_ov_Details">
-            <English>Options</English>
+            <English>More options</English>
+        </Key>
+        <Key ID="STR_mplus_ov_DetailsHide">
+            <English>Fewer options</English>
         </Key>
         <Key ID="STR_mplus_ov_Distinct">
             <English>Choose a different point.</English>
@@ -94,14 +112,17 @@
         <Key ID="STR_mplus_ov_Edit">
             <English>Edit</English>
         </Key>
+        <Key ID="STR_mplus_ov_EditPoint">
+            <English>Click the new position or change any field, then press Apply.</English>
+        </Key>
         <Key ID="STR_mplus_ov_Editing">
-            <English>Editing %1. Drag points or use Options for more controls.</English>
+            <English>Editing %1. Drag its points or change any field, then press Apply.</English>
         </Key>
         <Key ID="STR_mplus_ov_Empty">
-            <English>Select an overlay first.</English>
+            <English>Select something from the list first.</English>
         </Key>
         <Key ID="STR_mplus_ov_Error">
-            <English>Could not create the overlay.</English>
+            <English>Could not create the drawing.</English>
         </Key>
         <Key ID="STR_mplus_ov_Fill">
             <English>Area fill</English>
@@ -119,31 +140,40 @@
             <English>Task force HQ</English>
         </Key>
         <Key ID="STR_mplus_ov_Heading">
-            <English>Movement (Â°)</English>
+            <English>Moving toward (°)</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Heading_ms">
+            <English>Movement (°)</English>
         </Key>
         <Key ID="STR_mplus_ov_Help">
-            <English>Drag a point to move it. Shift+drag moves all. Shift+click inserts a point. Ctrl+click removes one.</English>
+            <English>Drag a point to move it. Shift+click adds a point, Ctrl+click removes one, Shift+drag moves everything.</English>
         </Key>
         <Key ID="STR_mplus_ov_Hide">
             <English>Off</English>
         </Key>
         <Key ID="STR_mplus_ov_Hostile">
+            <English>Enemy</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Hostile_ms">
             <English>Hostile</English>
         </Key>
         <Key ID="STR_mplus_ov_Intel">
+            <English>Unconfirmed</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Intel_ms">
             <English>Intelligence</English>
         </Key>
         <Key ID="STR_mplus_ov_Invalid">
-            <English>Check the name, formation and bearing (0â€“359).</English>
+            <English>Check the name, parent unit and direction (0–359).</English>
         </Key>
         <Key ID="STR_mplus_ov_Items">
-            <English>Overlays</English>
+            <English>Already on the map</English>
         </Key>
-        <Key ID="STR_mplus_ov_Kind">
-            <English>Graphic</English>
+        <Key ID="STR_mplus_ov_Items_ms">
+            <English>Overlays on the map</English>
         </Key>
         <Key ID="STR_mplus_ov_Labels">
-            <English>Labels</English>
+            <English>Name labels</English>
         </Key>
         <Key ID="STR_mplus_ov_Layer">
             <English>Layer</English>
@@ -152,34 +182,43 @@
             <English>Too many custom layers.</English>
         </Key>
         <Key ID="STR_mplus_ov_LayerHidden">
-            <English>Layer hidden. Enable it in Options to view.</English>
+            <English>Placed, but its layer is hidden. Show it under More options.</English>
         </Key>
         <Key ID="STR_mplus_ov_LayerLoad">
             <English>Unlock the destination layer before loading this plan.</English>
         </Key>
         <Key ID="STR_mplus_ov_LayerPlan">
-            <English>Layer Â· %1</English>
+            <English>Layer · %1</English>
         </Key>
         <Key ID="STR_mplus_ov_Layers">
-            <English>Manage layers (local view)</English>
+            <English>Layers (only affects you)</English>
         </Key>
         <Key ID="STR_mplus_ov_Legend">
-            <English>Legend</English>
+            <English>Show summary</English>
+        </Key>
+        <Key ID="STR_mplus_ov_LegendOff">
+            <English>Back to list</English>
         </Key>
         <Key ID="STR_mplus_ov_Level">
+            <English>Unit size</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Level_ms">
             <English>Echelon</English>
         </Key>
         <Key ID="STR_mplus_ov_Limit">
-            <English>Maximum of 64 points per graphic.</English>
+            <English>A drawing can have up to 64 points.</English>
         </Key>
         <Key ID="STR_mplus_ov_Lines">
+            <English>Drawings</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Lines_ms">
             <English>Graphics</English>
         </Key>
         <Key ID="STR_mplus_ov_Lock">
-            <English>Lock edits</English>
+            <English>Lock editing</English>
         </Key>
         <Key ID="STR_mplus_ov_Locked">
-            <English>Layer locked. Unlock it in Options.</English>
+            <English>This layer is locked. Unlock it under More options.</English>
         </Key>
         <Key ID="STR_mplus_ov_Logistics">
             <English>Logistics</English>
@@ -188,6 +227,9 @@
             <English>Invalid overlay in plan.</English>
         </Key>
         <Key ID="STR_mplus_ov_Manoeuvre">
+            <English>Movement</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Manoeuvre_ms">
             <English>Manoeuvre</English>
         </Key>
         <Key ID="STR_mplus_ov_Medical">
@@ -197,28 +239,37 @@
             <English>Depleted</English>
         </Key>
         <Key ID="STR_mplus_ov_Missing">
-            <English>Enter a designation or note without the | character.</English>
+            <English>Type your note text first.</English>
         </Key>
         <Key ID="STR_mplus_ov_Modifier">
+            <English>Command type</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Modifier_ms">
             <English>Modifier</English>
         </Key>
         <Key ID="STR_mplus_ov_Mono">
+            <English>Black and white</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Mono_ms">
             <English>Monochrome</English>
         </Key>
         <Key ID="STR_mplus_ov_NOTE">
+            <English>Note</English>
+        </Key>
+        <Key ID="STR_mplus_ov_NOTE_ms">
             <English>Annotation</English>
         </Key>
         <Key ID="STR_mplus_ov_Name">
-            <English>Designation or note</English>
+            <English>Name (optional)</English>
         </Key>
-        <Key ID="STR_mplus_ov_NeedArea">
-            <English>Click three or more points. Place closes the area.</English>
+        <Key ID="STR_mplus_ov_Name_ms">
+            <English>Designation (optional)</English>
         </Key>
         <Key ID="STR_mplus_ov_NeedLine">
-            <English>Click two or more map points, then Place.</English>
+            <English>Click along the map to draw it. Points still needed: %1.</English>
         </Key>
         <Key ID="STR_mplus_ov_NeedPoint">
-            <English>Click the map to set the position, then Place.</English>
+            <English>Click the map where you want it.</English>
         </Key>
         <Key ID="STR_mplus_ov_Neutral">
             <English>Neutral</English>
@@ -227,13 +278,16 @@
             <English>New layer name, up to 20 characters</English>
         </Key>
         <Key ID="STR_mplus_ov_NoEdit">
-            <English>Select an overlay you own to edit.</English>
+            <English>You can only edit your own drawings.</English>
         </Key>
         <Key ID="STR_mplus_ov_None">
             <English>None</English>
         </Key>
         <Key ID="STR_mplus_ov_Normal">
             <English>Normal</English>
+        </Key>
+        <Key ID="STR_mplus_ov_NoteText">
+            <English>Note text</English>
         </Key>
         <Key ID="STR_mplus_ov_Notes">
             <English>Notes</English>
@@ -245,18 +299,27 @@
             <English>Objective</English>
         </Key>
         <Key ID="STR_mplus_ov_OnMap">
-            <English>Visible overlays by layer and symbol</English>
+            <English>Count what is on the map by layer and type</English>
         </Key>
         <Key ID="STR_mplus_ov_Opacity">
             <English>Opacity</English>
         </Key>
         <Key ID="STR_mplus_ov_Overlays">
+            <English>Draw</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Overlays_ms">
             <English>Overlays</English>
         </Key>
         <Key ID="STR_mplus_ov_PL">
+            <English>Line</English>
+        </Key>
+        <Key ID="STR_mplus_ov_PL_ms">
             <English>Phase line</English>
         </Key>
         <Key ID="STR_mplus_ov_Parent">
+            <English>Parent unit</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Parent_ms">
             <English>Higher formation</English>
         </Key>
         <Key ID="STR_mplus_ov_Placed">
@@ -272,7 +335,16 @@
             <English>Reinforced</English>
         </Key>
         <Key ID="STR_mplus_ov_Present">
+            <English>Current</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Present_ms">
             <English>Present</English>
+        </Key>
+        <Key ID="STR_mplus_ov_ReadyLine">
+            <English>Press Place to finish, or keep clicking to add points. Drag a point to move it.</English>
+        </Key>
+        <Key ID="STR_mplus_ov_ReadyPoint">
+            <English>Press Place to finish, or click somewhere else to move it.</English>
         </Key>
         <Key ID="STR_mplus_ov_Redo">
             <English>Redo</English>
@@ -281,7 +353,7 @@
             <English>Regiment</English>
         </Key>
         <Key ID="STR_mplus_ov_Removed">
-            <English>Overlay deleted.</English>
+            <English>Deleted.</English>
         </Key>
         <Key ID="STR_mplus_ov_Reset">
             <English>Clear</English>
@@ -296,13 +368,16 @@
             <English>Section</English>
         </Key>
         <Key ID="STR_mplus_ov_Side">
+            <English>Side</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Side_ms">
             <English>Affiliation</English>
         </Key>
         <Key ID="STR_mplus_ov_Size">
             <English>Symbol size</English>
         </Key>
         <Key ID="STR_mplus_ov_Smart">
-            <English>Auto Â· declutter</English>
+            <English>Auto (avoid overlap)</English>
         </Key>
         <Key ID="STR_mplus_ov_Snap">
             <English>Snap points</English>
@@ -313,11 +388,26 @@
         <Key ID="STR_mplus_ov_Status">
             <English>Status</English>
         </Key>
+        <Key ID="STR_mplus_ov_StepDescribe">
+            <English>2. Describe it</English>
+        </Key>
+        <Key ID="STR_mplus_ov_StepDescribe_ms">
+            <English>2. Designation</English>
+        </Key>
+        <Key ID="STR_mplus_ov_StepDraw">
+            <English>4. Click the map, then press Place</English>
+        </Key>
+        <Key ID="STR_mplus_ov_StepType">
+            <English>1. What do you want to add?</English>
+        </Key>
+        <Key ID="STR_mplus_ov_StepType_ms">
+            <English>1. Control measure or symbol</English>
+        </Key>
         <Key ID="STR_mplus_ov_Strength">
             <English>Strength</English>
         </Key>
         <Key ID="STR_mplus_ov_Style">
-            <English>Graphic and display</English>
+            <English>This drawing</English>
         </Key>
         <Key ID="STR_mplus_ov_TF">
             <English>Task force</English>
@@ -329,9 +419,36 @@
             <English>Team</English>
         </Key>
         <Key ID="STR_mplus_ov_Time">
+            <English>Time (HH:MM)</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Time_ms">
             <English>Time or DTG</English>
         </Key>
+        <Key ID="STR_mplus_ov_TipAO">
+            <English>Area of operations (AO): the area your unit works in</English>
+        </Key>
+        <Key ID="STR_mplus_ov_TipAXIS">
+            <English>Axis of advance (AXIS): the direction of an attack or movement</English>
+        </Key>
+        <Key ID="STR_mplus_ov_TipBND">
+            <English>Boundary (BND): the border between two units</English>
+        </Key>
+        <Key ID="STR_mplus_ov_TipNOTE">
+            <English>A short text on the map</English>
+        </Key>
+        <Key ID="STR_mplus_ov_TipOBJ">
+            <English>Objective (OBJ): the place to capture or hold</English>
+        </Key>
+        <Key ID="STR_mplus_ov_TipPL">
+            <English>Phase line (PL): a line to report crossing or to stop at</English>
+        </Key>
+        <Key ID="STR_mplus_ov_TipUNIT">
+            <English>A friendly, enemy, neutral or unknown unit</English>
+        </Key>
         <Key ID="STR_mplus_ov_Title">
+            <English>Draw on the map</English>
+        </Key>
+        <Key ID="STR_mplus_ov_Title_ms">
             <English>Map overlays</English>
         </Key>
         <Key ID="STR_mplus_ov_UNIT">
@@ -343,9 +460,6 @@
         <Key ID="STR_mplus_ov_UndoEdit">
             <English>Undo</English>
         </Key>
-        <Key ID="STR_mplus_ov_UnitOptions">
-            <English>Unit details</English>
-        </Key>
         <Key ID="STR_mplus_ov_Units">
             <English>Units</English>
         </Key>
@@ -353,7 +467,7 @@
             <English>Unknown</English>
         </Key>
         <Key ID="STR_mplus_ov_Visibility">
-            <English>Show layers</English>
+            <English>My map view (only affects you)</English>
         </Key>
         <Key ID="STR_mplus_ov_Visible">
             <English>Visible</English>
@@ -430,6 +544,18 @@
         <Key ID="STR_mplus_ui_ArtilleryGunsHowitzersOrRocket">
             <English>Artillery: guns, howitzers or rocket artillery, including self-propelled systems. Use Mortars for mortar units.</English>
         </Key>
+        <Key ID="STR_mplus_ui_AskActivity">
+            <English>What is it doing?</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AskActivity_ms">
+            <English>Activity</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AskType">
+            <English>What did you see?</English>
+        </Key>
+        <Key ID="STR_mplus_ui_AskType_ms">
+            <English>Type</English>
+        </Key>
         <Key ID="STR_mplus_ui_BackgroundTransparency">
             <English>Background transparency</English>
         </Key>
@@ -458,13 +584,13 @@
             <English>Choose a marker and size between 0.25 and 4.</English>
         </Key>
         <Key ID="STR_mplus_ui_ChooseAMarkerToSee">
-            <English>Choose a marker to see its purpose.</English>
+            <English>Point at a symbol to see what it means.</English>
         </Key>
         <Key ID="STR_mplus_ui_ChooseASizeBetween0">
             <English>Choose a size between 0.25 and 4 to duplicate this marker.</English>
         </Key>
         <Key ID="STR_mplus_ui_ChooseASymbolThenClick">
-            <English>Choose a symbol, then click the map.</English>
+            <English>Pick a symbol, then click the map. Need another? Search or choose All markers.</English>
         </Key>
         <Key ID="STR_mplus_ui_ChooseASymbolToStart">
             <English>Choose a symbol to start directly, or use this button. Esc cancels.</English>
@@ -473,7 +599,7 @@
             <English>Choose All markers and right-click an icon to add it.</English>
         </Key>
         <Key ID="STR_mplus_ui_ChooseAnIconThenClick">
-            <English>Choose an icon, then click the map.</English>
+            <English>Pick a symbol, then click the map. Need another? Search or choose All markers.</English>
         </Key>
         <Key ID="STR_mplus_ui_ChooseContactPosition">
             <English>Choose contact position</English>
@@ -482,6 +608,9 @@
             <English>Choose or change the reported map position</English>
         </Key>
         <Key ID="STR_mplus_ui_ChooseTheObservedLocation">
+            <English>Click the map where you saw it.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ChooseTheObservedLocation_ms">
             <English>Choose the observed location.</English>
         </Key>
         <Key ID="STR_mplus_ui_ChooseTheObservedUnitType">
@@ -506,18 +635,30 @@
             <English>Click map: choose report location</English>
         </Key>
         <Key ID="STR_mplus_ui_ClickMapToSetLocation">
+            <English>Click the map where you saw it</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickMapToSetLocation_ms">
             <English>Click map to set location</English>
         </Key>
         <Key ID="STR_mplus_ui_ClickPlaceMarkerTickKeep">
+            <English>Click: place marker (tick Place several to keep going)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickPlaceMarkerTickKeep_ms">
             <English>Click: place marker (tick Keep placing for several)</English>
         </Key>
         <Key ID="STR_mplus_ui_ClickPlacesHoldDragRotates">
             <English>Click places; hold + drag rotates. Esc cancels.</English>
         </Key>
         <Key ID="STR_mplus_ui_ClickTheObservedLocationOn">
+            <English>Click the map where you saw it.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickTheObservedLocationOn_ms">
             <English>Click the observed location on the map.</English>
         </Key>
         <Key ID="STR_mplus_ui_ClickTheObservedPositionMap">
+            <English>Click where you saw it. You can still drag the map.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ClickTheObservedPositionMap_ms">
             <English>Click the observed position. Map dragging still works.</English>
         </Key>
         <Key ID="STR_mplus_ui_ClickToPlaceTheCopy">
@@ -545,39 +686,69 @@
             <English>Colour used when opening a new marker panel.</English>
         </Key>
         <Key ID="STR_mplus_ui_Command">
+            <English>Leaders (command)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Command_ms">
             <English>Command</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Common">
+            <English>Common</English>
         </Key>
         <Key ID="STR_mplus_ui_ConfigureShortcutsInControlsConfigure">
             <English>Configure shortcuts in Controls &gt; Configure Addons &gt; MarkersPlus.</English>
         </Key>
         <Key ID="STR_mplus_ui_ContactCreatedNewStartsAnother">
+            <English>Report created. New starts another.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactCreatedNewStartsAnother_ms">
             <English>Contact created. New starts another report.</English>
         </Key>
         <Key ID="STR_mplus_ui_ContactDetails">
+            <English>Sighting details</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactDetails_ms">
             <English>Contact details</English>
         </Key>
         <Key ID="STR_mplus_ui_ContactDisabled">
+            <English>Marked as dealt with.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactDisabled_ms">
             <English>Contact disabled.</English>
         </Key>
         <Key ID="STR_mplus_ui_ContactIdentification">
             <English>Contact: %1 %2. Identification: %3.</English>
         </Key>
         <Key ID="STR_mplus_ui_ContactList">
+            <English>Sightings list</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactList_ms">
             <English>Contact list</English>
         </Key>
         <Key ID="STR_mplus_ui_ContactReactivated">
+            <English>Marked as active again.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactReactivated_ms">
             <English>Contact reactivated.</English>
         </Key>
         <Key ID="STR_mplus_ui_ContactRemovedReadyForA">
+            <English>Report deleted. Ready for a new one.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactRemovedReadyForA_ms">
             <English>Contact removed. Ready for a new report.</English>
         </Key>
         <Key ID="STR_mplus_ui_ContactReport">
+            <English>Report a sighting</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactReport_ms">
             <English>Contact report</English>
         </Key>
         <Key ID="STR_mplus_ui_ContactReports">
-            <English>Contact reports</English>
+            <English>Sightings</English>
         </Key>
         <Key ID="STR_mplus_ui_ContactUpdated">
+            <English>Report updated.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ContactUpdated_ms">
             <English>Contact updated.</English>
         </Key>
         <Key ID="STR_mplus_ui_Controls">
@@ -659,10 +830,10 @@
             <English>Description, equipment or landmark</English>
         </Key>
         <Key ID="STR_mplus_ui_DetailsHide">
-            <English>Details -</English>
+            <English>Fewer details</English>
         </Key>
         <Key ID="STR_mplus_ui_DetailsShow">
-            <English>Details +</English>
+            <English>More details</English>
         </Key>
         <Key ID="STR_mplus_ui_DetailsUnavailableRequestingFromServer">
             <English>Details unavailable. Requesting from server.</English>
@@ -671,6 +842,9 @@
             <English>Direction the contact is moving; set Activity to Moving to enable this field.</English>
         </Key>
         <Key ID="STR_mplus_ui_Disabled">
+            <English>Dealt with</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Disabled_ms">
             <English>Disabled</English>
         </Key>
         <Key ID="STR_mplus_ui_Duplicate">
@@ -698,6 +872,9 @@
             <English>Esc: cancel placement/picking, then close</English>
         </Key>
         <Key ID="STR_mplus_ui_Estimate">
+            <English>Roughly</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Estimate_ms">
             <English>Estimate</English>
         </Key>
         <Key ID="STR_mplus_ui_EstimatedCountDisplays8On">
@@ -722,6 +899,9 @@
             <English>Full report details are unavailable. Shared details require MarkersPlus on the server and reporting client.</English>
         </Key>
         <Key ID="STR_mplus_ui_GlobalEveryone">
+            <English>Everyone, even enemies</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GlobalEveryone_ms">
             <English>Global (everyone)</English>
         </Key>
         <Key ID="STR_mplus_ui_Grid">
@@ -737,7 +917,52 @@
             <English>Grid %1. %2. Position %3.</English>
         </Key>
         <Key ID="STR_mplus_ui_Group">
+            <English>My group</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Group_ms">
             <English>Group</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Guide">
+            <English>Start here</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideDraw">
+            <English>Draw a plan</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideDrawText">
+            <English>Use arrows, lines and areas to show people where to go.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideFooter">
+            <English>Nobody else sees a marker or drawing set to Only me. Choose My group or My side to share it. Press ? beside the map to open this again.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideList">
+            <English>Read reports</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideListText">
+            <English>See what other players have spotted. Click a report to find it on the map.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideMark">
+            <English>Mark a place</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideMarkText">
+            <English>Show where to meet, get ammo or find a medic. Pick a symbol, then click the map.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuidePlans">
+            <English>Save or load a map</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuidePlansText">
+            <English>Keep your markers and drawings and use them again later.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideQuestion">
+            <English>What do you want to do?</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideReport">
+            <English>Report something you saw</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideReportText">
+            <English>Seen an enemy or vehicle? Click where it was and say what you saw.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_GuideTip">
+            <English>New here? Choose what you want to do</English>
         </Key>
         <Key ID="STR_mplus_ui_HidingADisabledReportFrom">
             <English>Hiding a disabled report from the list leaves its map marker and saved details intact.</English>
@@ -755,10 +980,13 @@
             <English>%1 icons (%2 reports) | %3 lines | %4 areas%5</English>
         </Key>
         <Key ID="STR_mplus_ui_Identification">
-            <English>Identification</English>
+            <English>Friend or enemy?</English>
         </Key>
         <Key ID="STR_mplus_ui_IdentificationHeading">
             <English>IDENTIFICATION</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Identification_ms">
+            <English>Identification</English>
         </Key>
         <Key ID="STR_mplus_ui_Import">
             <English>Import</English>
@@ -797,9 +1025,15 @@
             <English>Invalid plan header or unsupported version.</English>
         </Key>
         <Key ID="STR_mplus_ui_KeepPlacing">
+            <English>Place several</English>
+        </Key>
+        <Key ID="STR_mplus_ui_KeepPlacing_ms">
             <English>Keep placing</English>
         </Key>
         <Key ID="STR_mplus_ui_Label">
+            <English>Text</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Label_ms">
             <English>Label</English>
         </Key>
         <Key ID="STR_mplus_ui_List">
@@ -809,6 +1043,9 @@
             <English>List: browse received reports</English>
         </Key>
         <Key ID="STR_mplus_ui_LoadAs">
+            <English>Show to</English>
+        </Key>
+        <Key ID="STR_mplus_ui_LoadAs_ms">
             <English>Load as</English>
         </Key>
         <Key ID="STR_mplus_ui_LoadPlan">
@@ -818,12 +1055,18 @@
             <English>Loaded '%1': %2 markers. %3. Undo load removes only this batch.</English>
         </Key>
         <Key ID="STR_mplus_ui_LocalOnlyYou">
+            <English>Only me</English>
+        </Key>
+        <Key ID="STR_mplus_ui_LocalOnlyYou_ms">
             <English>Local only (you)</English>
         </Key>
         <Key ID="STR_mplus_ui_Location">
             <English>Location</English>
         </Key>
         <Key ID="STR_mplus_ui_LocationAccuracy">
+            <English>How sure of the spot?</English>
+        </Key>
+        <Key ID="STR_mplus_ui_LocationAccuracy_ms">
             <English>Location accuracy</English>
         </Key>
         <Key ID="STR_mplus_ui_MapBearingDegreesApproxM">
@@ -833,6 +1076,9 @@
             <English>Map icon. Choose a symbol to change its type.</English>
         </Key>
         <Key ID="STR_mplus_ui_MarkAsDisabled">
+            <English>Mark as dealt with</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MarkAsDisabled_ms">
             <English>Mark as disabled</English>
         </Key>
         <Key ID="STR_mplus_ui_MarkerCategory">
@@ -845,6 +1091,9 @@
             <English>Marker deleted.</English>
         </Key>
         <Key ID="STR_mplus_ui_MarkerLibrary">
+            <English>Mark a place</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MarkerLibrary_ms">
             <English>Marker library</English>
         </Key>
         <Key ID="STR_mplus_ui_MarkerNoLongerAvailableSelect">
@@ -875,6 +1124,9 @@
             <English>Movement</English>
         </Key>
         <Key ID="STR_mplus_ui_MovementDirection">
+            <English>Moving which way?</English>
+        </Key>
+        <Key ID="STR_mplus_ui_MovementDirection_ms">
             <English>Movement direction</English>
         </Key>
         <Key ID="STR_mplus_ui_MultiplierAppliedToTheSymbols">
@@ -896,6 +1148,9 @@
             <English>New</English>
         </Key>
         <Key ID="STR_mplus_ui_NoContactReportsAvailable">
+            <English>No sightings reported yet.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_NoContactReportsAvailable_ms">
             <English>No contact reports available.</English>
         </Key>
         <Key ID="STR_mplus_ui_NoFavoritesYet">
@@ -938,6 +1193,9 @@
             <English>Observed</English>
         </Key>
         <Key ID="STR_mplus_ui_ObservedHHMM">
+            <English>Time seen (HH:MM)</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ObservedHHMM_ms">
             <English>Observed (HH:MM)</English>
         </Key>
         <Key ID="STR_mplus_ui_ObservedHeading">
@@ -950,6 +1208,9 @@
             <English>Olive</English>
         </Key>
         <Key ID="STR_mplus_ui_OpenContactReport">
+            <English>Report a sighting</English>
+        </Key>
+        <Key ID="STR_mplus_ui_OpenContactReport_ms">
             <English>Open contact report</English>
         </Key>
         <Key ID="STR_mplus_ui_OpenOrCloseTheMarker">
@@ -992,6 +1253,9 @@
             <English>People</English>
         </Key>
         <Key ID="STR_mplus_ui_PickTheObservedLocationOn">
+            <English>Click the map where you saw it to start your report.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_PickTheObservedLocationOn_ms">
             <English>Pick the observed location on the map.</English>
         </Key>
         <Key ID="STR_mplus_ui_PickingCancelledClickTheLocation">
@@ -1031,6 +1295,9 @@
             <English>Position chosen. Complete the report, then submit.</English>
         </Key>
         <Key ID="STR_mplus_ui_Reactivate">
+            <English>Mark as active again</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Reactivate_ms">
             <English>Reactivate</English>
         </Key>
         <Key ID="STR_mplus_ui_ReadOnly">
@@ -1109,7 +1376,7 @@
             <English>Saved plans</English>
         </Key>
         <Key ID="STR_mplus_ui_SearchMarkersByNameClear">
-            <English>Search markers by name; clear this field to show all results</English>
+            <English>Type what you need, such as ammo, medic, meet or attack. Clear to show all.</English>
         </Key>
         <Key ID="STR_mplus_ui_SecondsToHoldTheMouse">
             <English>Seconds to hold the mouse before rotating a new or existing marker.</English>
@@ -1127,6 +1394,9 @@
             <English>Open the report you want to delete first.</English>
         </Key>
         <Key ID="STR_mplus_ui_ShareWith">
+            <English>Who can see it?</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ShareWith_ms">
             <English>Share with</English>
         </Key>
         <Key ID="STR_mplus_ui_SharingChannelLockedWhenEditing">
@@ -1145,7 +1415,7 @@
             <English>Sharing when loading. Local only keeps the plan private.</English>
         </Key>
         <Key ID="STR_mplus_ui_ShowDisabledReportsInContact">
-            <English>Show disabled reports in contact list</English>
+            <English>Show dealt-with sightings in the list</English>
         </Key>
         <Key ID="STR_mplus_ui_ShowMapToolbar">
             <English>Show map toolbar</English>
@@ -1154,6 +1424,9 @@
             <English>Show the marker and contact buttons on the map.</English>
         </Key>
         <Key ID="STR_mplus_ui_Side">
+            <English>My side</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Side_ms">
             <English>Side</English>
         </Key>
         <Key ID="STR_mplus_ui_Size">
@@ -1175,6 +1448,9 @@
             <English>Status</English>
         </Key>
         <Key ID="STR_mplus_ui_StatusDISABLEDContactMarkedAs">
+            <English>Status: DEALT WITH. No longer a concern.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_StatusDISABLEDContactMarkedAs_ms">
             <English>Status: DISABLED. Contact marked as taken care of.</English>
         </Key>
         <Key ID="STR_mplus_ui_StayInPlacementModeAfter">
@@ -1185,6 +1461,18 @@
         </Key>
         <Key ID="STR_mplus_ui_Tasks">
             <English>Tasks</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Terms">
+            <English>Wording</English>
+        </Key>
+        <Key ID="STR_mplus_ui_TermsHint">
+            <English>Beginner friendly uses everyday words. Milsim uses military terms such as Affiliation, Echelon and Contact report. Only changes your own interface. Reopen the panel to apply. Shortcut and ACE menu names change at the next mission.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_TermsMilsim">
+            <English>Milsim</English>
+        </Key>
+        <Key ID="STR_mplus_ui_TermsPlain">
+            <English>Beginner friendly</English>
         </Key>
         <Key ID="STR_mplus_ui_ThatChannelIsUnavailableChoose">
             <English>That channel is unavailable. Choose another channel.</English>
@@ -1202,6 +1490,9 @@
             <English>Time of observation in the mission clock; editing notes does not reset it</English>
         </Key>
         <Key ID="STR_mplus_ui_ToggleContactList">
+            <English>Open or close the sightings list</English>
+        </Key>
+        <Key ID="STR_mplus_ui_ToggleContactList_ms">
             <English>Toggle contact list</English>
         </Key>
         <Key ID="STR_mplus_ui_ToggleMarkerPanel">
@@ -1232,10 +1523,13 @@
             <English>Use a blank label or end it with a number (e.g. CP 01).</English>
         </Key>
         <Key ID="STR_mplus_ui_Vehicle">
-            <English>Vehicle</English>
+            <English>My vehicle</English>
         </Key>
         <Key ID="STR_mplus_ui_VehicleUnspecifiedUseWhenThe">
             <English>Vehicle (unspecified): use when the vehicle's role cannot be identified. This does not imply motorized infantry.</English>
+        </Key>
+        <Key ID="STR_mplus_ui_Vehicle_ms">
+            <English>Vehicle</English>
         </Key>
         <Key ID="STR_mplus_ui_Violet">
             <English>Violet</English>
@@ -1250,24 +1544,39 @@
             <English>Civilians</English>
         </Key>
         <Key ID="STR_mplus_value_Estimated">
+            <English>Approximate</English>
+        </Key>
+        <Key ID="STR_mplus_value_Estimated_ms">
             <English>Estimated</English>
         </Key>
         <Key ID="STR_mplus_value_Firing">
+            <English>Shooting</English>
+        </Key>
+        <Key ID="STR_mplus_value_Firing_ms">
             <English>Firing</English>
         </Key>
         <Key ID="STR_mplus_value_Friendly">
             <English>Friendly</English>
         </Key>
         <Key ID="STR_mplus_value_Hostile">
+            <English>Enemy</English>
+        </Key>
+        <Key ID="STR_mplus_value_Hostile_ms">
             <English>Hostile</English>
         </Key>
         <Key ID="STR_mplus_value_Moving">
             <English>Moving</English>
         </Key>
         <Key ID="STR_mplus_value_Precise">
+            <English>Exact</English>
+        </Key>
+        <Key ID="STR_mplus_value_Precise_ms">
             <English>Precise</English>
         </Key>
         <Key ID="STR_mplus_value_Stationary">
+            <English>Not moving</English>
+        </Key>
+        <Key ID="STR_mplus_value_Stationary_ms">
             <English>Stationary</English>
         </Key>
         <Key ID="STR_mplus_value_Unknown">

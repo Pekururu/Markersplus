@@ -7,7 +7,7 @@ if (!hasInterface || {isNil "ace_map_gestures_enabled"}) exitWith {};
 private _display = call mplus_fnc_mapDisplay;
 private _active = !isNull findDisplay MP_PLANS_DISPLAY;
 if (!_active && {!isNull _display}) then {
-    _active = [MP_PANEL,MP_CONTACT_PANEL,MP_CONTACT_LIST_PANEL,MP_OVERLAY] findIf {
+    _active = [MP_PANEL,MP_CONTACT_PANEL,MP_CONTACT_LIST_PANEL,MP_OVERLAY,MP_GUIDE] findIf {
         private _panel = _display displayCtrl _x;
         !isNull _panel && {ctrlShown _panel}
     } >= 0;

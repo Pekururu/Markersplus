@@ -1,6 +1,6 @@
 #include "\markersplus_ui\script_component.hpp"
 disableSerialization;
-params ["_display","_action"];
+params ["_display","_action",["_index",0]];
 private _panel = _display displayCtrl MP_OVERLAY;
 if (isNull _panel) exitWith {};
 private _hint = _display displayCtrl MP_OV_HINT;
@@ -12,10 +12,14 @@ private _single = _kind in ["UNIT","NOTE"];
 private _area = _kind in ["OBJ","AO"];
 private _need = if (_single) then {1} else {[2,3] select _area};
 if (_action != "delete") then {_panel setVariable ["mplus_confirm",nil]};
+if (_action == "type") exitWith {
+    private _kinds = _display displayCtrl MP_OV_KIND;
+    if (_edit == "" && {_index != lbCurSel _kinds}) then {_kinds lbSetCurSel _index};
+};
 if (_action == "legend") exitWith {
     private _legend = !(_panel getVariable ["mplus_legend",false]);
     _panel setVariable ["mplus_legend",_legend];
-    (_display displayCtrl MP_OV_LEGEND) ctrlSetText ([localize "STR_mplus_ov_Legend",localize "STR_mplus_ov_Items"] select _legend);
+    (_display displayCtrl MP_OV_LEGEND) ctrlSetText ([localize "STR_mplus_ov_Legend",localize "STR_mplus_ov_LegendOff"] select _legend);
     [_display] call mplus_fnc_refreshOverlays;
 };
 if (_panel getVariable ["mplus_legend",false] && {_action in ["edit","copy","delete","center"]}) exitWith {};
@@ -52,7 +56,15 @@ if (_action in ["center","delete"]) exitWith {
 if (_action == "save") exitWith {
     if (count _points < _need) exitWith {};
     private _name = trim ctrlText (_display displayCtrl MP_OV_NAME);
-    if (_name == "" || {_name find "|" >= 0}) exitWith {_hint ctrlSetText localize "STR_mplus_ov_Missing"};
+    if (_name find "|" >= 0) exitWith {_hint ctrlSetText localize "STR_mplus_ov_BadName"};
+    if (_name == "" && {_kind == "NOTE"}) exitWith {_hint ctrlSetText localize "STR_mplus_ov_Missing"};
+    // Names are optional. Number unnamed graphics so they can still be told apart.
+    private _autoName = _name == "";
+    if (_autoName) then {
+        _name = str (1 + ({(_x select 0) == _kind} count (values mplus_overlays)));
+        if (_unit) then {_name = localize "STR_mplus_ov_UNIT" + " " + _name};
+        (_display displayCtrl MP_OV_NAME) ctrlSetText _name;
+    };
     private _time = toUpper ctrlText (_display displayCtrl MP_OV_TIME);
     if (_time != "" && {!(_time regexMatch MP_OV_CLOCK || {_time regexMatch MP_OV_DTG})}) exitWith {_hint ctrlSetText localize "STR_mplus_ov_BadTime"};
     private _channels = _display displayCtrl MP_OV_CHANNEL;
@@ -94,20 +106,36 @@ if (_action == "save") exitWith {
     (_display displayCtrl _layer) cbSetChecked true;
     [_display,"layers"] call mplus_fnc_overlayAction;
     [_display,"reset"] call mplus_fnc_overlayAction;
+    if (_autoName) then {(_display displayCtrl MP_OV_NAME) ctrlSetText ""};
     _hint ctrlSetText (if (_prefs select 0) then {format [localize "STR_mplus_ov_Placed",_name]} else {localize "STR_mplus_ov_LayerHidden"});
 };
 if (_action == "kind") then {
-    {(_display displayCtrl _x) ctrlEnable _unit} forEach [MP_OV_SIDE,MP_OV_ROLE,MP_OV_PARENT,MP_OV_MOD,MP_OV_STRENGTH,MP_OV_BEARING];
-    (_display displayCtrl MP_OV_LEVEL) ctrlEnable (_unit || {_kind == "BND"});
-    (_display displayCtrl MP_OV_COLOR) ctrlEnable (!_unit);
-    (_display displayCtrl MP_OV_FILL) ctrlEnable _area;
-    (_display displayCtrl MP_OV_WIDTH) ctrlEnable (!_single);
+    // Show only the fields this type uses.
+    {
+        _x params ["_show","_ids"];
+        {(_display displayCtrl _x) ctrlShow _show} forEach _ids;
+    } forEach [
+        [_unit,[MP_OV_SIDE,MP_OV_SIDE_TITLE,MP_OV_ROLE,MP_OV_ROLE_TITLE,MP_OV_PARENT,MP_OV_PARENT_TITLE,MP_OV_MOD,MP_OV_MOD_TITLE,
+            MP_OV_STRENGTH,MP_OV_STRENGTH_TITLE,MP_OV_BEARING,MP_OV_BEARING_TITLE]],
+        [_unit || {_kind == "BND"},[MP_OV_LEVEL,MP_OV_LEVEL_TITLE]],
+        [!_unit,[MP_OV_COLOR,MP_OV_COLOR_TITLE]],
+        [!_single,[MP_OV_WIDTH,MP_OV_WIDTH_TITLE]],
+        [_area,[MP_OV_FILL,MP_OV_FILL_TITLE]]
+    ];
+    (_display displayCtrl MP_OV_NAME_TITLE) ctrlSetText (if (_kind == "NOTE") then {localize "STR_mplus_ov_NoteText"} else {(["STR_mplus_ov_Name"] call mplus_fnc_text)});
     if (_single) then {_points = [_panel,"reset"] call mplus_fnc_overlayHistory};
     _panel setVariable ["mplus_down",[]];
 };
 if (_action in ["reset","undo","redo"]) then {_points = [_panel,_action] call mplus_fnc_overlayHistory};
 if (_action == "reset") then {
     _edit = "";
+    // Do not carry a loaded graphic's settings, some of them out of sight, into the next one.
+    if (_panel getVariable ["mplus_loaded",false]) then {
+        _panel setVariable ["mplus_loaded",nil];
+        {(_display displayCtrl _x) ctrlSetText ""} forEach [MP_OV_NAME,MP_OV_TIME,MP_OV_PARENT,MP_OV_BEARING];
+        {(_display displayCtrl _x) lbSetCurSel 0} forEach [MP_OV_STATUS,MP_OV_LEVEL,MP_OV_MOD,MP_OV_STRENGTH,MP_OV_FILL,MP_OV_LAYER];
+        (_display displayCtrl MP_OV_WIDTH) lbSetCurSel 1;
+    };
     _panel setVariable ["mplus_edit",nil];
     _panel setVariable ["mplus_original",nil];
     _panel setVariable ["mplus_down",[]];
@@ -120,4 +148,19 @@ if (_action == "reset") then {
 (_display displayCtrl MP_OV_RESET) ctrlEnable (_edit != "" || {_points isNotEqualTo []} || {(_panel getVariable ["mplus_redo",[]]) isNotEqualTo []});
 (_display displayCtrl MP_OV_SAVE) ctrlEnable (count _points >= _need);
 (_display displayCtrl MP_OV_COUNT) ctrlSetText format [localize "STR_mplus_ov_Count",count _points];
-_hint ctrlSetText ([localize "STR_mplus_ov_NeedPoint",localize "STR_mplus_ov_NeedLine",localize "STR_mplus_ov_NeedArea"] select (_need - 1));
+{
+    private _button = _display displayCtrl (MP_OV_TYPE_PL + _forEachIndex);
+    private _selected = _x == _kind;
+    _button ctrlEnable (_selected || {_edit == ""});
+    _button ctrlSetBackgroundColor ([[MP_SLOT,1],[MP_SELECTED,1]] select _selected);
+} forEach MP_OV_KINDS;
+// Always say what to do next.
+private _left = _need - count _points;
+_hint ctrlSetText (switch (true) do {
+    case (_left > 0 && {_single}): {localize "STR_mplus_ov_NeedPoint"};
+    case (_left > 0): {format [localize "STR_mplus_ov_NeedLine",_left]};
+    case (_edit != "" && {_single}): {localize "STR_mplus_ov_EditPoint"};
+    case (_edit != ""): {localize "STR_mplus_ov_Help"};
+    case (_single): {localize "STR_mplus_ov_ReadyPoint"};
+    default {localize "STR_mplus_ov_ReadyLine"};
+});

@@ -40,7 +40,7 @@ private _lines = [format [localize "STR_mplus_ui_ContactIdentification",_quantit
     format [localize "STR_mplus_ui_Reporter",_reporter],
     format [localize "STR_mplus_ui_MapBearingDegreesApproxM",_bearingText,_distance,mapGridPosition _origin]];
 if (_hasNote) then {_lines pushBack format [localize "STR_mplus_ui_Note",_note]};
-if (_record param [12,false]) then {_lines insert [0,[localize "STR_mplus_ui_StatusDISABLEDContactMarkedAs"]]};
+if (_record param [12,false]) then {_lines insert [0,[(["STR_mplus_ui_StatusDISABLEDContactMarkedAs"] call mplus_fnc_text)]]};
 // Compose literal text so player-entered notes cannot be interpreted as markup.
 private _previewParts = [];
 private _addPreviewLine = {
@@ -51,7 +51,7 @@ private _addPreviewLine = {
     _valueText setAttributes ["color",MP_TEXT_HTML];
     _previewParts append [_headingText,_valueText,lineBreak];
 };
-if (_record param [12,false]) then {[localize "STR_mplus_ui_Status",localize "STR_mplus_ui_Disabled"] call _addPreviewLine};
+if (_record param [12,false]) then {[localize "STR_mplus_ui_Status",(["STR_mplus_ui_Disabled"] call mplus_fnc_text)] call _addPreviewLine};
 [localize "STR_mplus_ui_Location",format ["%1 · %2° · ~%3 m",mapGridPosition _position,_bearingText,_distance]] call _addPreviewLine;
 private _referenceHint = text localize "STR_mplus_ui_FromReportersRecordedPosition";
 _referenceHint setAttributes ["color",MP_SECONDARY_HTML,"size","0.85"];

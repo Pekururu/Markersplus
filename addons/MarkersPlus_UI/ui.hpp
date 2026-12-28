@@ -204,6 +204,7 @@ class mplus_Panel: RscControlsGroupNoScrollbars
     };
 };
 
+#include "guide.hpp"
 #include "overlays.hpp"
 #include "plans.hpp"
 

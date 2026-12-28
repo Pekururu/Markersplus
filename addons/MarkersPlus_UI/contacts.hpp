@@ -12,11 +12,11 @@ class IdentificationTitle: mplus_Text { idc=-1; text="$STR_mplus_ui_Identificati
 class MovementTitle: mplus_Text { idc=-1; text="$STR_mplus_ui_MovementDirection"; x=MP_W(0.123); y="0.19 * safeZoneH"; w=MP_W(0.108); h="0.02 * safeZoneH"; };
 class Identification: mplus_Combo { idc=MP_CONTACT_AFFILIATION; text=""; x=MP_W(0.009); y="0.102 * safeZoneH"; w=MP_W(0.108); h="0.03 * safeZoneH"; onLBSelChanged="[ctrlParent (_this select 0)] call mplus_fnc_refreshContact"; };
 class Movement: mplus_Combo { idc=MP_CONTACT_MOVEMENT; text=""; x=MP_W(0.123); y="0.212 * safeZoneH"; w=MP_W(0.108); h="0.03 * safeZoneH"; onLBSelChanged="[ctrlParent (_this select 0)] call mplus_fnc_refreshContact"; };
-class TypeTitle: mplus_Text { idc=-1; text="$STR_mplus_ui_Type"; x=MP_W(0.009); y="0.135 * safeZoneH"; w=MP_W(0.108); h="0.02 * safeZoneH";  };
+class TypeTitle: mplus_Text { idc=-1; text="$STR_mplus_ui_AskType"; x=MP_W(0.009); y="0.135 * safeZoneH"; w=MP_W(0.108); h="0.02 * safeZoneH";  };
 class CountTitle: mplus_Text { idc=-1; text="$STR_mplus_ui_Count"; x=MP_W(0.123); y="0.135 * safeZoneH"; w=MP_W(0.041); h="0.02 * safeZoneH"; tooltip="$STR_mplus_ui_OptionalLeaveBlankIfThe"; };
 class Estimate: mplus_Checkbox { idc=MP_CONTACT_ESTIMATE; x=MP_W(0.166); y="0.135 * safeZoneH"; w=MP_W(0.012); h="0.02 * safeZoneH"; onCheckedChanged="[ctrlParent (_this select 0)] call mplus_fnc_refreshContact"; tooltip="$STR_mplus_ui_EstimatedCountDisplays8On"; };
 class EstimateTitle: mplus_Text { idc=-1; text="$STR_mplus_ui_Estimate"; x=MP_W(0.18); y="0.135 * safeZoneH"; w=MP_W(0.051); h="0.02 * safeZoneH"; sizeEx="0.015 * safeZoneH"; };
-class ActivityTitle: mplus_Text { idc=-1; text="$STR_mplus_ui_Activity"; x=MP_W(0.009); y="0.19 * safeZoneH"; w=MP_W(0.108); h="0.02 * safeZoneH";  };
+class ActivityTitle: mplus_Text { idc=-1; text="$STR_mplus_ui_AskActivity"; x=MP_W(0.009); y="0.19 * safeZoneH"; w=MP_W(0.108); h="0.02 * safeZoneH";  };
 class ChannelTitle: mplus_Text { idc=-1; text="$STR_mplus_ui_ShareWith"; x=MP_W(0.123); y="0.08 * safeZoneH"; w=MP_W(0.108); h="0.02 * safeZoneH";  };
 class Type: mplus_Combo { idc=MP_CONTACT_TYPE; text=""; x=MP_W(0.009); y="0.157 * safeZoneH"; w=MP_W(0.108); h="0.03 * safeZoneH"; onLBSelChanged="[ctrlParent (_this select 0)] call mplus_fnc_refreshContact"; };
 class Count: mplus_Edit { idc=MP_CONTACT_COUNT; text=""; x=MP_W(0.123); y="0.157 * safeZoneH"; w=MP_W(0.108); h="0.03 * safeZoneH"; onKeyUp="[ctrlParent (_this select 0)] call mplus_fnc_refreshContact"; maxChars=4; tooltip="$STR_mplus_ui_NumberObservedBlankMeansUnknown"; };

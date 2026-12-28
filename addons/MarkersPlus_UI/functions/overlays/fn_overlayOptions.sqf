@@ -10,7 +10,11 @@ private _opacity = _display displayCtrl MP_OV_OPACITY;
 private _visible = _display displayCtrl MP_OV_VISIBLE;
 private _locked = _display displayCtrl MP_OV_LOCK;
 private _hint = _display displayCtrl MP_OV_HINT;
-if (_action == "toggle") exitWith {_details ctrlShow !(ctrlShown _details)};
+if (_action == "toggle") exitWith {
+    private _show = !(ctrlShown _details);
+    _details ctrlShow _show;
+    (_display displayCtrl MP_OV_TOGGLE) ctrlSetText ([localize "STR_mplus_ov_Details",localize "STR_mplus_ov_DetailsHide"] select _show);
+};
 if (_action == "display") exitWith {
     mplus_overlayScale = [0.8,1,1.25,1.5] select lbCurSel (_display displayCtrl MP_OV_SIZE);
     mplus_overlayLabels = lbCurSel (_display displayCtrl MP_OV_LABELS);

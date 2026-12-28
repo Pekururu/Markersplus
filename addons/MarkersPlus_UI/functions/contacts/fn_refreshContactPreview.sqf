@@ -11,7 +11,7 @@ private _preview = if (_missing || {_record isEqualTo []}) then {
     _warning
 } else {
     if (_position isEqualTo []) then {
-        private _prompt = text localize "STR_mplus_ui_PickTheObservedLocationOn";
+        private _prompt = text (["STR_mplus_ui_PickTheObservedLocationOn"] call mplus_fnc_text);
         _prompt setAttributes ["color",MP_TEXT_HTML];
         _prompt
     } else {

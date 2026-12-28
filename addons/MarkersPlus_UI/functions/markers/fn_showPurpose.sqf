@@ -9,7 +9,7 @@ private _name = "";
 if (_type != "") then {
     private _config = configFile >> "CfgMarkers" >> _type;
     _name = getText (_config >> "name");
-    _text = getText (_config >> "mplus_purpose");
+    _text = [getTextRaw (_config >> "mplus_purpose")] call mplus_fnc_text;
     if (_text == "") then {_text = localize "STR_mplus_ui_MapIconChooseASymbol"};
 };
 (_panel controlsGroupCtrl MP_PURPOSE_NAME) ctrlSetText _name;

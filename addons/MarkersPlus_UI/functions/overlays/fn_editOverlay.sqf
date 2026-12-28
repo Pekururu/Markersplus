@@ -17,6 +17,7 @@ private _row = -1;
 for "_i" from 0 to (lbSize _channels - 1) do {if (_channels lbValue _i == _channel) then {_row = _i}};
 if (_row < 0) exitWith {_hint ctrlSetText localize "STR_mplus_ov_Unavailable"};
 [_display,"reset"] call mplus_fnc_overlayAction;
+_panel setVariable ["mplus_loaded",true];
 _channels lbSetCurSel _row;
 _channels ctrlEnable _copy;
 (_display displayCtrl MP_OV_KIND) lbSetCurSel (MP_OV_KINDS find _kind);

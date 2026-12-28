@@ -17,6 +17,27 @@ private _click = {
     ["down",_event] call mplus_fnc_handleMapInput;
     ["up",_event] call mplus_fnc_handleMapInput;
 };
+// Each type shows only its own fields: side, size, color, width, fill.
+{
+    (_d displayCtrl 81402) lbSetCurSel _forEachIndex;
+    private _shown = [81406,81408,81409,81434,81435] apply {ctrlShown (_d displayCtrl _x)};
+    if (_shown isNotEqualTo _x) then {_failures pushBack ["Fields",_forEachIndex,_shown]};
+} forEach [[false,false,true,true,false],[false,true,true,true,false],[false,false,true,true,false],[false,false,true,true,true],
+    [false,false,true,true,true],[true,true,false,false,false],[false,false,true,false,false]];
+// Unnamed notes are refused. Other unnamed graphics get a number.
+[0.20,0.35] call _click;
+[_d,"save"] call mplus_fnc_overlayAction;
+if (count mplus_overlays != 0) then {_failures pushBack "Empty note"};
+[_d,"type",0] call mplus_fnc_overlayAction;
+[_d,"reset"] call mplus_fnc_overlayAction;
+[0.20,0.35] call _click;
+[0.32,0.45] call _click;
+[_d,"save"] call mplus_fnc_overlayAction;
+if (((values mplus_overlays) apply {_x select 2}) isNotEqualTo ["PL 1"] || {ctrlText (_d displayCtrl 81403) != ""}) then {_failures pushBack "Automatic name"};
+{
+    deleteMarkerLocal _x;
+    [_x,true] call mplus_fnc_indexOverlay;
+} forEach keys mplus_overlays;
 (_d displayCtrl 81403) ctrlSetText "BLUE";
 (_d displayCtrl 81405) ctrlSetText "09:05";
 (_d displayCtrl 81404) lbSetCurSel 1;

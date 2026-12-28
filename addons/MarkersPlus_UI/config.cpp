@@ -45,6 +45,9 @@ class CfgFunctions
             class attachBriefing {};
             class updateMapGestures {};
             class updateInterface {};
+            class guide {};
+            class applyTerms {};
+            class updateTerms {};
             class initKeybinds {};
             class addSelfActions {};
             class controlsHint {};

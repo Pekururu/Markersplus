@@ -25,6 +25,7 @@ class CfgFunctions
             class contactTypes {};
             class isContactName {};
             class validateContact {};
+            class text {};
         };
     };
 };

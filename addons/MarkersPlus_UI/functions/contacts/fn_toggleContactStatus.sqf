@@ -27,4 +27,4 @@ _display setVariable ["mplus_contactLoaded",_saved];
 _display setVariable ["mplus_contactDisabled",_disabled];
 [_display] call mplus_fnc_refreshContact;
 call mplus_fnc_queueContactList;
-(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText ([localize "STR_mplus_ui_ContactReactivated",localize "STR_mplus_ui_ContactDisabled"] select _disabled);
+(_display displayCtrl MP_CONTACT_STATUS) ctrlSetText ([(["STR_mplus_ui_ContactReactivated"] call mplus_fnc_text),(["STR_mplus_ui_ContactDisabled"] call mplus_fnc_text)] select _disabled);

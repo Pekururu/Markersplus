@@ -60,7 +60,7 @@ if (lbSize _channels == 0) then {
             private _row = _channels lbAdd _label;
             _channels lbSetValue [_row,_channel];
         };
-    } forEach [[localize "STR_mplus_ui_LocalOnlyYou",-2],[localize "STR_mplus_ui_Side",1],[localize "STR_mplus_ui_Group",3],[localize "STR_mplus_ui_Command",2],[localize "STR_mplus_ui_Vehicle",4],[localize "STR_mplus_ui_GlobalEveryone",0]];
+    } forEach [[(["STR_mplus_ui_LocalOnlyYou"] call mplus_fnc_text),-2],[(["STR_mplus_ui_Side"] call mplus_fnc_text),1],[(["STR_mplus_ui_Group"] call mplus_fnc_text),3],[(["STR_mplus_ui_Command"] call mplus_fnc_text),2],[(["STR_mplus_ui_Vehicle"] call mplus_fnc_text),4],[(["STR_mplus_ui_GlobalEveryone"] call mplus_fnc_text),0]];
     _channels lbSetCurSel 0;
 };
 (_display displayCtrl 81111) ctrlEnable (_terrain == worldName && {lbSize _list > 0});
