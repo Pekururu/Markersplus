@@ -12,7 +12,7 @@ if (!isNull _panel) exitWith {
     _panel ctrlShow !(ctrlShown _panel);
     if (ctrlShown _panel) then {
         [_display] call mplus_fnc_refreshContactList;
-        ["mplus_contactRequest",[player]] call CBA_fnc_serverEvent;
+        [] call mplus_fnc_requestContacts;
     };
 };
 _panel = _display ctrlCreate ["mplus_ContactListPanel",MP_CONTACT_LIST_PANEL];
@@ -22,4 +22,4 @@ _panel ctrlCommit 0;
 _display setVariable ["mplus_contactListRows",[]];
 _display setVariable ["mplus_contactListInit",false];
 [_display] call mplus_fnc_refreshContactList;
-["mplus_contactRequest",[player]] call CBA_fnc_serverEvent;
+[] call mplus_fnc_requestContacts;
