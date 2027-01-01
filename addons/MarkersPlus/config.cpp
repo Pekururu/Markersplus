@@ -22,12 +22,12 @@ class cfgMods
         logo="\markersplus\data\logo.paa";
         logoOver="\markersplus\data\logoOver.paa";
         logoSmall="\markersplus\data\logo.paa";
-        tooltip="Markersplus By Pek";
-        tooltipOwned="Markersplus By Pek";
+        tooltip="MarkersPlus";
+        tooltipOwned="MarkersPlus";
         actionName="Github";
-        action="https://github.com/0xBC13FE/Markersplus";
-        overview="Markersplus allows platoon/company level Command elements to better manage their markers on the map using different symbols, text and terms.";
-        dlcColor[]={0.85,0.4,0,1};
+        action="https://github.com/Pekururu/Markersplus";
+        overview="Tactical map symbols, contact reports and saved plans for Arma 3. Requires CBA_A3 and ACE3.";
+        dlcColor[]={1,0.7294,0.1490,1};
         hideName=0;
         hidePicture=0;
     };
