@@ -2,7 +2,9 @@
 params ["_unit","_scope"];
 if (isNull _unit || {!isPlayer _unit}) exitWith {false};
 _scope params ["_channel","_side","_group","_vehicle","_creator"];
-if (owner _unit == _creator) exitWith {true};
+// owner only works on the server. Clients only check their own player.
+private _owner = if (isServer) then {owner _unit} else {clientOwner};
+if (_owner == _creator) exitWith {true};
 switch _channel do {
     case 0: {true};
     case 1: {side group _unit == _side};
