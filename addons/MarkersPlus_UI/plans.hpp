@@ -5,7 +5,7 @@ class mplus_Plans
     movingEnable=0;
     enableSimulation=1;
     onLoad="uiNamespace setVariable ['mplus_plansDisplay',_this select 0]; call mplus_fnc_updateMapGestures; [_this select 0] call mplus_fnc_refreshPlans";
-    onUnload="uiNamespace setVariable ['mplus_plansDisplay',displayNull]";
+    onUnload="uiNamespace setVariable ['mplus_plansDisplay',displayNull]; [{call mplus_fnc_updateMapGestures}] call CBA_fnc_execNextFrame";
     class controls
     {
         class Background: RscText

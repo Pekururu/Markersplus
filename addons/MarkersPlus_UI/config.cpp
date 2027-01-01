@@ -50,6 +50,7 @@ class CfgFunctions
             class isLocalMarker {};
             class syncAceMarker {};
             class liveEdit {};
+            class syncEdits {};
             class readNumber {};
             class toggleFavorite {};
             class ownsMapMarker {};
@@ -80,6 +81,7 @@ class CfgFunctions
             class forgetContact {};
             class openContactList {};
             class refreshContactList {};
+            class queueContactList {};
             class selectContactList {};
 
 

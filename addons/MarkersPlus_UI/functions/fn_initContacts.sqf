@@ -64,6 +64,7 @@ missionNamespace setVariable ["mplus_contactDeferred",createHashMap];
         private _scope = _scopes getOrDefault [_x,[]];
         if (_scope isNotEqualTo [] && {!([player,_scope] call mplus_fnc_contactAudience)}) then {_records deleteAt _x};
     } forEach +(keys _records);
+    call mplus_fnc_queueContactList;
     {
         _x params ["_marker","_record",["_scope",[]],["_revision",-1]];
         [_marker,_record,_scope,_revision,true] call mplus_fnc_receiveContact;

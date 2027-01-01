@@ -14,6 +14,19 @@ if (!hasInterface) exitWith {};
     true // Suppress ACE's global move event for this personal marker.
 }] call CBA_fnc_addEventHandler;
 
+// The contact list shows marker positions, so refresh it on marker changes too.
+{
+    addMissionEventHandler [_x,{
+        if ([_this select 0] call mplus_fnc_isContactName) then {call mplus_fnc_queueContactList};
+    }];
+} forEach ["MarkerCreated","MarkerUpdated","MarkerDeleted"];
+
+// Keep ACE map gestures paused if their setting changes while a panel is open.
+["CBA_SettingChanged",{
+    params ["_setting"];
+    if (_setting == "ace_map_gestures_enabled") then {call mplus_fnc_updateMapGestures};
+}] call CBA_fnc_addEventHandler;
+
 private _markers = [];
 {
     private _name = getText (_x >> "name");

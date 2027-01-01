@@ -145,6 +145,7 @@ private _result = switch (_action) do {
                 [_marker,_contact,_channel] call mplus_fnc_publishContact;
             };
         } forEach _contactLoads;
+        call mplus_fnc_queueContactList;
         missionNamespace setVariable ["mplus_lastPlanLoad",_loaded];
         (_display displayCtrl 81112) ctrlEnable true;
         format ["Loaded '%1': %2 markers. %3. Undo load removes only this batch.",_plan select 2,count _loaded,_channels lbText (lbCurSel _channels)]
