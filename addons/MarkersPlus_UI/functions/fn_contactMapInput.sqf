@@ -21,7 +21,7 @@ private _picking = _display getVariable ["mplus_contactPicking",false];
 if (_mode == "double") exitWith {
     if (_picking || {diag_tickTime - (_display getVariable ["mplus_lastPlaced",-1]) < .3}) exitWith {true};
     private _marker = [_map,[_x,_y]] call mplus_fnc_markerAtCursor;
-    if ([_marker] call mplus_fnc_isContact) then {[_marker] call mplus_fnc_openContacts; true} else {false}
+    if ([_marker] call mplus_fnc_isContact) then {call mplus_fnc_suppressMarkerDialog; [_marker] call mplus_fnc_openContacts; true} else {false}
 };
 if (_mode == "down") exitWith {_display setVariable ["mplus_contactDown",[_x,_y]]; _picking};
 private _down = _display getVariable ["mplus_contactDown",[]];

@@ -39,9 +39,8 @@ if (_marker != "" && {_missing || {!_editable}}) then {
 };
 if (_record isEqualTo []) then {
     private _d = date;
-    private _pad = {params ["_number"]; private _s=str _number; if (count _s<2) then {_s="0"+_s}; _s};
     _record = [1,"Unknown","","Unknown","Unknown","Estimated","Unknown","",
-        format ["%1:%2",[_d select 3] call _pad,[_d select 4] call _pad],
+        format ["%1:%2",[_d select 3,2] call CBA_fnc_formatNumber,[_d select 4,2] call CBA_fnc_formatNumber],
         format ["%1 (%2)",name player,groupId group player],getPosWorld player,_d];
 };
 _display setVariable ["mplus_contactObserver",[_record select 9,+(_record select 10),+(_record select 11)]];
@@ -72,7 +71,7 @@ _display setVariable ["mplus_contactIconsFor",objNull];
 (_display displayCtrl MP_CONTACT_TIME) ctrlSetText (_record select 8);
 private _channels = _display displayCtrl MP_CONTACT_CHANNEL;
 lbClear _channels;
-private _selectedChannel = if (_marker == "") then {missionNamespace getVariable ["mplus_contactChannel",1]} else {if ([_marker] call mplus_fnc_isLocalMarker) then {-2} else {markerChannel _marker}};
+private _selectedChannel = if (_marker == "") then {missionNamespace getVariable ["mplus_contactChannel",1]} else {[_marker] call mplus_fnc_markerChannel};
 {
     _x params ["_label","_channel"];
     if ([_channel] call mplus_fnc_channelAvailable || {_marker != "" && {_channel == _selectedChannel}}) then {

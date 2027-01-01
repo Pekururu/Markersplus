@@ -12,3 +12,5 @@
 - Refresh the contact list, unit type icons and ACE gesture pause only when something changes.
 - Send one update after a pause when editing a shared marker, instead of one per slider step or keystroke.
 - Request only new contact reports from the server when opening the map, instead of the full history.
+- Zero-pad dates in copied contact reports and add the missing ACE self-interaction icons.
+- Handle double-clicks on MarkersPlus markers more safely alongside ACE updates and other marker mods.

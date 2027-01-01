@@ -130,8 +130,7 @@ private _result = switch (_action) do {
                 _x params ["_marker","_loadedChannel"];
                 if (_loadedChannel == -2) then {deleteMarkerLocal _marker} else {deleteMarker _marker};
                 [_marker,_loadedChannel] call mplus_fnc_forgetContact;
-                ace_markers_userPlacedMarkers = ace_markers_userPlacedMarkers - [_marker];
-                missionNamespace setVariable ["mplus_personalPlanIcons",(missionNamespace getVariable ["mplus_personalPlanIcons",[]]) - [_marker]];
+                [_marker] call mplus_fnc_untrackMarker;
             } forEach _loaded;
             "Could not create the full plan. This load was removed."
         };
@@ -160,8 +159,7 @@ private _result = switch (_action) do {
                 if (_channel == -2) then {deleteMarkerLocal _marker} else {deleteMarker _marker};
             };
             [_marker,_channel] call mplus_fnc_forgetContact;
-            ace_markers_userPlacedMarkers = ace_markers_userPlacedMarkers - [_marker];
-            missionNamespace setVariable ["mplus_personalPlanIcons",(missionNamespace getVariable ["mplus_personalPlanIcons",[]]) - [_marker]];
+            [_marker] call mplus_fnc_untrackMarker;
         } forEach _batch;
         missionNamespace setVariable ["mplus_lastPlanLoad",[]];
         (_display displayCtrl 81112) ctrlEnable false;
